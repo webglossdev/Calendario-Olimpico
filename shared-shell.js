@@ -702,7 +702,7 @@
             </div>
             <ul class="site-footer__links">
                 ${NAV_ITEMS.map(item => `<li><a href="${item.href}"${item.page === currentPage ? ' aria-current="page"' : ''}>${item.label}</a></li>`).join('')}
-                <li><a href="https://github.com/webglossdev/calend-olimp" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://github.com/webglossdev/calendario-olimpico" target="_blank" rel="noopener noreferrer">GitHub</a></li>
                 <li><button type="button" id="license-btn" class="btn-plain">Licença AGPLv3</button></li>
                 <li><a href="admin.html" class="site-footer__admin">Editorial / Admin</a></li>
             </ul>
