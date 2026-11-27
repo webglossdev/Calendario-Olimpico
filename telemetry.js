@@ -18,7 +18,16 @@
     const STORAGE_HASH_KEY      = 'calolimpico_student_hash';
     const STORAGE_EVENTS_KEY    = 'calolimpico_telemetry_events';
     const STORAGE_SESSION_KEY   = 'calolimpico_telemetry_current_session';
+    const STORAGE_OPT_OUT_KEY   = 'calolimpico_telemetry_optout_v1';
     const MAX_STORED_EVENTS     = 500;
+
+    function isTelemetryOptedOut() {
+        try {
+            return localStorage.getItem(STORAGE_OPT_OUT_KEY) === '1';
+        } catch (_) {
+            return false;
+        }
+    }
 
     // ─── SHA-256 Client-side Helper ──────────────────────────────
     async function sha256(str) {
@@ -122,6 +131,7 @@
 
     // ─── Armazenamento Local e Notificação de Janela ──────────────
     function saveEvent(eventType, payload) {
+        if (isTelemetryOptedOut()) return null;
         try {
             const stored = JSON.parse(localStorage.getItem(STORAGE_EVENTS_KEY) || '[]');
             const record = {
@@ -160,7 +170,27 @@
         heartbeatInterval: null,
         hasInteracted: false,
 
+        isOptedOut() {
+            return isTelemetryOptedOut();
+        },
+
+        setOptOut(disabled) {
+            try {
+                if (disabled) {
+                    localStorage.setItem(STORAGE_OPT_OUT_KEY, '1');
+                    if (this.heartbeatInterval) {
+                        clearInterval(this.heartbeatInterval);
+                        this.heartbeatInterval = null;
+                    }
+                } else {
+                    localStorage.removeItem(STORAGE_OPT_OUT_KEY);
+                }
+            } catch (_) {}
+            return isTelemetryOptedOut();
+        },
+
         async init() {
+            if (isTelemetryOptedOut()) return;
             this.studentHash = await getOrCreateStudentHash();
             this.setupNavigationTracking();
             this.setupHeartbeat();
@@ -681,6 +711,40 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
+        },
+
+        exportStudentWorkspaceJson() {
+            const safeJson = (key, fallback) => {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (_) {
+                    return fallback;
+                }
+            };
+            const payload = {
+                exported_at: new Date().toISOString(),
+                schema_version: window.CALENDARIO_SCHEMA_VERSION || '2026.2',
+                student_hash: localStorage.getItem(STORAGE_HASH_KEY) || null,
+                preferences: {
+                    theme: localStorage.getItem('co-theme') || 'system',
+                    profile: safeJson('co_student_profile_v1', { nivel: '', interesse: '' }),
+                    telemetry_optout: isTelemetryOptedOut()
+                },
+                watchlist_favoritos: safeJson('calolimpico_favoritos_v1', []),
+                study_progress: safeJson('calolimpico_studied_v1', []),
+                telemetry_events: this.getAllEvents()
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `meus_dados_calendario_olimpico_${Date.now()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            return payload;
         }
     };
 

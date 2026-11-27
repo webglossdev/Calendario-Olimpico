@@ -6,56 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0B0D11" media="(prefers-color-scheme: dark)">
-    <title>Console de Gestão & Observatório LGPD — Calendário Olímpico</title>
+    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;document.documentElement.dataset.theme=t;document.documentElement.dataset.themeResolved=t;document.documentElement.style.colorScheme=t;}}catch(_){}</script>
+    <title>Console de Gestão &amp; Observatório LGPD — Calendário Olímpico</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315212C'/%3E%3Crect x='7' y='7' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='18' y='7' width='7' height='7' rx='2' fill='%23C0391D'/%3E%3Crect x='7' y='18' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='18' y='18' width='7' height='7' rx='2' fill='%23fff'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="admin-body">
-    <svg class="svg-sprite" aria-hidden="true" focusable="false">
-        <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-        <symbol id="i-star-fill" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-        <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-        <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.75" cy="6.5" r="1.25" fill="currentColor"/><circle cx="4.75" cy="12" r="1.25" fill="currentColor"/><circle cx="4.75" cy="17.5" r="1.25" fill="currentColor"/></symbol>
-        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-        <symbol id="i-xmark" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M8 16L16 8M9.5 8H16v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-        <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.4 2.1 5.9 6.5 6.5-4.4.6-5.9 2.1-6.5 6.5-.6-4.4-2.1-5.9-6.5-6.5 4.4-.6 5.9-2.1 6.5-6.5zM18.5 15.5c.3 1.9.9 2.5 2.8 2.8-1.9.3-2.5.9-2.8 2.8-.3-1.9-.9-2.5-2.8-2.8 1.9-.3 2.5-.9 2.8-2.8z" fill="currentColor"/></symbol>
-        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17 6h3a2 2 0 0 1 2 2v1a4 4 0 0 1-4 4h-1M7 6H4a2 2 0 0 0-2 2v1a4 4 0 0 0 4 4h1M12 14v4M9 20h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-        <symbol id="i-microscope" viewBox="0 0 24 24"><path d="M6 18h12M10 21h4M10 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 9l4-4M17 2l3 3-3 3M9 14v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.8-3 8.9-7 10-4-1.1-7-5.2-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8 3.7-3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10.7 10.7 0 0 1 12 5c7 0 10 7 10 7a18.2 18.2 0 0 1-3.2 4.3M6.6 6.6C4.1 8.3 2 12 2 12s3 7 10 7a10.6 10.6 0 0 0 5.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-        <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-        <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 9.5L10.5 12l-3 2.5M12.5 14.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <!-- Discipline Insignias -->
-        <symbol id="i-sub-math" viewBox="0 0 24 24"><path d="M4 6h16M8 6l4 12 4-12M6 18h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-sub-physics" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-35 12 12)"/></symbol>
-        <symbol id="i-sub-astronomy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 14.5c2.5-4 10.5-6.5 17-2M5.5 16.5c2.5 1.5 6 2 9 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="6" r="1.5" fill="currentColor"/></symbol>
-        <symbol id="i-sub-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-sub-chem" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3.5L14 8V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="15" r="1" fill="currentColor"/><circle cx="14" cy="17" r="1" fill="currentColor"/></symbol>
-        <symbol id="i-sub-bio" viewBox="0 0 24 24"><path d="M5 4c4 0 7 3.5 7 8s3 8 7 8M19 4c-4 0-7 3.5-7 8s-3 8-7 8M6.5 7.5h11M6.5 16.5h11M9 12h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-        <symbol id="i-sub-ling" viewBox="0 0 24 24"><path d="M4 6h8M8 6v12M13 18l4-12 4 12M14.5 14h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-sub-multi" viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    </svg>
-
+<body class="admin-body" data-page="admin">
     <!-- LOGIN SCREEN -->
     <div id="login-screen" class="login-wrapper">
         <div class="login-card">
@@ -63,7 +24,7 @@
                 <div class="login-card__icon" aria-hidden="true">
                     <svg class="icon icon--lg"><use href="#i-lock"/></svg>
                 </div>
-                <span class="login-card__badge">CONSOLE · 2026</span>
+                <span class="login-card__badge">CONSOLE EDITORIAL · 2026</span>
             </div>
             <h1>Área de Gestão</h1>
             <p class="login-card__sub">Autenticação administrativa do Calendário Olímpico</p>
@@ -80,417 +41,308 @@
                     </div>
                 </div>
 
-                <!-- Error Message -->
                 <p id="login-error" class="login-alert login-alert--error" hidden>
                     <strong id="login-error-text">Credencial incorreta. Tente novamente.</strong>
                 </p>
 
-                <!-- Lockout Message -->
                 <p id="login-lockout" class="login-alert login-alert--lockout" hidden>
                     <strong>Muitas tentativas incorretas. Aguarde <span id="lockout-countdown">60</span>s.</strong>
                 </p>
 
-                <button id="login-btn" type="submit" class="btn btn--prominent btn--full">
+                <button id="login-btn" type="submit" class="btn btn--prominent btn--full" style="margin-block-start:var(--space-2);">
                     <span id="login-btn-text">Autenticar Sessão</span>
                     <span id="login-spinner" hidden>(Verificando…)</span>
                 </button>
             </form>
 
-            <p class="login-card__back"><a href="index.html">&larr; Retornar ao portal público</a></p>
+            <p style="text-align:center;font-size:var(--text-foot);">
+                <a href="index.html">&larr; Retornar ao portal público</a>
+            </p>
         </div>
     </div>
 
     <!-- ADMIN DASHBOARD (Authenticated) -->
     <div id="admin-screen" class="admin-wrapper" hidden>
-        <!-- Header -->
         <header class="navbar navbar--admin">
-            <nav class="navbar__inner wrap" aria-label="Navegação Administrativa">
+            <nav class="navbar__inner" aria-label="Navegação Administrativa">
                 <a class="brand" href="index.html">
                     <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                    <span class="brand__name">Console Administrativo</span>
+                    <span class="brand__text">
+                        <strong class="brand__name">Console Editorial</strong>
+                        <span class="brand__tag">Esquema 2026.2</span>
+                    </span>
                 </a>
                 <div class="admin-nav-actions">
+                    <button type="button" id="btn-theme-toggle" class="btn-icon-toggle" aria-label="Alternar tema de cor" title="Alternar tema claro ou escuro">
+                        <svg class="icon icon--sm icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                        <svg class="icon icon--sm icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                        <span class="visually-hidden theme-sr-label">Alternar tema</span>
+                    </button>
                     <a href="index.html" class="btn btn--tinted btn--small">Portal Público</a>
                     <button type="button" id="export-btn" class="btn btn--tinted btn--small">
-                        <svg class="icon icon--sm"><use href="#i-download"/></svg>
-                        Exportar JSON
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg>
+                        <span>Exportar JSON</span>
                     </button>
                     <button type="button" id="logout-btn" class="btn btn--plain btn--small">Encerrar Sessão</button>
                 </div>
             </nav>
         </header>
 
-        <!-- Main Workspace -->
-        <main class="wrap admin-main">
-            <!-- View Selector Tabs -->
-            <div class="admin-view-tabs" role="tablist" aria-label="Visualizações Administrativas">
-                <button type="button" class="admin-view-tab active" id="tab-nav-olimpiadas" data-view="olimpiadas">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-list"/></svg>
-                    Catálogo de Olimpíadas
+        <main class="admin-main wrap">
+            <div class="admin-view-tabs" role="tablist" aria-label="Modo do Painel">
+                <button type="button" class="admin-view-tab active" id="tab-nav-olimpiadas" role="tab" aria-selected="true">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-calendar"/></svg>
+                    <span>Gerenciar Olimpíadas</span>
                 </button>
-                <button type="button" class="admin-view-tab" id="tab-nav-telemetria" data-view="telemetria">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>
-                    Segurança Territorial & Telemetria LGPD
+                <button type="button" class="admin-view-tab" id="tab-nav-telemetria" role="tab" aria-selected="false">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-microscope"/></svg>
+                    <span>Observatório &amp; Segurança</span>
                 </button>
             </div>
 
             <!-- VIEW 1: OLIMPÍADAS CRUD -->
-            <div id="view-olimpiadas" class="admin-view-panel">
-                <!-- Stats Dashboard -->
-                <section class="admin-stats-grid" aria-label="Estatísticas do Catálogo">
+            <div id="view-olimpiadas" class="stack-md">
+                <section class="admin-stats-grid" aria-label="Resumo da base de dados">
                     <div class="stat-card">
-                        <span class="stat-card__label">Total Cadastradas</span>
-                        <strong id="stat-total" class="stat-card__val">—</strong>
-                        <span class="stat-card__sub">Competições ativas na base</span>
+                        <span class="stat-card__label">Competições Ativas</span>
+                        <strong id="stat-total" class="stat-card__val stat-card__val--accent">0</strong>
                     </div>
                     <div class="stat-card">
                         <span class="stat-card__label">Inscrições Abertas</span>
-                        <strong id="stat-inscricao" class="stat-card__val stat-card__val--open">—</strong>
-                        <span class="stat-card__sub stat-card__sub--open">Prazo vigente hoje</span>
+                        <strong id="stat-inscricao" class="stat-card__val stat-card__val--open">0</strong>
                     </div>
                     <div class="stat-card">
                         <span class="stat-card__label">Sem Descrição</span>
-                        <strong id="stat-sem-desc" class="stat-card__val">—</strong>
-                        <span class="stat-card__sub">Fichas pendentes de resumo</span>
+                        <strong id="stat-sem-desc" class="stat-card__val">0</strong>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-card__label">Sem Eventos</span>
-                        <strong id="stat-sem-evento" class="stat-card__val">—</strong>
-                        <span class="stat-card__sub">Aguardando edital 2026</span>
+                        <span class="stat-card__label">Sem Cronograma</span>
+                        <strong id="stat-sem-evento" class="stat-card__val stat-card__val--urgent">0</strong>
                     </div>
                 </section>
 
-                <!-- Persistence Notice -->
-                <aside class="notice notice--admin" aria-label="Aviso de persistência">
-                    <p>
-                        <strong>Persistência de Sessão:</strong> As edições atualizam o estado local em tempo real. Ao concluir, utilize
-                        <strong>Exportar JSON</strong> para baixar o arquivo <code>dados.json</code> consolidado para versionamento.
-                    </p>
-                </aside>
-
-                <!-- Toolbar: Search + Action -->
-                <section class="admin-toolbar" aria-label="Gerenciamento de Olimpíadas">
-                    <div class="search-field">
-                        <svg class="icon search-field__icon"><use href="#i-search"/></svg>
-                        <input id="search-input" type="search" placeholder="Filtrar por sigla, nome ou área científica…">
+                <section class="admin-toolbar">
+                    <div class="search-field" style="max-width: 26rem;">
+                        <label for="search-input" class="visually-hidden">Filtrar competições</label>
+                        <svg class="icon icon--sm search-field__icon" aria-hidden="true"><use href="#i-search"/></svg>
+                        <input id="search-input" type="search" placeholder="Filtrar por sigla, nome ou matéria…">
                     </div>
-                    <span id="count-label" class="count-badge"></span>
-                    <button type="button" id="add-btn" class="btn btn--prominent">
-                        <svg class="icon icon--sm"><use href="#i-plus"/></svg>
-                        Nova Olimpíada
-                    </button>
+
+                    <div style="display:flex;align-items:center;gap:var(--space-3);">
+                        <span id="count-label" class="muted-copy tabular"></span>
+                        <button type="button" id="add-btn" class="btn btn--prominent">
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"/></svg>
+                            <span>Nova Olimpíada</span>
+                        </button>
+                    </div>
                 </section>
 
-                <!-- Empty State -->
-                <div id="empty-state" class="empty" hidden>
-                    <h3>Nenhuma olimpíada encontrada</h3>
-                    <p>Nenhuma competição coincide com os termos pesquisados.</p>
+                <section id="olimpiadas-list" class="admin-list" aria-label="Olimpíadas cadastradas"></section>
+
+                <div id="empty-state" class="empty-state" hidden>
+                    <p>Nenhuma competição encontrada para esta busca.</p>
                 </div>
-
-                <!-- Olympic List Container -->
-                <div id="olimpiadas-list" class="admin-list"></div>
             </div>
 
-            <!-- VIEW 2: TELEMETRIA & SEGURANÇA TERRITORIAL (LGPD) -->
-            <div id="view-telemetria" class="admin-view-panel telemetry-panel" hidden>
-                <!-- Serverless & Storage Status Bar -->
-                <aside class="server-status-bar" aria-label="Status do Backend Vercel">
-                    <div class="server-status-tags">
-                        <span class="server-tag server-tag--active">
-                            <i class="server-tag__dot" aria-hidden="true"></i> Vercel Edge Serverless: Ativo
-                        </span>
-                        <span class="server-tag" id="tag-storage-status">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-database"/></svg>
-                            Armazenamento: Vercel KV / Edge Sync
-                        </span>
-                        <span class="server-tag k-anon-pill">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>
-                            Descarte de IP na Borda (Art. 12 LGPD)
-                        </span>
+            <!-- VIEW 2: OBSERVATÓRIO & SEGURANÇA LGPD -->
+            <div id="view-telemetria" class="telemetry-panel" hidden>
+                <aside class="server-status-bar">
+                    <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);">
+                        <span class="server-tag" id="tag-vercel-edge">Vercel Edge Serverless: Ativo</span>
+                        <span class="server-tag" id="tag-storage-status">Armazenamento: Local / Edge Sync</span>
+                        <span class="server-tag k-anon-pill">Descarte de IP na Borda (Art. 12 LGPD)</span>
                     </div>
 
-                    <div class="server-status-actions">
+                    <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);">
                         <button type="button" id="btn-seed-telemetry" class="btn btn--tinted btn--small">
                             <svg class="icon icon--sm" aria-hidden="true"><use href="#i-sparkle"/></svg>
-                            Carregar Base Demonstrativa (60+ Registros)
+                            <span>Carregar Base Demonstrativa</span>
                         </button>
                         <button type="button" id="btn-refresh-telemetry" class="btn btn--plain btn--small">
                             <svg class="icon icon--sm" aria-hidden="true"><use href="#i-refresh"/></svg>
-                            Atualizar
+                            <span>Atualizar</span>
                         </button>
                     </div>
                 </aside>
 
-                <!-- Executive Telemetry KPIs Grid -->
                 <section class="admin-stats-grid" aria-label="Estatísticas Principais de Telemetria">
                     <div class="stat-card">
                         <span class="stat-card__label">Estudantes Únicos</span>
                         <strong id="stat-telem-students" class="stat-card__val">0</strong>
-                        <span class="stat-card__sub stat-card__sub--accent">Trava de k-anonimato (N &ge; 30)</span>
+                        <span class="stat-card__sub">Trava de k-anonimato (N &ge; 30)</span>
                     </div>
                     <div class="stat-card">
                         <span class="stat-card__label">Trocas de VPN Detectadas</span>
                         <strong id="stat-telem-switches" class="stat-card__val stat-card__val--accent">0</strong>
-                        <span id="stat-telem-switch-rate" class="stat-card__sub">Taxa de conversão: 100%</span>
+                        <span id="stat-telem-switch-rate" class="stat-card__sub">Taxa de conversão: —</span>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-card__label">Tentativas Bloqueadas</span>
+                        <span class="stat-card__label">Alertas / Bloqueios</span>
                         <strong id="stat-telem-blocked" class="stat-card__val stat-card__val--urgent">0</strong>
-                        <span class="stat-card__sub">Datacenters & Exterior</span>
+                        <span class="stat-card__sub">Datacenters &amp; Exterior</span>
                     </div>
                     <div class="stat-card">
                         <span class="stat-card__label">Passes de Fronteira</span>
                         <strong id="stat-telem-passes" class="stat-card__val stat-card__val--open">0</strong>
-                        <span class="stat-card__sub stat-card__sub--open">Acesso legítimo 7 dias</span>
+                        <span class="stat-card__sub">Acesso legítimo 7 dias</span>
                     </div>
                 </section>
 
-                <!-- SEÇÃO 1: Ranking ao Vivo de Conteúdos e Olimpíadas -->
-                <section class="telemetry-table-wrapper">
-                    <div class="telemetry-table-head">
-                        <div>
-                            <h3>Ranking ao Vivo de Olimpíadas & Conteúdos (Mais e Menos Acessados)</h3>
-                            <p class="telemetry-table-sub">
-                                Identifica picos de demanda em vésperas de provas e conteúdos com hesitação ou abandono prematuro (&lt;15s).
-                            </p>
-                        </div>
+                <section class="stack-sm">
+                    <div>
+                        <h3>Ranking ao Vivo de Olimpíadas &amp; Conteúdos</h3>
+                        <p class="muted-copy">Picos de demanda e tempo médio de leitura ativa.</p>
                     </div>
-
-                    <table class="telemetry-table">
-                        <thead>
-                            <tr>
-                                <th>Olimpíada / Conteúdo</th>
-                                <th>Demanda / Tendência</th>
-                                <th>Visualizações</th>
-                                <th>Estudo Ativo Médio</th>
-                                <th>Aba em 2º Plano</th>
-                                <th>Taxa de Abandono</th>
-                                <th>Rolagem Média</th>
-                                <th>Engajamento</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbody-ranking-olimpiadas">
-                            <tr>
-                                <td colspan="8" class="telemetry-table__empty">Carregando dados do observatório…</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </section>
-
-                <!-- SEÇÃO 2: Diagrama de Fluxo & Funil de Conversão -->
-                <section class="telemetry-table-wrapper">
-                    <div class="telemetry-table-head">
-                        <div>
-                            <h3>Fluxograma de Rotas & Funil de Navegação dos Estudantes</h3>
-                            <p class="telemetry-table-sub">
-                                Mapeamento completo do caminho: entrada na página inicial, filtragem no calendário e download de materiais.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="funnel-container" id="funnel-container">
-                        <div class="funnel-step">
-                            <div class="funnel-label"><span>1. Início / Landing</span></div>
-                            <div class="funnel-bar-bg"><div class="funnel-bar-fill" id="bar-funnel-1" style="width: 100%;"></div></div>
-                            <div class="funnel-pct" id="pct-funnel-1">100% (Base)</div>
-                        </div>
-                        <div class="funnel-step">
-                            <div class="funnel-label"><span>2. Calendário de Datas</span></div>
-                            <div class="funnel-bar-bg"><div class="funnel-bar-fill" id="bar-funnel-2" style="width: 78%;"></div></div>
-                            <div class="funnel-pct" id="pct-funnel-2">78%</div>
-                        </div>
-                        <div class="funnel-step">
-                            <div class="funnel-label"><span>3. Detalhes de Olimpíada</span></div>
-                            <div class="funnel-bar-bg"><div class="funnel-bar-fill" id="bar-funnel-3" style="width: 58%;"></div></div>
-                            <div class="funnel-pct" id="pct-funnel-3">58%</div>
-                        </div>
-                        <div class="funnel-step">
-                            <div class="funnel-label"><span>4. Provas Anteriores</span></div>
-                            <div class="funnel-bar-bg"><div class="funnel-bar-fill" id="bar-funnel-4" style="width: 42%;"></div></div>
-                            <div class="funnel-pct" id="pct-funnel-4">42%</div>
-                        </div>
-                        <div class="funnel-step">
-                            <div class="funnel-label"><span>5. Download .ics / PDF</span></div>
-                            <div class="funnel-bar-bg"><div class="funnel-bar-fill" id="bar-funnel-5" style="width: 28%;"></div></div>
-                            <div class="funnel-pct" id="pct-funnel-5">28% (Conversão)</div>
-                        </div>
+                    <div class="table-wrapper table-wrapper--responsive">
+                        <table class="telemetry-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Olimpíada</th>
+                                    <th scope="col">Demanda</th>
+                                    <th scope="col">Visualizações</th>
+                                    <th scope="col">Estudo Médio</th>
+                                    <th scope="col">2º Plano</th>
+                                    <th scope="col">Abandono</th>
+                                    <th scope="col">Rolagem</th>
+                                    <th scope="col">Engajamento</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-ranking-olimpiadas">
+                                <tr><td colspan="8">Carregando dados do observatório…</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </section>
 
-                <!-- SEÇÃO 3: Relatório Territorial (UFs) & Análise de Provedores de Rede -->
-                <section class="telemetry-table-wrapper">
-                    <div class="telemetry-table-head">
-                        <div>
-                            <h3>Relatório Territorial de Acessos & Análise de Provedoras (ISP / ASN)</h3>
-                            <p class="telemetry-table-sub">
-                                Cruzamento entre origens territoriais legítimas no Brasil e serviços de datacenter/VPN bloqueados.
-                            </p>
-                        </div>
+                <section class="funnel-container">
+                    <div>
+                        <h3>Fluxograma de Rotas dos Estudantes</h3>
+                        <p class="muted-copy">Proporção de navegação entre portal inicial, agenda, dossiês e acervo de provas.</p>
                     </div>
-
-                    <div class="geo-grid">
-                        <div class="geo-card">
-                            <h4 class="geo-card__title">DISTRIBUIÇÃO POR ESTADO (TOP UFs)</h4>
-                            <ul class="geo-list" id="list-top-ufs">
-                                <li><span>Carregando dados territoriais…</span></li>
-                            </ul>
-                        </div>
-
-                        <div class="geo-card">
-                            <h4 class="geo-card__title">PROVEDORES NACIONAIS LEGÍTIMOS (ISPs)</h4>
-                            <ul class="geo-list" id="list-real-isps">
-                                <li><span>Carregando provedores nacionais…</span></li>
-                            </ul>
-                        </div>
-
-                        <div class="geo-card">
-                            <h4 class="geo-card__title">SERVIÇOS DE VPN BLOQUEADOS (ASNs)</h4>
-                            <ul class="geo-list" id="list-vpn-providers">
-                                <li><span>Carregando provedores de VPN…</span></li>
-                            </ul>
-                        </div>
+                    <div class="funnel-step">
+                        <div class="control-row" style="border:0;padding:0;"><span>1. Portal Inicial</span><span id="pct-funnel-1" class="tabular">100%</span></div>
+                        <div class="funnel-bar-bg"><div class="funnel-bar-fill" id="bar-funnel-1" style="width: 100%;"></div></div>
+                    </div>
+                    <div class="funnel-step">
+                        <div class="control-row" style="border:0;padding:0;"><span>2. Agenda de Datas</span><span id="pct-funnel-2" class="tabular">—</span></div>
+                        <div class="funnel-bar-bg"><div class="funnel-bar-fill" id="bar-funnel-2" style="width: 0%;"></div></div>
+                    </div>
+                    <div class="funnel-step">
+                        <div class="control-row" style="border:0;padding:0;"><span>3. Dossiê de Olimpíada</span><span id="pct-funnel-3" class="tabular">—</span></div>
+                        <div class="funnel-bar-bg"><div class="funnel-bar-fill" id="bar-funnel-3" style="width: 0%;"></div></div>
+                    </div>
+                    <div class="funnel-step">
+                        <div class="control-row" style="border:0;padding:0;"><span>4. Provas Anteriores</span><span id="pct-funnel-4" class="tabular">—</span></div>
+                        <div class="funnel-bar-bg"><div class="funnel-bar-fill" id="bar-funnel-4" style="width: 0%;"></div></div>
+                    </div>
+                    <div class="funnel-step">
+                        <div class="control-row" style="border:0;padding:0;"><span>5. Exportação .ics / Material</span><span id="pct-funnel-5" class="tabular">—</span></div>
+                        <div class="funnel-bar-bg"><div class="funnel-bar-fill" id="bar-funnel-5" style="width: 0%;"></div></div>
                     </div>
                 </section>
 
-                <!-- SEÇÃO 4: Auditoria de "Trocas de Identidade" (identity_switch) -->
-                <section class="telemetry-table-wrapper">
-                    <div class="telemetry-table-head">
-                        <div>
-                            <h3>Auditoria de Reconexão Nacional (identity_switch)</h3>
-                            <p class="telemetry-table-sub">
-                                Rastreia quando o estudante atinge o bloqueio com VPN ativa, desativa o túnel e reconecta via operadora brasileira.
-                            </p>
-                        </div>
-                        <button type="button" id="btn-export-telemetry" class="btn btn--tinted btn--small">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg>
-                            Exportar Telemetria (.json)
-                        </button>
+                <section class="geo-grid">
+                    <div class="geo-card">
+                        <h4>DISTRIBUIÇÃO POR ESTADO (TOP UFs)</h4>
+                        <ul class="geo-list" id="list-top-ufs"><li><span>Carregando…</span></li></ul>
                     </div>
-
-                    <table class="telemetry-table">
-                        <thead>
-                            <tr>
-                                <th>Estudante (Hash Pseudonimizado)</th>
-                                <th>Tempo para Desligar VPN</th>
-                                <th>Origem da VPN (País / Provedor)</th>
-                                <th>Destino Real (Brasil / Operadora)</th>
-                                <th>Dispositivo</th>
-                                <th>Horário</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbody-identity-switches">
-                            <tr>
-                                <td colspan="6" class="telemetry-table__empty">Nenhuma troca de conexão registrada nesta sessão.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </section>
-
-                <!-- SEÇÃO 5: Tentativas Bloqueadas & Reportes de Fronteira -->
-                <section class="telemetry-table-wrapper">
-                    <div class="telemetry-table-head">
-                        <div>
-                            <h3>Tentativas Bloqueadas & Passes de Fronteira</h3>
-                            <p class="telemetry-table-sub">
-                                Histórico de bloqueios de borda e passes temporários emitidos para municípios fronteiriços.
-                            </p>
-                        </div>
-                        <button type="button" id="btn-clear-telemetry" class="btn btn--plain btn--small btn--urgent-text">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-trash"/></svg>
-                            Limpar Histórico
-                        </button>
+                    <div class="geo-card">
+                        <h4>PROVEDORES NACIONAIS (ISPs)</h4>
+                        <ul class="geo-list" id="list-real-isps"><li><span>Carregando…</span></li></ul>
                     </div>
-
-                    <table class="telemetry-table">
-                        <thead>
-                            <tr>
-                                <th>Estudante</th>
-                                <th>Motivo do Bloqueio</th>
-                                <th>Origem Detectada</th>
-                                <th>Provedor / ASN</th>
-                                <th>Cidade Reportada</th>
-                                <th>Passe de Fronteira</th>
-                                <th>Ação do Administrador</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbody-blocked-access">
-                            <tr>
-                                <td colspan="7" class="telemetry-table__empty">Nenhum bloqueio registrado recentemente.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </section>
-
-                <!-- SEÇÃO 6: Perfil de Hardware e Desigualdade Digital (Art. 7º, IV da LGPD) -->
-                <section class="telemetry-table-wrapper">
-                    <div class="telemetry-table-head">
-                        <div>
-                            <h3>Perfil de Hardware e Desigualdade Digital (Art. 7º, IV da LGPD)</h3>
-                            <p class="telemetry-table-sub">
-                                Métricas de inclusão digital sem vínculo nominativo para dimensionar a leveza das páginas.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="hardware-grid">
-                        <div class="hardware-card">
-                            <span class="hardware-card__label">CLASSE DE APARELHOS</span>
-                            <div id="stat-device-dist" class="hardware-card__val">Calculando distribuição…</div>
-                        </div>
-                        <div class="hardware-card">
-                            <span class="hardware-card__label">MEMÓRIA RAM (ENTRADA VS INTERMEDIÁRIO)</span>
-                            <div id="stat-ram-dist" class="hardware-card__val">Calculando faixas de memória…</div>
-                        </div>
-                        <div class="hardware-card">
-                            <span class="hardware-card__label">TIPO DE CONEXÃO</span>
-                            <div id="stat-net-dist" class="hardware-card__val">Calculando redes…</div>
-                        </div>
+                    <div class="geo-card">
+                        <h4>PROVEDORES VPN DETECTADOS</h4>
+                        <ul class="geo-list" id="list-vpn-providers"><li><span>Carregando…</span></li></ul>
                     </div>
                 </section>
 
-                <!-- SEÇÃO 7: Network Simulation Testing Box -->
+                <section class="stack-sm">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-3);">
+                        <h3>Auditoria de Reconexão Nacional (identity_switch)</h3>
+                        <button type="button" id="btn-export-telemetry" class="btn btn--tinted btn--small">Exportar Telemetria (.json)</button>
+                    </div>
+                    <div class="table-wrapper table-wrapper--responsive">
+                        <table class="telemetry-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Estudante</th>
+                                    <th scope="col">Tempo VPN</th>
+                                    <th scope="col">Origem VPN</th>
+                                    <th scope="col">Destino BR</th>
+                                    <th scope="col">Dispositivo</th>
+                                    <th scope="col">Horário</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-identity-switches">
+                                <tr><td colspan="6">Nenhum registro nesta sessão.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="stack-sm">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-3);">
+                        <h3>Avisos Territoriais &amp; Passes de Fronteira</h3>
+                        <button type="button" id="btn-clear-telemetry" class="btn btn--plain btn--small btn--urgent-text">Limpar Histórico</button>
+                    </div>
+                    <div class="table-wrapper table-wrapper--responsive">
+                        <table class="telemetry-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Estudante</th>
+                                    <th scope="col">Motivo</th>
+                                    <th scope="col">Origem</th>
+                                    <th scope="col">Provedor / ASN</th>
+                                    <th scope="col">Cidade</th>
+                                    <th scope="col">Passe</th>
+                                    <th scope="col">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-blocked-access">
+                                <tr><td colspan="7">Nenhum registro recentemente.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="hardware-grid">
+                    <div class="hardware-card">
+                        <span class="stat-card__label">CLASSE DE APARELHOS</span>
+                        <div id="stat-device-dist">Calculando…</div>
+                    </div>
+                    <div class="hardware-card">
+                        <span class="stat-card__label">FAIXA DE MEMÓRIA RAM</span>
+                        <div id="stat-ram-dist">Calculando…</div>
+                    </div>
+                    <div class="hardware-card">
+                        <span class="stat-card__label">TIPO DE CONEXÃO</span>
+                        <div id="stat-net-dist">Calculando…</div>
+                    </div>
+                </section>
+
                 <section class="sim-box">
                     <div>
-                        <h3 class="sim-box__title">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-terminal"/></svg>
-                            Simulador de Auditoria de Rede (Controle Geográfico & VPN)
-                        </h3>
-                        <p class="telemetry-table-sub">
-                            Simule em tempo real a resposta da borda a conexões estrangeiras, túneis VPN comerciais e reconexão nacional:
-                        </p>
+                        <h3>Simulador de Auditoria de Rede (Geolocalização &amp; VPN)</h3>
+                        <p class="muted-copy">Teste como o portal exibe o banner não bloqueante e o diálogo do Passe de Fronteira.</p>
                     </div>
-
                     <div class="sim-grid">
-                        <button type="button" class="sim-btn" id="sim-btn-us">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-globe"/></svg>
-                            Simular Conexão EUA (Bloqueio)
-                        </button>
-                        <button type="button" class="sim-btn" id="sim-btn-vpn">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>
-                            Simular ProtonVPN (AS9009)
-                        </button>
-                        <button type="button" class="sim-btn" id="sim-btn-border">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-globe"/></svg>
-                            Simular Fronteira Paraguai
-                        </button>
-                        <button type="button" class="sim-btn sim-btn--reset" id="sim-btn-reset">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-refresh"/></svg>
-                            Restaurar Conexão Real do Brasil
-                        </button>
+                        <button type="button" class="sim-btn" id="sim-btn-us">Simular Conexão EUA</button>
+                        <button type="button" class="sim-btn" id="sim-btn-vpn">Simular ProtonVPN (AS9009)</button>
+                        <button type="button" class="sim-btn" id="sim-btn-border">Simular Fronteira Paraguai</button>
+                        <button type="button" class="sim-btn" id="sim-btn-reset">Restaurar Conexão Real BR</button>
                     </div>
                 </section>
             </div>
         </main>
     </div>
 
-    <!-- MODAL: ADD / EDIT OLIMPÍADA -->
-    <div id="modal" class="scrim" hidden>
-        <div class="sheet sheet--admin" role="dialog" aria-labelledby="modal-title" aria-modal="true">
-            <span class="sheet__grabber" aria-hidden="true"></span>
-            <header class="sheet__header">
-                <h2 id="modal-title">Cadastrar Olimpíada</h2>
-                <button type="button" id="close-modal-btn" class="btn-close" aria-label="Fechar">
-                    <svg class="icon"><use href="#i-xmark"/></svg>
+    <!-- MODAL: ADD / EDIT OLIMPÍADA (6 Tabs including Schema 2026.2 Content) -->
+    <dialog id="modal" class="co-dialog" closedby="any" aria-labelledby="modal-title">
+        <div class="co-dialog__surface">
+            <header class="co-dialog__header">
+                <h2 id="modal-title" class="co-dialog__title">Cadastrar Olimpíada</h2>
+                <button type="button" id="close-modal-btn" class="btn-icon-close" aria-label="Fechar">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-xmark"/></svg>
                 </button>
             </header>
 
@@ -500,10 +352,10 @@
                 <button type="button" class="tab-btn" data-tab="tab-eventos">Eventos</button>
                 <button type="button" class="tab-btn" data-tab="tab-materiais">Materiais</button>
                 <button type="button" class="tab-btn" data-tab="tab-fontes">Fontes</button>
+                <button type="button" class="tab-btn" data-tab="tab-conteudo">Conteúdo &amp; Prêmios</button>
             </nav>
 
             <form id="modal-form" class="modal-form" novalidate>
-                <!-- TAB GERAL -->
                 <div id="tab-geral" class="tab-panel">
                     <div class="field">
                         <label for="f-sigla">Sigla *</label>
@@ -518,7 +370,7 @@
                         <input id="f-nome" type="text" placeholder="Ex: Olimpíada Brasileira de Matemática…" required>
                     </div>
                     <div class="field">
-                        <label for="f-modalidade">Modalidade</label>
+                        <label for="f-modalidade">Modalidade *</label>
                         <select id="f-modalidade">
                             <option value="">Selecione…</option>
                             <option value="Presencial">Presencial</option>
@@ -540,97 +392,107 @@
                     </div>
                 </div>
 
-                <!-- TAB NÍVEIS -->
                 <div id="tab-niveis" class="tab-panel" hidden>
                     <p class="field-hint">Selecione as etapas escolares elegíveis:</p>
                     <div id="nivel-checkboxes" class="checkbox-group"></div>
                 </div>
 
-                <!-- TAB EVENTOS -->
                 <div id="tab-eventos" class="tab-panel" hidden>
                     <div class="panel-header">
                         <p class="field-hint">Marcos do cronograma oficial:</p>
                         <button type="button" id="add-evento-btn" class="btn btn--tinted btn--small">+ Adicionar Evento</button>
                     </div>
-                    <div id="eventos-empty" class="field-hint" hidden>Nenhum evento adicionado ainda. Clique em "+ Adicionar Evento".</div>
+                    <div id="eventos-empty" class="field-hint" hidden>Nenhum evento adicionado ainda.</div>
                     <div id="eventos-container" class="dynamic-list"></div>
                 </div>
 
-                <!-- TAB MATERIAIS -->
                 <div id="tab-materiais" class="tab-panel" hidden>
                     <div class="panel-header">
                         <p class="field-hint">Bancos de provas e materiais de estudo:</p>
                         <button type="button" id="add-material-btn" class="btn btn--tinted btn--small">+ Adicionar Material</button>
                     </div>
-                    <div id="materiais-empty" class="field-hint" hidden>Nenhum material adicionado ainda. Clique em "+ Adicionar Material".</div>
+                    <div id="materiais-empty" class="field-hint" hidden>Nenhum material adicionado ainda.</div>
                     <div id="materiais-container" class="dynamic-list"></div>
                 </div>
 
-                <!-- TAB FONTES -->
                 <div id="tab-fontes" class="tab-panel" hidden>
                     <div class="panel-header">
                         <p class="field-hint">Fontes oficiais e editais:</p>
                         <button type="button" id="add-fonte-btn" class="btn btn--tinted btn--small">+ Adicionar Fonte</button>
                     </div>
-                    <div id="fontes-empty" class="field-hint" hidden>Nenhuma fonte oficial adicionada ainda. Clique em "+ Adicionar Fonte".</div>
+                    <div id="fontes-empty" class="field-hint" hidden>Nenhuma fonte oficial adicionada ainda.</div>
                     <div id="fontes-container" class="dynamic-list"></div>
+                </div>
+
+                <!-- Tab 6: Rich Content & Awards Schema 2026.2 -->
+                <div id="tab-conteudo" class="tab-panel" hidden>
+                    <div class="field">
+                        <label for="f-incentivo">Frase de Incentivo / Gancho</label>
+                        <textarea id="f-incentivo" rows="2" placeholder="Ex: Abre caminho para bolsas PIC CNPq e Vagas Olímpicas…"></textarea>
+                    </div>
+                    <div class="filters-grid">
+                        <div class="field">
+                            <label for="f-como-inscricao">Como se inscrever</label>
+                            <input id="f-como-inscricao" type="text" placeholder="Ex: Institucional pela escola">
+                        </div>
+                        <div class="field">
+                            <label for="f-como-custo">Taxa / Custo</label>
+                            <input id="f-como-custo" type="text" placeholder="Ex: 100% gratuita para rede pública">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="f-como-formato">Formato e Fases</label>
+                        <input id="f-como-formato" type="text" placeholder="Ex: 2 fases (1ª objetiva; 2ª discursiva)">
+                    </div>
+                    <div class="field">
+                        <label for="f-como-seletiva">Projeção / Seletivas Internacionais</label>
+                        <input id="f-como-seletiva" type="text" placeholder="Ex: Classifica para OBM e IMO">
+                    </div>
+                    <div class="field">
+                        <label for="f-premiacoes-resumo">Resumo de Premiações (1 por linha)</label>
+                        <textarea id="f-premiacoes-resumo" rows="3" placeholder="Medalha de Ouro Nacional&#10;Bolsa CNPq PIC Jr."></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="f-premiacoes-fases-json">Premiações por Fase (JSON opcional)</label>
+                        <textarea id="f-premiacoes-fases-json" rows="4" class="tabular" placeholder='[{"etapa":"2ª Fase","titulo":"Medalha Nacional","premios":["..."]}]'></textarea>
+                    </div>
                 </div>
 
                 <div id="modal-error" class="login-alert login-alert--error" hidden>
                     <strong id="modal-error-text"></strong>
                 </div>
 
-                <footer class="sheet__footer">
+                <footer class="co-dialog__footer" style="margin-inline:calc(var(--space-5) * -1);margin-block-end:calc(var(--space-5) * -1);">
                     <button type="button" id="cancel-btn" class="btn btn--tinted">Cancelar</button>
                     <button type="submit" id="save-btn" class="btn btn--prominent">Salvar Alterações</button>
                 </footer>
             </form>
         </div>
-    </div>
+    </dialog>
 
     <!-- CONFIRM DELETE DIALOG -->
-    <div id="confirm-dialog" class="scrim" hidden>
-        <div class="sheet sheet--compact" role="alertdialog" aria-labelledby="confirm-dialog-title" aria-modal="true">
-            <span class="sheet__grabber" aria-hidden="true"></span>
-            <header class="sheet__header">
-                <h2 id="confirm-dialog-title">Excluir Olimpíada</h2>
+    <dialog id="confirm-dialog" class="co-dialog co-dialog--compact" closedby="any" aria-labelledby="confirm-dialog-title">
+        <div class="co-dialog__surface">
+            <header class="co-dialog__header">
+                <h2 id="confirm-dialog-title" class="co-dialog__title">Excluir Olimpíada</h2>
             </header>
-            <div class="sheet__body">
+            <div class="co-dialog__body stack-sm">
                 <p>Tem certeza de que deseja excluir permanentemente <strong id="confirm-delete-sigla"></strong>?</p>
-                <p class="field-hint">Esta ação atualiza os dados em memória. Lembre-se de exportar o JSON para persistir no repositório.</p>
+                <p class="field-hint">Lembre-se de exportar o arquivo JSON após salvar para persistir no repositório.</p>
             </div>
-            <footer class="sheet__footer">
+            <footer class="co-dialog__footer">
                 <button type="button" id="cancel-delete-btn" class="btn btn--tinted">Cancelar</button>
                 <button type="button" id="confirm-delete-btn" class="btn btn--urgent">Excluir Definitivamente</button>
             </footer>
         </div>
-    </div>
+    </dialog>
 
-    <!-- Mobile Tabbar -->
-    <nav class="tabbar" aria-label="Navegação principal">
-        <a href="index.html">
-            <svg class="icon" aria-hidden="true"><use href="#i-house"/></svg><span>Início</span>
-        </a>
-        <a href="calendario.html">
-            <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Linha do Tempo</span>
-        </a>
-        <a href="provas.html">
-            <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Catálogo</span>
-        </a>
-        <a href="programas.html">
-            <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><span>Programas</span>
-        </a>
-        <a href="admin.html" aria-current="page">
-            <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Gestão</span>
-        </a>
-    </nav>
-
-    <!-- Toast Container -->
     <div id="toast-container" class="toasts" aria-live="polite"></div>
 
     <script src="dados.js"></script>
     <script src="telemetry.js"></script>
     <script src="security.js"></script>
+    <script src="shared-shell.js"></script>
     <script src="admin.js"></script>
 </body>
 

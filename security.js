@@ -186,115 +186,133 @@
         };
     }
 
-    // ─── Restriction Modal Renderer ──────────────────────────────
-    function showRestrictedModal({ country, asn, isp, reason }) {
-        // Remove previous instance if any
-        const existing = document.getElementById('territorial-block-modal');
-        if (existing) existing.remove();
+    const GEO_DISMISS_KEY = 'calolimpico_geo_banner_dismissed_v1';
 
-        const isVpn = reason === 'VPN_ASN_DETECTED';
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Desconhecido';
-        const isTzBrazil = BRAZIL_TIMEZONES.has(tz);
+    function escapeSecHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
 
-        const modalHtml = `
-            <div id="territorial-block-modal" class="scrim" style="z-index: 9999; backdrop-filter: blur(28px); background: rgba(10, 12, 16, 0.85);" role="alertdialog" aria-modal="true" aria-labelledby="geo-block-title">
-                <div class="sheet sheet--compact" style="max-width: 32rem; animation: sheet-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; box-shadow: 0 24px 60px -12px rgba(0,0,0,0.7); border: 1px solid rgba(255, 255, 255, 0.12);">
-                    <header class="sheet__header" style="padding-top: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--separator);">
-                        <div style="display: flex; align-items: center; gap: 0.75rem;">
-                            <span style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 149, 0, 0.15); color: #FF9500; font-size: 1.35rem;" aria-hidden="true">
-                                🛡️
-                            </span>
-                            <div>
-                                <h2 id="geo-block-title" style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--label);">Acesso Restrito ao Território Nacional</h2>
-                                <p style="margin: 0.15rem 0 0; font-size: 0.8rem; color: var(--label-2);">Plataforma oficial de competições científicas do Brasil</p>
-                            </div>
-                        </div>
-                    </header>
+    function openSecurityDialog(dialog) {
+        if (!dialog) return;
+        if (window.CalendarioShell && typeof window.CalendarioShell.openDialog === 'function') {
+            window.CalendarioShell.openDialog(dialog);
+            return;
+        }
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
+    }
 
-                    <div class="sheet__body" style="padding: 1.25rem 1.5rem; display: grid; gap: 1rem;">
-                        <p style="margin: 0; font-size: 0.925rem; line-height: 1.55; color: var(--label-2);">
-                            ${isVpn
-                                ? `Identificamos que sua conexão passa por uma <strong>VPN, Proxy ou Datacenter</strong> (<code>AS${asn} — ${isp}</code>). Por motivos de segurança e gratuidade dos servidores, o acesso é exclusivo para conexões residenciais e escolares do Brasil sem intermediários.`
-                                : `Identificamos uma conexão originada fora do Brasil (País detectado: <strong>${country}</strong>). O Calendário Olímpico é um projeto voltado aos estudantes e professores em território brasileiro.`
-                            }
-                        </p>
+    function closeSecurityDialog(dialog) {
+        if (!dialog) return;
+        if (window.CalendarioShell && typeof window.CalendarioShell.closeDialog === 'function') {
+            window.CalendarioShell.closeDialog(dialog);
+            return;
+        }
+        if (typeof dialog.close === 'function') dialog.close();
+        else dialog.removeAttribute('open');
+    }
 
-                        <div style="padding: 0.85rem 1rem; border-radius: var(--r-sm); background: var(--fill); border: 1px solid var(--separator); font-size: 0.825rem; display: grid; gap: 0.3rem;">
-                            <div style="display: flex; justify-content: space-between; color: var(--label-2);">
-                                <span>Origem Detectada:</span>
-                                <strong style="color: var(--label);">${country} ${isVpn ? '(Rede VPN / Servidor)' : ''}</strong>
-                            </div>
-                            <div style="display: flex; justify-content: space-between; color: var(--label-2);">
-                                <span>Provedora de Tráfego:</span>
-                                <strong style="color: var(--label); max-width: 16ch; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">${isp || `AS${asn}`}</strong>
-                            </div>
-                            <div style="display: flex; justify-content: space-between; color: var(--label-2);">
-                                <span>Fuso Horário Local:</span>
-                                <strong style="color: var(--label);">${tz}</strong>
-                            </div>
-                        </div>
+    function openFrontierDialog({ country, asn, isp, isVpn, tz, isTzBrazil, strictMode = false }) {
+        const prev = document.getElementById('frontier-pass-dialog');
+        if (prev) prev.remove();
 
-                        <div style="display: grid; gap: 0.6rem; margin-top: 0.5rem;">
-                            <button type="button" id="btn-reload-after-vpn" class="btn btn--prominent" style="width: 100%; justify-content: center; min-height: 44px; font-weight: 700;">
-                                Já desliguei minha VPN / Tentar Novamente
-                            </button>
-                        </div>
+        const dialog = document.createElement('dialog');
+        dialog.id = 'frontier-pass-dialog';
+        dialog.className = 'co-dialog co-dialog--compact';
+        dialog.setAttribute('closedby', strictMode ? 'none' : 'any');
+        dialog.setAttribute('aria-labelledby', 'geo-dialog-title');
 
-                        <!-- Anti-Injustice Frontier Section -->
-                        <details id="frontier-details" style="border-top: 1px solid var(--separator); padding-top: 0.75rem; font-size: 0.85rem; color: var(--label-2);">
-                            <summary style="cursor: pointer; font-weight: 600; color: var(--accent); user-select: none;">
-                                🇧🇷 Estou no Brasil ou em região de fronteira e fui bloqueado por engano
-                            </summary>
+        const safeCountry = escapeSecHtml(country || 'Exterior');
+        const safeIsp = escapeSecHtml(isp || (asn ? `AS${asn}` : 'Rede externa'));
+        const safeTz = escapeSecHtml(tz);
 
-                            <div style="margin-top: 0.85rem; display: grid; gap: 0.75rem; background: var(--bg); padding: 1rem; border-radius: var(--r-sm); border: 1px solid var(--separator);">
-                                <p style="margin: 0; font-size: 0.8rem; line-height: 1.45;">
-                                    Operadoras locais em cidades de fronteira (como Foz do Iguaçu, Ponta Porã ou Santana do Livramento) muitas vezes roteiam tráfego por cabos vizinhos. Validamos seu fuso horário (<strong>${tz}</strong>):
-                                    <span style="color: ${isTzBrazil ? 'var(--open)' : 'var(--urgent)'}; font-weight: 700;">
-                                        ${isTzBrazil ? '✓ Compatível com o Brasil' : '⚠️ Fuso externo'}
-                                    </span>.
-                                </p>
-
-                                <div class="field" style="display: grid; gap: 0.25rem;">
-                                    <label for="frontier-city-select" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--label-2);">Sua Cidade / Município Real:</label>
-                                    <select id="frontier-city-select" style="min-height: 40px; padding: 0.4rem 0.6rem; border-radius: var(--r-sm); border: 1px solid var(--separator); background: var(--surface); color: var(--label); font-size: 0.85rem;">
-                                        ${FRONTIER_CITIES.map(c => `<option value="${c.city} - ${c.uf}">${c.city} (${c.uf}) — Fronteira ${c.country_border}</option>`).join('')}
-                                    </select>
-                                </div>
-
-                                <button type="button" id="btn-request-border-pass" class="btn btn--tinted" style="width: 100%; justify-content: center; min-height: 40px; font-weight: 600;">
-                                    Emitir Passe Temporário de Fronteira (7 dias)
-                                </button>
-                            </div>
-                        </details>
+        dialog.innerHTML = `
+            <div class="co-dialog__surface">
+                <header class="co-dialog__header">
+                    <div class="co-dialog__title-wrap">
+                        <span class="badge-pill badge-pill--gold">
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>
+                            ${isVpn ? 'Proxy / VPN detectada' : 'Conexão fora do território'}
+                        </span>
+                        <h2 id="geo-dialog-title" class="co-dialog__title">Verificação regional da conexão</h2>
                     </div>
+                    ${strictMode ? '' : `
+                    <button type="button" class="btn-icon-close" data-close-geo aria-label="Fechar janela">
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-xmark"/></svg>
+                    </button>`}
+                </header>
 
-                    <footer class="sheet__footer" style="padding: 0.75rem 1.5rem; justify-content: center; background: transparent; border-top: 1px solid var(--separator);">
-                        <a href="privacidade.html" style="font-size: 0.8rem; color: var(--label-2); text-decoration: underline;">
-                            Saiba por que este controle existe em nossa Política de Privacidade & LGPD
-                        </a>
-                    </footer>
+                <div class="co-dialog__body stack-md">
+                    <p class="muted-copy">
+                        ${isVpn
+                            ? `Detectamos tráfego roteado por VPN, proxy ou datacenter (<code>AS${escapeSecHtml(asn)} — ${safeIsp}</code>). Se estiver em cidade brasileira ou rede escolar, você pode revalidar ou emitir um Passe de Fronteira de 7 dias.`
+                            : `Seu IP aparenta origem fora do Brasil (<strong>${safeCountry}</strong>). Para proteger a infraestrutura gratuita dedicada a estudantes brasileiros, oferecemos emissão instantânea de Passe de Fronteira caso esteja em território nacional.`
+                        }
+                    </p>
+
+                    <dl class="geo-meta-list">
+                        <div>
+                            <dt>Origem detectada</dt>
+                            <dd class="tabular">${safeCountry}${isVpn ? ' (VPN / Servidor)' : ''}</dd>
+                        </div>
+                        <div>
+                            <dt>Provedor</dt>
+                            <dd>${safeIsp}</dd>
+                        </div>
+                        <div>
+                            <dt>Fuso horário local</dt>
+                            <dd class="tabular">${safeTz} · ${isTzBrazil ? 'Compatível com BR' : 'Fuso externo'}</dd>
+                        </div>
+                    </dl>
+
+                    <div class="frontier-box stack-sm">
+                        <div class="field">
+                            <label for="frontier-city-select">Cidade brasileira ou região de fronteira</label>
+                            <select id="frontier-city-select">
+                                ${FRONTIER_CITIES.map(c => `<option value="${escapeSecHtml(c.city)} - ${escapeSecHtml(c.uf)}">${escapeSecHtml(c.city)} (${escapeSecHtml(c.uf)}) — Fronteira ${escapeSecHtml(c.country_border)}</option>`).join('')}
+                            </select>
+                        </div>
+                        <button type="button" id="btn-request-border-pass" class="btn btn--prominent btn--full">
+                            Emitir Passe Temporário de Fronteira (7 dias)
+                        </button>
+                        <button type="button" id="btn-reload-after-vpn" class="btn btn--tinted btn--full">
+                            Já desliguei minha VPN / Revalidar conexão
+                        </button>
+                    </div>
                 </div>
+
+                <footer class="co-dialog__footer">
+                    <a href="privacidade.html" class="btn-plain">Privacidade e transparência territorial &rarr;</a>
+                </footer>
             </div>
         `;
 
-        document.body.insertAdjacentHTML('beforeend', modalHtml);
-
-        // Bind events
-        const reloadBtn = document.getElementById('btn-reload-after-vpn');
-        if (reloadBtn) {
-            reloadBtn.addEventListener('click', () => {
-                window.location.reload();
-            });
+        document.body.appendChild(dialog);
+        if (window.CalendarioShell && typeof window.CalendarioShell.bindDialogAccessibility === 'function') {
+            window.CalendarioShell.bindDialogAccessibility(dialog);
         }
 
-        const borderPassBtn = document.getElementById('btn-request-border-pass');
-        const citySelect = document.getElementById('frontier-city-select');
+        const closeBtn = dialog.querySelector('[data-close-geo]');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => closeSecurityDialog(dialog));
+        }
+
+        const reloadBtn = dialog.querySelector('#btn-reload-after-vpn');
+        if (reloadBtn) {
+            reloadBtn.addEventListener('click', () => window.location.reload());
+        }
+
+        const borderPassBtn = dialog.querySelector('#btn-request-border-pass');
+        const citySelect = dialog.querySelector('#frontier-city-select');
         if (borderPassBtn && citySelect) {
             borderPassBtn.addEventListener('click', () => {
                 const [cityName, uf] = citySelect.value.split(' - ');
                 issueBorderPass(cityName, uf || 'BR');
 
-                // Track in telemetry
                 if (window.CalendarioTelemetry) {
                     window.CalendarioTelemetry.trackBorderReport({
                         detected_country: country,
@@ -304,20 +322,98 @@
                     });
                 }
 
-                // Remove modal
-                const modalEl = document.getElementById('territorial-block-modal');
-                if (modalEl) modalEl.remove();
+                const banner = document.getElementById('territorial-advisory-banner');
+                if (banner) banner.remove();
+                closeSecurityDialog(dialog);
 
                 if (window.CalendarioTelemetry && window.CalendarioTelemetry.trackSessionStart) {
-                    window.CalendarioTelemetry.trackSessionStart({ country: 'BR (Passe Fronteira)', region: uf, city: cityName, isp: isp, asn: asn });
+                    window.CalendarioTelemetry.trackSessionStart({
+                        country: 'BR (Passe Fronteira)',
+                        region: uf,
+                        city: cityName,
+                        isp: isp,
+                        asn: asn
+                    });
                 }
 
-                showWelcomeToast(`✓ Passe de fronteira emitido para ${cityName}! Acesso liberado por 7 dias.`);
+                showWelcomeToast(`Passe de fronteira emitido para ${cityName}. Acesso válido por 7 dias.`);
+            });
+        }
+
+        openSecurityDialog(dialog);
+    }
+
+    // ─── Non-Blocking Territorial Advisory Banner Renderer ──────
+    function showRestrictedModal({ country, asn, isp, reason }) {
+        const isVpn = reason === 'VPN_ASN_DETECTED';
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Desconhecido';
+        const isTzBrazil = BRAZIL_TIMEZONES.has(tz);
+
+        if (window.CALENDARIO_STRICT_GEO === true) {
+            openFrontierDialog({ country, asn, isp, isVpn, tz, isTzBrazil, strictMode: true });
+            return;
+        }
+
+        try {
+            if (sessionStorage.getItem(GEO_DISMISS_KEY) === '1') return;
+        } catch (_) {}
+
+        const existing = document.getElementById('territorial-advisory-banner');
+        if (existing) existing.remove();
+
+        const safeCountry = escapeSecHtml(country || 'Exterior');
+        const safeIsp = escapeSecHtml(isp || `AS${asn || 'Externo'}`);
+
+        const banner = document.createElement('aside');
+        banner.id = 'territorial-advisory-banner';
+        banner.className = 'advisory-banner';
+        banner.setAttribute('aria-label', 'Aviso territorial de conexão');
+        banner.innerHTML = `
+            <div class="wrap advisory-banner__inner">
+                <div class="advisory-banner__copy">
+                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>
+                    <span>
+                        ${isVpn
+                            ? `Conexão via VPN/Proxy detectada (<strong>${safeIsp}</strong>). A navegação segue liberada.`
+                            : `Conexão aparente fora do Brasil (<strong>${safeCountry}</strong>). Se estiver em região de fronteira, emita o passe local.`
+                        }
+                    </span>
+                </div>
+                <div class="advisory-banner__actions">
+                    <button type="button" id="btn-open-frontier-dialog" class="btn btn--tinted btn--small">Passe de Fronteira</button>
+                    <button type="button" id="btn-dismiss-geo-banner" class="btn-plain">Dispensar aviso</button>
+                </div>
+            </div>
+        `;
+
+        const header = document.querySelector('header.site-header, header#navbar, header.navbar--admin');
+        if (header && header.parentNode) {
+            header.insertAdjacentElement('afterend', banner);
+        } else {
+            document.body.prepend(banner);
+        }
+
+        const openBtn = banner.querySelector('#btn-open-frontier-dialog');
+        if (openBtn) {
+            openBtn.addEventListener('click', () => {
+                openFrontierDialog({ country, asn, isp, isVpn, tz, isTzBrazil, strictMode: false });
+            });
+        }
+
+        const dismissBtn = banner.querySelector('#btn-dismiss-geo-banner');
+        if (dismissBtn) {
+            dismissBtn.addEventListener('click', () => {
+                try { sessionStorage.setItem(GEO_DISMISS_KEY, '1'); } catch (_) {}
+                banner.remove();
             });
         }
     }
 
     function showWelcomeToast(msg) {
+        if (window.CalendarioShell && typeof window.CalendarioShell.toast === 'function') {
+            window.CalendarioShell.toast(msg, 'success');
+            return;
+        }
         let container = document.getElementById('toast-container');
         if (!container) {
             container = document.createElement('div');
@@ -327,10 +423,13 @@
         }
 
         const toast = document.createElement('div');
-        toast.className = 'toast-message';
-        toast.innerHTML = `<span style="color:#5BD67A;">●</span><span>${msg}</span>`;
+        toast.className = 'toast toast--success';
+        toast.setAttribute('role', 'status');
+        const span = document.createElement('span');
+        span.textContent = msg;
+        toast.appendChild(span);
         container.appendChild(toast);
-        setTimeout(() => toast.remove(), 4000);
+        setTimeout(() => toast.remove(), 3500);
     }
 
     // ─── Identity Switch Check ───────────────────────────────────
@@ -435,6 +534,7 @@
     // Expose simulation helper for admin dashboard
     window.CalendarioSecurity = {
         simulateGeo(geoData) {
+            try { sessionStorage.removeItem(GEO_DISMISS_KEY); } catch (_) {}
             if (!geoData) {
                 localStorage.removeItem(SIMULATED_GEO_KEY);
             } else {

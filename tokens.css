@@ -1,0 +1,281 @@
+/* ==========================================================================
+   CALENDARIO OLIMPICO — DESIGN TOKENS
+   Arquivo Olimpico — editorial scientific atlas
+   Warm paper, deep ink, vermilion signal & medal gold
+   ========================================================================== */
+
+:root {
+    color-scheme: light dark;
+    accent-color: light-dark(#C0391D, #FF7A55);
+    scrollbar-color: var(--ink-muted) var(--surface-raised);
+
+    /* Typography — Editorial Serif Display + Geometric UI + Technical Mono */
+    --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-ui: 'Instrument Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+
+    /* Progressive Gradient Color-Space Fallbacks */
+    --in-oklab: ;
+    --in-oklch: ;
+
+    /* Editorial Archive Geometry */
+    --bezel-pad: 6px;
+    --radius-bezel-outer: 20px;
+    --radius-bezel-inner: 15px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-pill: 999px;
+
+    /* Deep Ink Stage (always dark, for the wordmark and synth modules) */
+    --stage-bg: #0B1420;
+    --stage-surface: #111E2C;
+    --stage-surface-raised: #1A2A3A;
+    --stage-border: #2C4054;
+    --stage-ink: #F2ECE0;
+    --stage-ink-muted: #A9B9C7;
+    --stage-highlight: #8FD3FF;
+
+    /* 4pt Architectural Spacing Scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --container-max: 1220px;
+
+    /* Core Signal Tokens (legacy --volt name now carries medal gold) */
+    --volt: #E8B44A;
+    --volt-ink: #1B1408;
+    --signal: #C0391D;
+    --signal-ink: #FFF8F2;
+
+    /* Warm Paper & Lithograph Ink -> Night Archive */
+    --canvas: light-dark(#F4EFE4, #0C1620);
+    --surface: light-dark(#FBF7EE, #111E2B);
+    --surface-raised: light-dark(#EAE2D2, #182736);
+    --surface-subtle: light-dark(#DFD5C2, #20313F);
+    --grid-line: light-dark(rgba(21, 33, 44, 0.10), rgba(242, 236, 224, 0.06));
+
+    --ink: light-dark(#15212C, #F2ECE0);
+    --ink-muted: light-dark(#4B5A67, #BCC7D1);
+    --ink-subtle: light-dark(#6D7B87, #93A2AF);
+    --ink-line: light-dark(#15212C, #E9E2D4);
+
+    --border: light-dark(rgba(21, 33, 44, 0.20), rgba(242, 236, 224, 0.18));
+    --border-strong: light-dark(#15212C, #E9E2D4);
+    --border-hard: light-dark(#15212C, #E9E2D4);
+
+    /* Primary Interactive Accent (Vermilion Signal) */
+    --accent: light-dark(#C0391D, #FF7A55);
+    --accent-hover: light-dark(#A62E15, #FF9475);
+    --accent-ink: light-dark(#FFF8F2, #1B0D08);
+    --accent-soft: light-dark(rgba(192, 57, 29, 0.12), rgba(255, 122, 85, 0.20));
+
+    /* Semantic Status */
+    --status-open: light-dark(#1C6B47, #74DCA6);
+    --status-open-bg: light-dark(#D6EDDD, #103024);
+    --status-soon: light-dark(#8A5A00, #F2C557);
+    --status-soon-bg: light-dark(#F6E8C2, #33270C);
+    --status-closed: light-dark(#4B5A67, #9FACB8);
+    --status-closed-bg: light-dark(#E3D9C6, #1E2B37);
+
+    /* Color-Blocked Collectible Discipline Headers (AA >= 5:1 guaranteed) */
+    --subj-math: #23408E;
+    --subj-math-ink: #FFFFFF;
+
+    --subj-physics: #5A2A7E;
+    --subj-physics-ink: #FFFFFF;
+
+    --subj-astro: #A01F45;
+    --subj-astro-ink: #FFFFFF;
+
+    --subj-code: #0F2E44;
+    --subj-code-ink: #8FD3FF;
+
+    --subj-chem: #12543E;
+    --subj-chem-ink: #FFFFFF;
+
+    --subj-bio: #C9D94A;
+    --subj-bio-ink: #15212C;
+
+    --subj-eco: #D9851C;
+    --subj-eco-ink: #15212C;
+
+    --subj-ling: #95182F;
+    --subj-ling-ink: #FFFFFF;
+
+    --subj-multi: #15212C;
+    --subj-multi-ink: #E8B44A;
+
+    /* Soft Editorial Elevation */
+    --shadow-hard-sm: light-dark(0 1px 2px rgba(21, 33, 44, 0.12), 0 1px 2px rgba(0, 0, 0, 0.50));
+    --shadow-hard: light-dark(0 10px 26px -16px rgba(21, 33, 44, 0.45), 0 14px 30px -18px rgba(0, 0, 0, 0.70));
+    --shadow-hard-lg: light-dark(0 26px 50px -28px rgba(21, 33, 44, 0.50), 0 30px 60px -30px rgba(0, 0, 0, 0.80));
+    --shadow-volt: 0 18px 44px -24px rgba(192, 57, 29, 0.60);
+
+    /* Alias standard shadow tokens onto editorial elevation */
+    --shadow-sm: var(--shadow-hard-sm);
+    --shadow-md: var(--shadow-hard);
+    --shadow-lg: var(--shadow-hard-lg);
+    --shadow-elevated: light-dark(0 34px 70px -34px rgba(21, 33, 44, 0.55), 0 40px 80px -36px rgba(0, 0, 0, 0.85));
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 130ms;
+    --dur-med: 240ms;
+}
+
+@supports (background: linear-gradient(in oklch, red, blue)) {
+    :root {
+        --in-oklab: in oklab;
+        --in-oklch: in oklch;
+    }
+}
+
+/* Explicit User Theme Override */
+html[data-theme="light"],
+html[data-theme-resolved="light"] {
+    color-scheme: light;
+    --canvas: #F4EFE4;
+    --surface: #FBF7EE;
+    --surface-raised: #EAE2D2;
+    --surface-subtle: #DFD5C2;
+    --grid-line: rgba(21, 33, 44, 0.10);
+    --ink: #15212C;
+    --ink-muted: #4B5A67;
+    --ink-subtle: #6D7B87;
+    --ink-line: #15212C;
+    --border: rgba(21, 33, 44, 0.20);
+    --border-strong: #15212C;
+    --border-hard: #15212C;
+    --accent: #C0391D;
+    --accent-hover: #A62E15;
+    --accent-ink: #FFF8F2;
+    --accent-soft: rgba(192, 57, 29, 0.12);
+    --status-open: #1C6B47;
+    --status-open-bg: #D6EDDD;
+    --status-soon: #8A5A00;
+    --status-soon-bg: #F6E8C2;
+    --status-closed: #4B5A67;
+    --status-closed-bg: #E3D9C6;
+    --shadow-hard-sm: 0 1px 2px rgba(21, 33, 44, 0.12);
+    --shadow-hard: 0 10px 26px -16px rgba(21, 33, 44, 0.45);
+    --shadow-hard-lg: 0 26px 50px -28px rgba(21, 33, 44, 0.50);
+    --shadow-elevated: 0 34px 70px -34px rgba(21, 33, 44, 0.55);
+}
+
+html[data-theme="dark"],
+html[data-theme-resolved="dark"] {
+    color-scheme: dark;
+    --canvas: #0C1620;
+    --surface: #111E2B;
+    --surface-raised: #182736;
+    --surface-subtle: #20313F;
+    --grid-line: rgba(242, 236, 224, 0.06);
+    --ink: #F2ECE0;
+    --ink-muted: #BCC7D1;
+    --ink-subtle: #93A2AF;
+    --ink-line: #E9E2D4;
+    --border: rgba(242, 236, 224, 0.18);
+    --border-strong: #E9E2D4;
+    --border-hard: #E9E2D4;
+    --accent: #FF7A55;
+    --accent-hover: #FF9475;
+    --accent-ink: #1B0D08;
+    --accent-soft: rgba(255, 122, 85, 0.20);
+    --status-open: #74DCA6;
+    --status-open-bg: #103024;
+    --status-soon: #F2C557;
+    --status-soon-bg: #33270C;
+    --status-closed: #9FACB8;
+    --status-closed-bg: #1E2B37;
+    --shadow-hard-sm: 0 1px 2px rgba(0, 0, 0, 0.50);
+    --shadow-hard: 0 14px 30px -18px rgba(0, 0, 0, 0.70);
+    --shadow-hard-lg: 0 30px 60px -30px rgba(0, 0, 0, 0.80);
+    --shadow-elevated: 0 40px 80px -36px rgba(0, 0, 0, 0.85);
+}
+
+@supports not (color: light-dark(white, black)) {
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]):not([data-theme-resolved="light"]) {
+            --canvas: #0C1620;
+            --surface: #111E2B;
+            --surface-raised: #182736;
+            --surface-subtle: #20313F;
+            --grid-line: rgba(242, 236, 224, 0.06);
+            --ink: #F2ECE0;
+            --ink-muted: #BCC7D1;
+            --ink-subtle: #93A2AF;
+            --ink-line: #E9E2D4;
+            --border: rgba(242, 236, 224, 0.18);
+            --border-strong: #E9E2D4;
+            --border-hard: #E9E2D4;
+            --accent: #FF7A55;
+            --accent-hover: #FF9475;
+            --accent-ink: #1B0D08;
+            --accent-soft: rgba(255, 122, 85, 0.20);
+            --status-open: #74DCA6;
+            --status-open-bg: #103024;
+            --status-soon: #F2C557;
+            --status-soon-bg: #33270C;
+            --status-closed: #9FACB8;
+            --status-closed-bg: #1E2B37;
+            --shadow-hard-sm: 0 1px 2px rgba(0, 0, 0, 0.50);
+            --shadow-hard: 0 14px 30px -18px rgba(0, 0, 0, 0.70);
+            --shadow-hard-lg: 0 30px 60px -30px rgba(0, 0, 0, 0.80);
+            --shadow-elevated: 0 40px 80px -36px rgba(0, 0, 0, 0.85);
+        }
+    }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+}
+
+@media (forced-colors: active) {
+    :root,
+    html[data-theme="light"],
+    html[data-theme="dark"],
+html[data-theme-resolved="dark"] {
+        --canvas: Canvas;
+        --surface: Canvas;
+        --surface-raised: Canvas;
+        --surface-subtle: Canvas;
+        --ink: CanvasText;
+        --ink-muted: CanvasText;
+        --ink-subtle: GrayText;
+        --ink-line: ButtonText;
+        --border: ButtonBorder;
+        --border-strong: Highlight;
+        --border-hard: ButtonBorder;
+        --accent: Highlight;
+        --accent-hover: Highlight;
+        --accent-ink: HighlightText;
+        --volt: Highlight;
+        --volt-ink: HighlightText;
+        --signal: Highlight;
+        --signal-ink: HighlightText;
+        --stage-bg: Canvas;
+        --stage-surface: Canvas;
+        --stage-ink: CanvasText;
+        --stage-border: ButtonBorder;
+        --shadow-hard-sm: none;
+        --shadow-hard: none;
+        --shadow-hard-lg: none;
+        --shadow-volt: none;
+        --shadow-sm: none;
+        --shadow-md: none;
+        --shadow-lg: none;
+        --shadow-elevated: none;
+    }
+}

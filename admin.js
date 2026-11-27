@@ -70,6 +70,13 @@
     const fMaterias       = document.getElementById('f-materias');
     const fDescricao      = document.getElementById('f-descricao');
     const fSiteOficial    = document.getElementById('f-site-oficial');
+    const fIncentivo      = document.getElementById('f-incentivo');
+    const fComoInscricao  = document.getElementById('f-como-inscricao');
+    const fComoFormato    = document.getElementById('f-como-formato');
+    const fComoCusto      = document.getElementById('f-como-custo');
+    const fComoSeletiva   = document.getElementById('f-como-seletiva');
+    const fPremResumo     = document.getElementById('f-premiacoes-resumo');
+    const fPremFasesJson  = document.getElementById('f-premiacoes-fases-json');
     const eventosListEl   = document.getElementById('eventos-container');
     const eventosEmpty    = document.getElementById('eventos-empty');
     const materiaisListEl = document.getElementById('materiais-container');
@@ -292,11 +299,12 @@
         olimpiadas.forEach(o => {
             if (!o.descricao) semDesc++;
             if (!o.eventos || o.eventos.length === 0) { semEvento++; return; }
-            const inscEv = o.eventos.find(e => e.tipo === 'Inscrição');
-            if (inscEv) {
-                const fim = inscEv['data-f'] || inscEv.data || '';
-                if (fim && new Date(fim + 'T23:59:59') >= hoje) inscAberta++;
-            }
+            const hasOpenInsc = o.eventos.some(e => {
+                if (e.tipo !== 'Inscrição') return false;
+                const fim = e['data-f'] || e.data || '';
+                return fim && new Date(fim + 'T23:59:59') >= hoje;
+            });
+            if (hasOpenInsc) inscAberta++;
         });
 
         if (statTotal) statTotal.textContent = total;
@@ -373,9 +381,9 @@
                 </div>
 
                 <div class="admin-card__stats-chips">
-                    <span>📅 <strong>${eventCount}</strong> evento${eventCount !== 1 ? 's' : ''}</span>
-                    <span>📚 <strong>${matCount}</strong> material${matCount !== 1 ? 'is' : ''}</span>
-                    <span>${hasDesc ? '✅ Com Descrição' : '⚠️ Sem Descrição'}</span>
+                    <span class="tag"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>${eventCount}</strong> ${eventCount === 1 ? 'evento' : 'eventos'}</span></span>
+                    <span class="tag"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-book"/></svg><span><strong>${matCount}</strong> ${matCount === 1 ? 'material' : 'materiais'}</span></span>
+                    <span class="tag">${hasDesc ? 'Com Descrição' : 'Sem Descrição'}</span>
                     ${o.site_oficial ? `<a href="${escAttr(o.site_oficial)}" target="_blank" rel="noopener noreferrer" class="link-more">Site Oficial &rarr;</a>` : ''}
                 </div>
             </div>`;
@@ -448,6 +456,20 @@
         if (fDescricao) fDescricao.value = o ? (o.descricao || '') : '';
         if (fSiteOficial) fSiteOficial.value = o ? (o.site_oficial || '') : '';
 
+        // Tab 6 rich schema fields
+        const como = (o && o.como_funciona) || {};
+        if (fIncentivo) fIncentivo.value = o ? (o.incentivo || '') : '';
+        if (fComoInscricao) fComoInscricao.value = como.inscricao || '';
+        if (fComoFormato) fComoFormato.value = como.formato || '';
+        if (fComoCusto) fComoCusto.value = como.custo || '';
+        if (fComoSeletiva) fComoSeletiva.value = como.seletiva_internacional || '';
+        if (fPremResumo) fPremResumo.value = o && Array.isArray(o.premiacoes_resumo) ? o.premiacoes_resumo.join('\n') : '';
+        if (fPremFasesJson) {
+            fPremFasesJson.value = o && Array.isArray(o.premiacoes_fases) && o.premiacoes_fases.length
+                ? JSON.stringify(o.premiacoes_fases, null, 2)
+                : '';
+        }
+
         buildNivelCheckboxes(o ? o.nivel_escolar : []);
         renderEventos(o ? (o.eventos || []) : []);
         renderMateriais(o ? (o.materiais_estudo || []) : []);
@@ -461,7 +483,16 @@
             }
         }
 
-        if (modal) modal.hidden = false;
+        if (modal) {
+            if (window.CalendarioShell) {
+                window.CalendarioShell.bindDialogAccessibility(modal);
+                window.CalendarioShell.openDialog(modal);
+            } else if (typeof modal.showModal === 'function') {
+                modal.showModal();
+            } else {
+                modal.hidden = false;
+            }
+        }
         if (fSigla) fSigla.focus();
     }
 
@@ -474,7 +505,11 @@
     }
 
     function closeModal() {
-        if (modal) modal.hidden = true;
+        if (modal) {
+            if (window.CalendarioShell) window.CalendarioShell.closeDialog(modal);
+            else if (typeof modal.close === 'function') modal.close();
+            else modal.hidden = true;
+        }
         if (fSigla) fSigla.removeEventListener('input', autoGenerateId);
         if (fId) fId.dataset.manual = '';
         editingIndex = null;
@@ -760,10 +795,35 @@
 
         const materias = fMaterias ? fMaterias.value.split(',').map(s => s.trim()).filter(Boolean) : [];
         const niveis   = getSelectedNiveis();
+        const incentivo = fIncentivo ? fIncentivo.value.trim() : '';
+
+        const comoObj = {};
+        if (fComoInscricao && fComoInscricao.value.trim()) comoObj.inscricao = fComoInscricao.value.trim();
+        if (fComoFormato && fComoFormato.value.trim()) comoObj.formato = fComoFormato.value.trim();
+        if (fComoCusto && fComoCusto.value.trim()) comoObj.custo = fComoCusto.value.trim();
+        if (fComoSeletiva && fComoSeletiva.value.trim()) comoObj.seletiva_internacional = fComoSeletiva.value.trim();
+
+        const premResumo = fPremResumo
+            ? fPremResumo.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+            : [];
+
+        let premFases;
+        const rawPremJson = fPremFasesJson ? fPremFasesJson.value.trim() : '';
+        if (rawPremJson) {
+            try {
+                const parsed = JSON.parse(rawPremJson);
+                if (!Array.isArray(parsed)) throw new Error('Deve ser um array JSON');
+                premFases = parsed;
+            } catch (err) {
+                switchTab('tab-conteudo');
+                return showModalError('JSON inválido em "Premiações por Fase": ' + err.message);
+            }
+        }
 
         const knownKeys = new Set([
             'id', 'sigla', 'nome', 'nivel_escolar', 'materias', 'modalidade',
             'eventos', 'materiais_estudo', 'fontes_oficiais', 'descricao', 'site_oficial',
+            'incentivo', 'como_funciona', 'premiacoes_resumo', 'premiacoes_fases',
         ]);
         const existing = editingIndex !== null ? olimpiadas[editingIndex] : null;
         const preservedFields = existing
@@ -779,6 +839,10 @@
             id, sigla, nome,
             descricao: descricao || undefined,
             site_oficial: siteOficial || undefined,
+            incentivo: incentivo || undefined,
+            como_funciona: Object.keys(comoObj).length > 0 ? comoObj : undefined,
+            premiacoes_resumo: premResumo.length > 0 ? premResumo : undefined,
+            premiacoes_fases: premFases && premFases.length > 0 ? premFases : undefined,
             nivel_escolar: niveis,
             materias, modalidade,
             eventos: finalEventos,
@@ -788,6 +852,10 @@
 
         if (!obj.descricao) delete obj.descricao;
         if (!obj.site_oficial) delete obj.site_oficial;
+        if (!obj.incentivo) delete obj.incentivo;
+        if (!obj.como_funciona) delete obj.como_funciona;
+        if (!obj.premiacoes_resumo) delete obj.premiacoes_resumo;
+        if (!obj.premiacoes_fases) delete obj.premiacoes_fases;
         if (!obj.fontes_oficiais) delete obj.fontes_oficiais;
 
         if (editingIndex !== null) {
@@ -812,11 +880,24 @@
         deleteTargetIdx = idx;
         const o = olimpiadas[idx];
         if (confirmDeleteSigla) confirmDeleteSigla.textContent = `"${o.nome}" (${o.sigla})`;
-        if (confirmDialog) confirmDialog.hidden = false;
+        if (confirmDialog) {
+            if (window.CalendarioShell) {
+                window.CalendarioShell.bindDialogAccessibility(confirmDialog);
+                window.CalendarioShell.openDialog(confirmDialog);
+            } else if (typeof confirmDialog.showModal === 'function') {
+                confirmDialog.showModal();
+            } else {
+                confirmDialog.hidden = false;
+            }
+        }
     }
 
     function closeConfirmDialog() {
-        if (confirmDialog) confirmDialog.hidden = true;
+        if (confirmDialog) {
+            if (window.CalendarioShell) window.CalendarioShell.closeDialog(confirmDialog);
+            else if (typeof confirmDialog.close === 'function') confirmDialog.close();
+            else confirmDialog.hidden = true;
+        }
         deleteTargetIdx = null;
     }
 
@@ -851,10 +932,16 @@
     // Toast Messages
     // ═══════════════════════════════════════════════════════════
     function showToast(msg, type = 'info') {
+        if (window.CalendarioShell && typeof window.CalendarioShell.toast === 'function') {
+            window.CalendarioShell.toast(msg, type === 'error' ? 'warn' : type);
+            return;
+        }
         if (!toastContainer) return;
         const toastEl = document.createElement('div');
-        toastEl.className = 'toast-message';
-        toastEl.innerHTML = `<p>${msg}</p>`;
+        toastEl.className = `toast toast--${type === 'error' ? 'warn' : type}`;
+        const span = document.createElement('span');
+        span.textContent = msg;
+        toastEl.appendChild(span);
         toastContainer.appendChild(toastEl);
 
         setTimeout(() => {
@@ -892,12 +979,6 @@
     if (modalSaveBtn) modalSaveBtn.addEventListener('click', (e) => { e.preventDefault(); saveModal(); });
     if (modalForm) modalForm.addEventListener('submit', (e) => { e.preventDefault(); saveModal(); });
 
-    if (modal) {
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
-        });
-    }
-
     if (addEventoBtn) addEventoBtn.addEventListener('click', addEvento);
     if (addMaterialBtn) addMaterialBtn.addEventListener('click', addMaterial);
     if (addFonteBtn) addFonteBtn.addEventListener('click', addFonte);
@@ -906,18 +987,14 @@
 
     if (cancelDeleteBtn) cancelDeleteBtn.addEventListener('click', closeConfirmDialog);
     if (confirmDeleteBtn) confirmDeleteBtn.addEventListener('click', handleDelete);
-    if (confirmDialog) {
-        confirmDialog.addEventListener('click', (e) => {
-            if (e.target === confirmDialog) closeConfirmDialog();
+
+    const adminThemeToggle = document.getElementById('btn-theme-toggle');
+    if (adminThemeToggle && window.CalendarioShell) {
+        adminThemeToggle.addEventListener('click', () => {
+            const next = window.CalendarioShell.getResolvedScheme() === 'dark' ? 'light' : 'dark';
+            window.CalendarioShell.setThemePreference(next);
         });
     }
-
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-            if (confirmDialog && !confirmDialog.hidden) closeConfirmDialog();
-            else if (modal && !modal.hidden) closeModal();
-        }
-    });
 
     // ═══════════════════════════════════════════════════════
     // Telemetry & Security Observatorio View
@@ -993,7 +1070,7 @@
             if (!ranking || ranking.length === 0) {
                 tbodyRankingOlimpiadas.innerHTML = `
                     <tr>
-                        <td colspan="8" style="text-align: center; color: var(--label-3); padding: 1.5rem;">
+                        <td colspan="8" style="text-align: center; color: var(--ink-subtle); padding: 1.5rem;">
                             Nenhum registro de interação coletado ainda.
                         </td>
                     </tr>
@@ -1001,28 +1078,28 @@
             } else {
                 tbodyRankingOlimpiadas.innerHTML = ranking.map(item => `
                     <tr>
-                        <td>
+                        <th scope="row">
                             <strong>${item.sigla}</strong>
-                            <div style="font-size: var(--t-caption); color: var(--label-2);">${item.name}</div>
-                        </td>
-                        <td>
+                            <div style="font-size: var(--text-micro); color: var(--ink-muted); font-weight: 500;">${item.name}</div>
+                        </th>
+                        <td data-label="Demanda">
                             <span class="${item.demandBadge}">
                                 ${item.demandLevel}
                             </span>
                         </td>
-                        <td><strong>${item.views}</strong></td>
-                        <td><span style="color: var(--accent); font-weight: 700;">${Math.floor(item.avgActiveSec / 60)}m ${item.avgActiveSec % 60}s</span></td>
-                        <td><small style="color: var(--label-2);">${Math.floor(item.avgBgSec / 60)}m ${item.avgBgSec % 60}s</small></td>
-                        <td><span style="color: ${parseInt(item.abandonRate) > 30 ? 'var(--urgent)' : 'var(--label)'}; font-weight: 600;">${item.abandonRate}</span></td>
-                        <td>
+                        <td data-label="Visualizações"><strong>${item.views}</strong></td>
+                        <td data-label="Estudo Médio"><span style="color: var(--accent); font-weight: 700;">${Math.floor(item.avgActiveSec / 60)}m ${item.avgActiveSec % 60}s</span></td>
+                        <td data-label="2º Plano"><small style="color: var(--ink-muted);">${Math.floor(item.avgBgSec / 60)}m ${item.avgBgSec % 60}s</small></td>
+                        <td data-label="Abandono"><span style="color: ${parseInt(item.abandonRate) > 30 ? 'var(--danger)' : 'var(--ink)'}; font-weight: 600;">${item.abandonRate}</span></td>
+                        <td data-label="Rolagem">
                             <div style="display: flex; align-items: center; gap: 0.4rem;">
-                                <div style="flex: 1; height: 6px; background: var(--fill); border-radius: 999px; overflow: hidden; min-width: 3rem;">
+                                <div style="flex: 1; height: 6px; background: var(--surface-subtle); border-radius: 999px; overflow: hidden; min-width: 3rem;">
                                     <div style="width: ${item.avgScrollPct}%; height: 100%; background: var(--accent);"></div>
                                 </div>
                                 <small>${item.avgScrollPct}%</small>
                             </div>
                         </td>
-                        <td>
+                        <td data-label="Engajamento">
                             <span class="pill-tipo pill-tipo--prova">${item.actions} ações</span>
                         </td>
                     </tr>
@@ -1090,12 +1167,12 @@
         if (listVpnProviders) {
             const vpns = Object.entries(analytics.vpnAsns).sort((a, b) => b[1] - a[1]);
             if (vpns.length === 0) {
-                listVpnProviders.innerHTML = '<li><span style="color: var(--open);">Nenhuma VPN detectada</span></li>';
+                listVpnProviders.innerHTML = '<li><span style="color: var(--live);">Nenhuma VPN detectada</span></li>';
             } else {
                 listVpnProviders.innerHTML = vpns.slice(0, 5).map(([vpn, count]) => `
                     <li>
                         <span><strong>${vpn.length > 28 ? vpn.substring(0, 28) + '…' : vpn}</strong></span>
-                        <span class="val" style="color: var(--urgent);">${count} tentativas</span>
+                        <span class="val" style="color: var(--danger);">${count} tentativas</span>
                     </li>
                 `).join('');
             }
@@ -1106,7 +1183,7 @@
             if (analytics.identitySwitches.length === 0) {
                 tbodyIdentitySwitches.innerHTML = `
                     <tr>
-                        <td colspan="6" style="text-align: center; color: var(--label-3); padding: 1.5rem;">
+                        <td colspan="6" style="text-align: center; color: var(--ink-subtle); padding: 1.5rem;">
                             Nenhuma troca de identidade (VPN desligada) registrada nesta sessão.
                         </td>
                     </tr>
@@ -1114,12 +1191,12 @@
             } else {
                 tbodyIdentitySwitches.innerHTML = analytics.identitySwitches.map(ev => `
                     <tr>
-                        <td><code>${ev.student_hash || 'estudante_anon'}</code></td>
-                        <td><strong style="color: var(--accent);">${ev.time_to_disable_vpn_sec}s</strong></td>
-                        <td><span class="pill-tipo pill-tipo--prova">${ev.fake_country}</span> <small>${ev.fake_isp_asn}</small></td>
-                        <td><span class="pill-tipo pill-tipo--inscricao">BR (${ev.real_uf || 'BR'})</span> <small>${ev.real_isp_asn}</small></td>
-                        <td>${ev.device_type || 'Desktop'}</td>
-                        <td><time>${ev.local_time || '—'}</time></td>
+                        <th scope="row"><code>${ev.student_hash || 'estudante_anon'}</code></th>
+                        <td data-label="Tempo VPN"><strong style="color: var(--accent);">${ev.time_to_disable_vpn_sec}s</strong></td>
+                        <td data-label="Origem VPN"><span class="pill-tipo pill-tipo--prova">${ev.fake_country}</span> <small>${ev.fake_isp_asn}</small></td>
+                        <td data-label="Destino BR"><span class="pill-tipo pill-tipo--inscricao">BR (${ev.real_uf || 'BR'})</span> <small>${ev.real_isp_asn}</small></td>
+                        <td data-label="Dispositivo">${ev.device_type || 'Desktop'}</td>
+                        <td data-label="Horário"><time>${ev.local_time || '—'}</time></td>
                     </tr>
                 `).join('');
             }
@@ -1131,8 +1208,8 @@
             if (combined.length === 0) {
                 tbodyBlockedAccess.innerHTML = `
                     <tr>
-                        <td colspan="7" style="text-align: center; color: var(--label-3); padding: 1.5rem;">
-                            Nenhum bloqueio registrado recentemente.
+                        <td colspan="7" style="text-align: center; color: var(--ink-subtle); padding: 1.5rem;">
+                            Nenhum registro recente.
                         </td>
                     </tr>
                 `;
@@ -1141,19 +1218,19 @@
                     const isReport = ev.type === 'border_false_positive_report';
                     return `
                         <tr>
-                            <td><code>${ev.student_hash || 'estudante_anon'}</code></td>
-                            <td>
+                            <th scope="row"><code>${ev.student_hash || 'estudante_anon'}</code></th>
+                            <td data-label="Motivo">
                                 <span class="badge-status ${isReport ? 'badge-status--open' : 'badge-status--urgent'}">
                                     ${isReport ? 'Falso-Positivo Fronteira' : (ev.block_reason || 'Bloqueio')}
                                 </span>
                             </td>
-                            <td>${ev.blocked_country || ev.detected_country || '—'}</td>
-                            <td><small>${ev.blocked_isp_asn || ev.detected_isp_asn || '—'}</small></td>
-                            <td>${ev.user_claimed_city_uf || '—'}</td>
-                            <td>
-                                ${ev.temporary_pass_granted ? '<strong style="color: var(--open);">✓ Emitido (7d)</strong>' : '<span style="color: var(--label-3);">Não</span>'}
+                            <td data-label="Origem">${ev.blocked_country || ev.detected_country || '—'}</td>
+                            <td data-label="Provedor / ASN"><small>${ev.blocked_isp_asn || ev.detected_isp_asn || '—'}</small></td>
+                            <td data-label="Cidade">${ev.user_claimed_city_uf || '—'}</td>
+                            <td data-label="Passe">
+                                ${ev.temporary_pass_granted ? '<strong style="color: var(--live);">Emitido (7d)</strong>' : '<span style="color: var(--ink-subtle);">Não</span>'}
                             </td>
-                            <td>
+                            <td data-label="Ação">
                                 <button type="button" class="btn btn--tinted btn--small btn-whitelist-asn" data-asn="${ev.blocked_isp_asn || ev.detected_isp_asn || ''}">
                                     Homologar ASN
                                 </button>
@@ -1167,7 +1244,7 @@
                     btn.addEventListener('click', () => {
                         const asn = btn.dataset.asn;
                         showToast(`Provedor ${asn} homologado na Whitelist de Fronteira!`, 'success');
-                        btn.textContent = 'Homologado ✓';
+                        btn.textContent = 'Homologado';
                         btn.disabled = true;
                     });
                 });

@@ -1,500 +1,384 @@
-// ═══════════════════════════════════════════════════════════════
-// Calendário Olímpico — calendario.js (Timeline Page)
-// Flatten events, chronological sorting, month grouping,
-// cross-filters, countdowns, and .ics calendar generation.
-// ═══════════════════════════════════════════════════════════════
-
+/* ═══════════════════════════════════════════════════════════════════════════
+   Calendário Olímpico — calendario.js (Timeline & ICS Export)
+   Highlights active upcoming milestones first, groups concluded months inside
+   an expandable historical <details> drawer, and inspects events via <dialog>.
+   ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
     'use strict';
 
-    // ─── State ───────────────────────────────────────────
-    let allEventos = [];
-    let olimpiadas = [];
+    const Shell = window.CalendarioShell;
+    const rawData = Array.isArray(window.OLIMPIADAS_DATA) ? window.OLIMPIADAS_DATA : [];
 
-    // ─── DOM References ──────────────────────────────────
-    const timelineEl = document.getElementById('timeline-container');
-    const filtroSerie = document.getElementById('filtro-serie');
-    const filtroMateria = document.getElementById('filtro-materia');
-    const filtroTipo = document.getElementById('filtro-tipo');
-    const filtroTempo = document.getElementById('filtro-tempo');
-    const timelineSearch = document.getElementById('timeline-search');
-    const contagemEl = document.getElementById('contagem-eventos');
-    const btnResetFilters = document.getElementById('btn-reset-filters');
-    const btnExportAllIcs = document.getElementById('btn-export-all-ics');
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const toastContainer = document.getElementById('toast-container');
+    const state = {
+        search: '',
+        type: 'Todos',
+        level: 'Todas',
+        savedOnly: false,
+        monthJump: null
+    };
 
-    // ═══════════════════════════════════════════════════════
-    // Helpers
-    // ═══════════════════════════════════════════════════════
-    function getEventReferenceDate(ev) {
-        return ev?.data || ev?.['data-f'] || ev?.['data-i'] || '';
-    }
+    // Flatten chronological events
+    function buildTimelineItems() {
+        const today = Shell.todayLocal();
+        const favSet = new Set(Shell.getFavorites());
+        const q = state.search.toLowerCase();
+        const rows = [];
 
-    function showToast(message, type = 'info') {
-        if (!toastContainer) return;
-        const toast = document.createElement('div');
-        toast.className = 'toast-message';
-        toast.innerHTML = `<p>[${type.toUpperCase()}] ${message}</p>`;
-        toastContainer.appendChild(toast);
+        for (const o of rawData) {
+            if (state.savedOnly && !favSet.has(o.id)) continue;
+            if (state.level !== 'Todas' && !(o.nivel_escolar || []).some(n => n.toLowerCase() === state.level.toLowerCase())) continue;
 
-        setTimeout(() => {
-            toast.remove();
-        }, 3000);
-    }
+            const meta = Shell.getDisciplineMeta(o.materias);
+            for (const ev of (o.eventos || [])) {
+                const startIso = ev['data-i'] || ev.data;
+                const startDate = Shell.parseIsoDate(startIso);
+                const endDate = Shell.parseIsoDate(ev['data-f'] || startIso);
+                if (!startDate || !endDate) continue;
 
-    function flattenEventos(data) {
-        const flat = [];
-        data.forEach(o => {
-            (o.eventos || []).forEach(ev => {
-                const mainDate = getEventReferenceDate(ev);
-                if (!mainDate) return;
-                flat.push({
-                    data: mainDate,
-                    data_i: ev['data-i'],
-                    data_f: ev['data-f'],
-                    descricao: ev.descricao,
-                    tipo: ev.tipo || 'Evento',
-                    sigla: o.sigla,
-                    nome: o.nome,
-                    id: o.id,
-                    nivel_escolar: o.nivel_escolar || [],
-                    materias: o.materias || [],
-                    modalidade: o.modalidade,
-                    site_oficial: o.site_oficial
-                });
-            });
-        });
+                const evTipo = ev.tipo || 'Prova';
+                if (state.type !== 'Todos' && !evTipo.toLowerCase().includes(state.type.toLowerCase())) continue;
 
-        // Sort chronologically
-        flat.sort((a, b) => a.data.localeCompare(b.data));
-        return flat;
-    }
-
-    function populateMateriaFilter() {
-        const materias = new Set();
-        olimpiadas.forEach(o => (o.materias || []).forEach(m => materias.add(m)));
-        const sorted = [...materias].sort();
-
-        sorted.forEach(m => {
-            const opt = document.createElement('option');
-            opt.value = m;
-            opt.textContent = m;
-            filtroMateria.appendChild(opt);
-        });
-    }
-
-    // ═══════════════════════════════════════════════════════
-    // Filter Core
-    // ═══════════════════════════════════════════════════════
-    function getFilteredEvents() {
-        const hoje = new Date();
-        hoje.setHours(0, 0, 0, 0);
-
-        const serie = filtroSerie ? filtroSerie.value : 'Todas';
-        const materia = filtroMateria ? filtroMateria.value : 'Todas';
-        const tipo = filtroTipo ? filtroTipo.value : 'Todos';
-        const tempo = filtroTempo ? filtroTempo.value : 'futuros';
-        const query = timelineSearch ? timelineSearch.value.trim().toLowerCase() : '';
-
-        return allEventos.filter(ev => {
-            // Série
-            if (serie !== 'Todas' && !ev.nivel_escolar.includes(serie)) return false;
-
-            // Matéria
-            if (materia !== 'Todas' && !ev.materias.includes(materia)) return false;
-
-            // Tipo
-            if (tipo !== 'Todos' && ev.tipo !== tipo) return false;
-
-            // Período
-            const [y, m, d] = ev.data.split('-');
-            const evDate = new Date(parseInt(y), parseInt(m) - 1, parseInt(d));
-            const diffDias = Math.ceil((evDate - hoje) / (1000 * 60 * 60 * 24));
-
-            if (tempo === 'futuros' && diffDias < 0) return false;
-            if (tempo === 'passados' && diffDias >= 0) return false;
-
-            // Text search
-            if (query) {
-                const matchSigla = (ev.sigla || '').toLowerCase().includes(query);
-                const matchNome = (ev.nome || '').toLowerCase().includes(query);
-                const matchDesc = (ev.descricao || '').toLowerCase().includes(query);
-                const matchMateria = (ev.materias || []).some(mat => mat.toLowerCase().includes(query));
-                if (!matchSigla && !matchNome && !matchDesc && !matchMateria) {
-                    return false;
+                if (q) {
+                    const hay = `${o.sigla} ${o.nome} ${evTipo} ${ev.descricao || ''} ${(o.materias || []).join(' ')}`.toLowerCase();
+                    if (!hay.includes(q)) continue;
                 }
+
+                const monthKey = `${startDate.getFullYear()}-${String(startDate.getMonth() + 1).padStart(2, '0')}`;
+                const isPast = endDate < today;
+
+                rows.push({
+                    olympiad: o,
+                    ev,
+                    meta,
+                    startIso,
+                    startDate,
+                    endDate,
+                    monthKey,
+                    monthIndex: startDate.getMonth(),
+                    year: startDate.getFullYear(),
+                    isPast
+                });
             }
+        }
 
-            return true;
-        });
+        rows.sort((a, b) => a.startIso.localeCompare(b.startIso));
+        return rows;
     }
 
-    // ═══════════════════════════════════════════════════════
-    // Render Timeline
-    // ═══════════════════════════════════════════════════════
-    function renderTimeline() {
-        const eventos = getFilteredEvents();
+    function renderMonthJumpBars(rows) {
+        const host = document.getElementById('month-jump-bars');
+        if (!host) return;
 
-        const isFiltered = (filtroSerie && filtroSerie.value !== 'Todas') ||
-                           (filtroMateria && filtroMateria.value !== 'Todas') ||
-                           (filtroTipo && filtroTipo.value !== 'Todos') ||
-                           (filtroTempo && filtroTempo.value !== 'futuros') ||
-                           (timelineSearch && timelineSearch.value.trim() !== '');
+        const counts = Array.from({ length: 12 }, () => 0);
+        rows.forEach(r => { counts[r.monthIndex] += 1; });
+        const maxCount = Math.max(1, ...counts);
+        const currMonth = new Date().getMonth();
 
-        if (btnResetFilters) {
-            btnResetFilters.hidden = !isFiltered;
-        }
-
-        if (contagemEl) {
-            const count = eventos.length;
-            contagemEl.textContent = `Exibindo ${count} evento${count !== 1 ? 's' : ''} cronológico${count !== 1 ? 's' : ''}`;
-        }
-
-        if (eventos.length === 0) {
-            timelineEl.innerHTML = `
-                <div class="empty-state">
-                    <div class="empty-state__icon">
-                        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-calendar"/></svg>
-                    </div>
-                    <h3>Nenhum evento encontrado</h3>
-                    <p>Nenhum marco cronológico coincide com os filtros selecionados. Tente ajustar os filtros ou redefinir a busca.</p>
-                    <button type="button" id="btn-empty-reset" class="btn btn--tinted" style="margin-top: 1rem;">Limpar Filtros</button>
-                </div>
+        host.innerHTML = Shell.MONTHS_PT.map((label, mIdx) => {
+            const count = counts[mIdx];
+            const pct = Math.max(14, Math.round((count / maxCount) * 100));
+            const selected = state.monthJump === mIdx;
+            return `
+                <button type="button"
+                    class="month-bar-btn${mIdx === currMonth ? ' is-current' : ''}"
+                    data-jump-month="${mIdx}"
+                    aria-pressed="${selected ? 'true' : 'false'}"
+                    title="Saltar para ${Shell.MONTHS_FULL[mIdx]} (${count} marcos)">
+                    <span class="month-bar__meter" aria-hidden="true">
+                        <span class="month-bar__fill" style="height:${pct}%"></span>
+                    </span>
+                    <span class="month-bar__name">${label}</span>
+                    <span class="month-bar__count">${count}</span>
+                </button>
             `;
-
-            const emptyResetBtn = document.getElementById('btn-empty-reset');
-            if (emptyResetBtn) {
-                emptyResetBtn.addEventListener('click', resetAllFilters);
-            }
-            return;
-        }
-
-        // Group by Month (YYYY-MM)
-        const grouped = {};
-        eventos.forEach(ev => {
-            const key = ev.data.substring(0, 7);
-            if (!grouped[key]) grouped[key] = [];
-            grouped[key].push(ev);
-        });
-
-        let html = '';
-
-        Object.entries(grouped).forEach(([monthKey, monthEvents]) => {
-            const [year, month] = monthKey.split('-');
-            const dateObj = new Date(parseInt(year), parseInt(month) - 1, 1);
-            const monthName = dateObj.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-            const capitalizedMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1);
-
-            html += `
-                <section>
-                    <div class="timeline-month-header">
-                        <h3 class="timeline-month-title">${capitalizedMonth}</h3>
-                        <span class="timeline-month-badge">${monthEvents.length} evento${monthEvents.length !== 1 ? 's' : ''}</span>
-                    </div>
-                    <div>
-                        ${monthEvents.map((ev, i) => createTimelineItemHtml(ev, i)).join('')}
-                    </div>
-                </section>
-            `;
-        });
-
-        timelineEl.innerHTML = html;
-
-        // Listeners for ICS download buttons
-        timelineEl.querySelectorAll('.btn-download-single-ics').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const evData = JSON.parse(btn.dataset.event);
-                generateSingleIcsFile(evData);
-            });
-        });
+        }).join('');
     }
 
-    function resetAllFilters() {
-        if (filtroSerie) filtroSerie.value = 'Todas';
-        if (filtroMateria) filtroMateria.value = 'Todas';
-        if (filtroTipo) filtroTipo.value = 'Todos';
-        if (filtroTempo) filtroTempo.value = 'futuros';
-        if (timelineSearch) timelineSearch.value = '';
-        if (btnResetFilters) btnResetFilters.hidden = true;
-        renderTimeline();
-    }
+    function renderEventCard(row) {
+        const esc = Shell.escapeHtml;
+        const o = row.olympiad;
+        const ev = row.ev;
+        const tipo = ev.tipo || 'Etapa';
+        const pillClass = tipo.toLowerCase().includes('inscri') ? 'pill-tipo--inscricao' : 'pill-tipo--prova';
 
-    function createTimelineItemHtml(ev, index) {
-        const hoje = new Date();
-        hoje.setHours(0, 0, 0, 0);
-
-        const [y, m, d] = ev.data.split('-');
-        const evDate = new Date(parseInt(y), parseInt(m) - 1, parseInt(d));
-        const diffDias = Math.ceil((evDate - hoje) / (1000 * 60 * 60 * 24));
-
-        const passado = diffDias < 0;
-        const urgente = diffDias >= 0 && diffDias <= 7;
-
-        // Date text
-        let dateFormatted = '';
-        let dateDetail = '';
-        if (ev.data_i && ev.data_f) {
-            const [y1, m1, d1] = ev.data_i.split('-');
-            const [y2, m2, d2] = ev.data_f.split('-');
-            const di = new Date(parseInt(y1), parseInt(m1) - 1, parseInt(d1)).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
-            const df = new Date(parseInt(y2), parseInt(m2) - 1, parseInt(d2)).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
-            dateFormatted = `${di} a ${df}`;
-            dateDetail = 'Período oficial';
-        } else {
-            dateFormatted = evDate.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' });
-        }
-
-        // Urgency text chip
         let urgencyBadge = '';
-        let statusClass = '';
-        if (passado) {
-            urgencyBadge = 'Encerrado';
-            statusClass = 'badge-status--closed';
-        } else if (diffDias === 0) {
-            urgencyBadge = 'HOJE!';
-            statusClass = 'badge-status--urgent';
-        } else if (urgente) {
-            urgencyBadge = `Restam ${diffDias} dia${diffDias > 1 ? 's' : ''}`;
-            statusClass = 'badge-status--urgent';
-        } else {
-            urgencyBadge = `Em ${diffDias} dias`;
-            statusClass = 'badge-status--open';
+        if (!row.isPast) {
+            const daysUntil = Math.round((row.startDate - Shell.todayLocal()) / 86400000);
+            if (daysUntil <= 0) urgencyBadge = '<span class="urgency-chip urgency-chip--urgent">Agora</span>';
+            else if (daysUntil <= 7) urgencyBadge = `<span class="urgency-chip urgency-chip--urgent">Em ${daysUntil}d</span>`;
+            else if (daysUntil <= 21) urgencyBadge = `<span class="urgency-chip urgency-chip--soon">Em ${daysUntil}d</span>`;
         }
-
-        // Tipo class
-        let tipoClass = 'evento';
-        const tipoLow = (ev.tipo || '').toLowerCase();
-        if (tipoLow.includes('inscri')) tipoClass = 'inscricao';
-        else if (tipoLow.includes('prova') || tipoLow.includes('fase') || tipoLow.includes('exame')) tipoClass = 'prova';
-        else if (tipoLow.includes('result') || tipoLow.includes('premi')) tipoClass = 'resultado';
-
-        const evPayload = JSON.stringify({
-            sigla: ev.sigla,
-            nome: ev.nome,
-            descricao: ev.descricao,
-            tipo: ev.tipo,
-            data: ev.data,
-            data_i: ev.data_i,
-            data_f: ev.data_f
-        }).replace(/"/g, '&quot;');
 
         return `
-            <article class="timeline-card">
-                <div class="timeline-card__top">
-                    <div class="timeline-card__badges">
-                        <span class="pill-sigla">${ev.sigla}</span>
-                        <span class="pill-tipo pill-tipo--${tipoClass}">${ev.tipo}</span>
-                        ${ev.modalidade ? `<span class="badge-tag">${ev.modalidade}</span>` : ''}
+            <article class="timeline-event-card${row.isPast ? ' is-past' : ''}"
+                style="--ev-color: var(${row.meta.colorVar}); --ev-ink: var(${row.meta.inkVar});"
+                data-open-event="${esc(o.id)}"
+                data-ev-date="${esc(row.startIso)}"
+                data-ev-desc="${esc(ev.descricao || '')}">
+                <div class="timeline-event-date tabular">
+                    <span>${esc(row.meta.tag || 'DATA')}</span>
+                    <strong>${esc(Shell.formatRangeBr(ev))}</strong>
+                </div>
+                <div class="timeline-event-body">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-block-end:2px;">
+                        <strong style="font-family:var(--font-display);font-size:1.08rem;">${esc(o.sigla)}</strong>
+                        <span class="pill-tipo ${pillClass}">${esc(tipo)}</span>
+                        ${urgencyBadge}
                     </div>
-                    <span class="badge-status ${statusClass}">${urgencyBadge}</span>
+                    <p style="font-size:var(--text-foot);color:var(--ink-muted);">${esc(ev.descricao || o.nome)}</p>
                 </div>
-
-                <h4 class="timeline-card__title">${ev.nome}</h4>
-                <p class="timeline-card__desc">${ev.descricao}</p>
-
-                <div class="timeline-card__date-row">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-calendar"/></svg>
-                    <strong>${dateFormatted}</strong>
-                    ${dateDetail ? `<span>• ${dateDetail}</span>` : ''}
-                </div>
-
-                ${(ev.materias && ev.materias.length > 0) ? `
-                <div class="timeline-card__tags">
-                    ${ev.materias.map(m => `<span class="badge-tag">${m}</span>`).join('')}
-                    ${(ev.nivel_escolar && ev.nivel_escolar.length > 0) ? ev.nivel_escolar.slice(0, 2).map(n => `<span class="badge-tag">${n}</span>`).join('') : ''}
-                </div>` : ''}
-
-                <div class="timeline-card__actions">
-                    <button type="button" class="btn-download-single-ics" data-event="${evPayload}">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg>
-                        Agenda (.ics)
-                    </button>
-                    <a class="timeline-card__link" href="provas.html?id=${ev.id}">
-                        Ficha Completa
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                    </a>
+                <div class="timeline-event-cta">
+                    <button type="button" class="btn btn--tinted btn--small" data-inspect-event="${esc(o.id)}">Detalhes</button>
                 </div>
             </article>
         `;
     }
 
-    // ═══════════════════════════════════════════════════════
-    // iCal (.ics) Calendar Exporter
-    // ═══════════════════════════════════════════════════════
-    function formatIcsDate(dateStr) {
-        if (!dateStr) return '';
-        return dateStr.replace(/-/g, '');
+    function groupRowsByMonth(rows) {
+        const groups = new Map();
+        for (const r of rows) {
+            if (!groups.has(r.monthKey)) groups.set(r.monthKey, []);
+            groups.get(r.monthKey).push(r);
+        }
+        return groups;
     }
 
-    function generateSingleIcsFile(ev) {
-        const start = formatIcsDate(ev.data_i || ev.data);
-        const end = formatIcsDate(ev.data_f || ev.data);
-
-        const icsContent = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Calendario Olimpico Brasil//PT',
-            'CALSCALE:GREGORIAN',
-            'BEGIN:VEVENT',
-            `SUMMARY:${ev.sigla} - ${ev.tipo}: ${ev.descricao}`,
-            `DESCRIPTION:${ev.nome} - ${ev.descricao}`,
-            `DTSTART;VALUE=DATE:${start}`,
-            `DTEND;VALUE=DATE:${end || start}`,
-            'STATUS:CONFIRMED',
-            'END:VEVENT',
-            'END:VCALENDAR'
-        ].join('\r\n');
-
-        downloadIcsBlob(icsContent, `${ev.sigla}_${ev.tipo}_2026.ics`);
-        showToast(`📅 Evento da ${ev.sigla} exportado para iCal!`, 'success');
+    function renderMonthSection(monthKey, list) {
+        const [yearStr, mStr] = monthKey.split('-');
+        const monthIdx = parseInt(mStr, 10) - 1;
+        const title = `${Shell.MONTHS_FULL[monthIdx]} ${yearStr}`;
+        return `
+            <section class="timeline-month" id="month-sec-${monthIdx}">
+                <header class="timeline-month__head">
+                    <h2>${Shell.escapeHtml(title)}</h2>
+                    <span class="badge-pill tabular">${list.length} ${list.length === 1 ? 'marco' : 'marcos'}</span>
+                </header>
+                <div class="timeline-events">
+                    ${list.map(renderEventCard).join('')}
+                </div>
+            </section>
+        `;
     }
 
-    function generateBulkIcsFile() {
-        const eventos = getFilteredEvents();
-        if (eventos.length === 0) {
-            showToast('Nenhum evento para exportar nos filtros atuais.', 'error');
+    function renderTimeline() {
+        const container = document.getElementById('timeline-content');
+        const summaryEl = document.getElementById('timeline-summary');
+        const resetBtn = document.getElementById('btn-reset-timeline');
+
+        const allRows = buildTimelineItems();
+        renderMonthJumpBars(allRows);
+
+        const rows = state.monthJump === null
+            ? allRows
+            : allRows.filter(r => r.monthIndex === state.monthJump);
+
+        const upcoming = rows.filter(r => !r.isPast);
+        const past = rows.filter(r => r.isPast);
+
+        const hasFilter = state.search !== '' || state.type !== 'Todos' || state.level !== 'Todas' || state.savedOnly || state.monthJump !== null;
+        if (resetBtn) resetBtn.hidden = !hasFilter;
+
+        if (summaryEl) {
+            summaryEl.textContent = `${rows.length} marcos exibidos (${upcoming.length} ativos/futuros · ${past.length} concluídos)`;
+        }
+
+        if (!container) return;
+        if (!rows.length) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h3>Nenhum evento corresponde aos filtros selecionados</h3>
+                    <p class="muted-copy">Altere o mês, a etapa escolar ou limpe os filtros para rever o calendário completo.</p>
+                    <button type="button" id="btn-empty-timeline-reset" class="btn btn--prominent btn--small">Mostrar todos os marcos</button>
+                </div>
+            `;
+            const emptyReset = document.getElementById('btn-empty-timeline-reset');
+            if (emptyReset) emptyReset.addEventListener('click', resetFilters);
             return;
         }
 
-        const lines = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Calendario Olimpico Brasil//PT',
-            'CALSCALE:GREGORIAN',
-            'X-WR-CALNAME:Calendário Olímpico 2026'
-        ];
+        const upGroups = groupRowsByMonth(upcoming);
+        const pastGroups = groupRowsByMonth(past);
 
-        eventos.forEach(ev => {
-            const start = formatIcsDate(ev.data_i || ev.data);
-            const end = formatIcsDate(ev.data_f || ev.data);
-            lines.push(
-                'BEGIN:VEVENT',
-                `SUMMARY:${ev.sigla} - ${ev.tipo}: ${ev.descricao}`,
-                `DESCRIPTION:${ev.nome} - ${ev.descricao}`,
-                `DTSTART;VALUE=DATE:${start}`,
-                `DTEND;VALUE=DATE:${end || start}`,
-                'STATUS:CONFIRMED',
-                'END:VEVENT'
-            );
-        });
-
-        lines.push('END:VCALENDAR');
-
-        downloadIcsBlob(lines.join('\r\n'), 'Calendario_Olimpico_2026.ics');
-        showToast(`📅 ${eventos.length} eventos exportados para o seu calendário!`, 'success');
-    }
-
-    function downloadIcsBlob(content, filename) {
-        const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    }
-
-    // ═══════════════════════════════════════════════════════
-    // Mobile Navigation & Modals
-    // ═══════════════════════════════════════════════════════
-    function setupMobileMenu() {
-        if (!mobileMenuBtn || !mobileMenu) return;
-        mobileMenuBtn.addEventListener('click', () => {
-            const isHidden = mobileMenu.hidden;
-            mobileMenu.hidden = !isHidden;
-            mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
-        });
-
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.hidden = true;
-                mobileMenuBtn.setAttribute('aria-expanded', 'false');
-            });
-        });
-    }
-
-    function setupLicenseModal() {
-        const modal = document.getElementById('license-modal');
-        const openBtn = document.getElementById('license-btn');
-        const closeBtn = document.getElementById('license-close-btn');
-        const okBtn = document.getElementById('license-ok-btn');
-
-        if (!modal || !openBtn) return;
-
-        const open = () => { modal.hidden = false; };
-        const close = () => { modal.hidden = true; };
-
-        openBtn.addEventListener('click', open);
-        if (closeBtn) closeBtn.addEventListener('click', close);
-        if (okBtn) okBtn.addEventListener('click', close);
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) close();
-        });
-
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !modal.hidden) close();
-        });
-    }
-
-    // ═══════════════════════════════════════════════════════
-    // Initialization
-    // ═══════════════════════════════════════════════════════
-    async function init() {
-        setupMobileMenu();
-        setupLicenseModal();
-
-        try {
-            if (window.OLIMPIADAS_DATA && Array.isArray(window.OLIMPIADAS_DATA) && window.OLIMPIADAS_DATA.length > 0) {
-                olimpiadas = JSON.parse(JSON.stringify(window.OLIMPIADAS_DATA));
-            } else {
-                const res = await fetch('./dados.json');
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                olimpiadas = await res.json();
+        let html = '';
+        if (upGroups.size) {
+            for (const [key, list] of upGroups.entries()) {
+                html += renderMonthSection(key, list);
             }
-
-            allEventos = flattenEventos(olimpiadas);
-            populateMateriaFilter();
-            renderTimeline();
-
-            // Filter listeners
-            if (filtroSerie) filtroSerie.addEventListener('change', renderTimeline);
-            if (filtroMateria) filtroMateria.addEventListener('change', renderTimeline);
-            if (filtroTipo) filtroTipo.addEventListener('change', renderTimeline);
-            if (filtroTempo) filtroTempo.addEventListener('change', renderTimeline);
-
-            if (timelineSearch) {
-                let timeout = null;
-                timelineSearch.addEventListener('input', () => {
-                    clearTimeout(timeout);
-                    timeout = setTimeout(renderTimeline, 150);
-                });
-            }
-
-            if (btnResetFilters) {
-                btnResetFilters.addEventListener('click', resetAllFilters);
-            }
-
-            if (btnExportAllIcs) {
-                btnExportAllIcs.addEventListener('click', generateBulkIcsFile);
-            }
-
-        } catch (err) {
-            timelineEl.innerHTML = `
-                <div>
-                    <h3>Erro ao carregar dados</h3>
-                    <p>${err.message}</p>
+        } else {
+            html += `
+                <div class="incentive-callout">
+                    <strong>Ciclo 2026 encerrado neste recorte</strong>
+                    <p class="muted-copy">Expanda o histórico abaixo para consultar edições de referência ou salve suas competições na Minha Rota para os editais de 2027.</p>
                 </div>
             `;
-            console.error(err);
         }
+
+        if (pastGroups.size) {
+            let pastSectionsHtml = '';
+            for (const [key, list] of pastGroups.entries()) {
+                pastSectionsHtml += renderMonthSection(key, list);
+            }
+            html += `
+                <details class="historical-drawer"${upGroups.size === 0 ? ' open' : ''}>
+                    <summary>Histórico de etapas concluídas em 2026 (${past.length} ${past.length === 1 ? 'marco' : 'marcos'})</summary>
+                    <div class="timeline-layout" style="padding-block:0;">
+                        ${pastSectionsHtml}
+                    </div>
+                </details>
+            `;
+        }
+
+        container.innerHTML = html;
+    }
+
+    function openEventDialog(olympiadId, startIso, evDesc) {
+        const o = rawData.find(x => x.id === olympiadId);
+        const dialog = document.getElementById('event-modal');
+        if (!o || !dialog) return;
+
+        const ev = (o.eventos || []).find(item =>
+            (item['data-i'] || item.data) === startIso && (!evDesc || item.descricao === evDesc)
+        ) || (o.eventos || [])[0];
+
+        const esc = Shell.escapeHtml;
+        const isSaved = Shell.getFavorites().includes(o.id);
+
+        dialog.innerHTML = `
+            <div class="co-dialog__surface">
+                <header class="co-dialog__header">
+                    <div class="co-dialog__title-wrap">
+                        <span class="co-dialog__eyebrow">${esc(ev?.tipo || 'Calendário Olímpico')} · ${esc(Shell.formatRangeBr(ev || {}))}</span>
+                        <h2 id="event-modal-title" class="co-dialog__title">${esc(o.sigla)} — ${esc(o.nome)}</h2>
+                    </div>
+                    <button type="button" class="btn-icon-close" data-close-ev aria-label="Fechar evento">
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-xmark"/></svg>
+                    </button>
+                </header>
+
+                <div class="co-dialog__body stack-md">
+                    <p class="muted-copy">${esc(ev?.descricao || o.descricao || o.nome)}</p>
+                    <div class="facts-grid">
+                        <div class="fact-cell">
+                            <span>Etapas elegíveis</span>
+                            <strong>${esc((o.nivel_escolar || []).join(', '))}</strong>
+                        </div>
+                        <div class="fact-cell">
+                            <span>Modalidade</span>
+                            <strong>${esc(o.modalidade || 'Presencial')}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="co-dialog__footer">
+                    <button type="button" id="ev-modal-fav" class="btn btn--tinted">
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#${isSaved ? 'i-bookmark-fill' : 'i-bookmark'}"/></svg>
+                        <span>${isSaved ? 'Salva na Rota' : 'Salvar na Rota'}</span>
+                    </button>
+                    <button type="button" id="ev-modal-ics" class="btn btn--tinted">Baixar .ics</button>
+                    <a class="btn btn--prominent" href="provas.html?q=${encodeURIComponent(o.sigla)}">Provas &amp; Treino</a>
+                </footer>
+            </div>
+        `;
+
+        Shell.bindDialogAccessibility(dialog);
+        dialog.querySelector('[data-close-ev]')?.addEventListener('click', () => Shell.closeDialog(dialog));
+        dialog.querySelector('#ev-modal-fav')?.addEventListener('click', (e) => {
+            const on = Shell.toggleFavorite(o.id, o.sigla);
+            e.currentTarget.innerHTML = `
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#${on ? 'i-bookmark-fill' : 'i-bookmark'}"/></svg>
+                <span>${on ? 'Salva na Rota' : 'Salvar na Rota'}</span>
+            `;
+        });
+        dialog.querySelector('#ev-modal-ics')?.addEventListener('click', () => {
+            Shell.exportOlimpiadasIcs([o], `${o.id}-cronograma.ics`);
+        });
+
+        Shell.openDialog(dialog);
+    }
+
+    function resetFilters() {
+        state.search = '';
+        state.type = 'Todos';
+        state.level = 'Todas';
+        state.savedOnly = false;
+        state.monthJump = null;
+
+        const sInput = document.getElementById('timeline-search');
+        const tSel = document.getElementById('timeline-type-select');
+        const lSel = document.getElementById('timeline-level-select');
+        const savedChip = document.getElementById('btn-filter-saved-only');
+        if (sInput) sInput.value = '';
+        if (tSel) tSel.value = 'Todos';
+        if (lSel) lSel.value = 'Todas';
+        if (savedChip) savedChip.setAttribute('aria-pressed', 'false');
+
+        renderTimeline();
+    }
+
+    function bindEvents() {
+        document.getElementById('timeline-search')?.addEventListener('input', (e) => {
+            state.search = e.target.value.trim();
+            renderTimeline();
+        });
+        document.getElementById('timeline-type-select')?.addEventListener('change', (e) => {
+            state.type = e.target.value;
+            renderTimeline();
+        });
+        document.getElementById('timeline-level-select')?.addEventListener('change', (e) => {
+            state.level = e.target.value;
+            renderTimeline();
+        });
+        document.getElementById('btn-filter-saved-only')?.addEventListener('click', (e) => {
+            state.savedOnly = !state.savedOnly;
+            e.currentTarget.setAttribute('aria-pressed', state.savedOnly ? 'true' : 'false');
+            renderTimeline();
+        });
+        document.getElementById('btn-reset-timeline')?.addEventListener('click', resetFilters);
+
+        document.getElementById('month-jump-bars')?.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-jump-month]');
+            if (!btn) return;
+            const m = Number(btn.dataset.jumpMonth);
+            state.monthJump = state.monthJump === m ? null : m;
+            renderTimeline();
+        });
+
+        document.getElementById('btn-export-ics')?.addEventListener('click', () => {
+            const visibleIds = new Set(buildTimelineItems().map(r => r.olympiad.id));
+            const list = rawData.filter(o => visibleIds.has(o.id));
+            Shell.exportOlimpiadasIcs(list, 'calendario-olimpico-2026.ics');
+        });
+
+        document.getElementById('btn-export-route-header')?.addEventListener('click', () => {
+            const favIds = Shell.getFavorites();
+            const list = rawData.filter(o => favIds.includes(o.id));
+            if (!list.length) {
+                Shell.openRouteDrawer();
+                Shell.toast('Escolha ao menos uma olimpíada para montar sua agenda pessoal.', 'info');
+                return;
+            }
+            Shell.exportOlimpiadasIcs(list, 'minha-rota-olimpica-2026.ics');
+        });
+
+        document.getElementById('timeline-content')?.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-open-event]');
+            if (trigger) {
+                openEventDialog(trigger.dataset.openEvent, trigger.dataset.evDate, trigger.dataset.evDesc);
+            }
+        });
+
+        window.addEventListener('co:favorites-changed', renderTimeline);
+    }
+
+    function bootTimeline() {
+        if (!Shell) return;
+        bindEvents();
+        renderTimeline();
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
+        document.addEventListener('DOMContentLoaded', bootTimeline);
     } else {
-        init();
+        bootTimeline();
     }
 })();
