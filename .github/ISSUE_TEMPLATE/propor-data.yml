@@ -1,0 +1,60 @@
+name: Propor ou corrigir data
+description: Sugira uma atualização do edital 2027, correção de informação ou nova olimpíada/feira científica.
+title: "[Dados] "
+labels:
+  - dados
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use este formulário para ajudar a manter o **Calendário Olímpico** atualizado.
+        Não precisa saber programar — basta informar o link oficial do edital ou site da competição.
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de solicitação
+      options:
+        - Atualizar edital 2027
+        - Corrigir informação
+        - Adicionar nova olimpíada ou feira
+    validations:
+      required: true
+
+  - type: input
+    id: competicao
+    attributes:
+      label: Sigla e nome da competição
+      placeholder: "Ex.: OBMEP — Olimpíada Brasileira de Matemática das Escolas Públicas"
+    validations:
+      required: true
+
+  - type: input
+    id: url_oficial
+    attributes:
+      label: Link oficial do edital ou regulamento (https://)
+      description: Informe o endereço oficial que comprova as datas ou regras.
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: detalhes
+    attributes:
+      label: Datas e detalhes
+      description: Liste as datas de inscrição, fases de prova, resultados ou o que precisa ser corrigido.
+      placeholder: |
+        - Inscrições: 01/03/2027 a 15/04/2027
+        - 1ª Fase: 02/06/2027
+        - Correção ou observação: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: custos
+    attributes:
+      label: Custos — escola pública x escola privada
+      description: "Informe se a participação é gratuita para todos, gratuita apenas para escola pública, ou se há taxa de inscrição (com valor, se souber)."
+      placeholder: "Ex.: Gratuita para escolas públicas; taxa de R$ ... para escolas privadas."
+    validations:
+      required: false

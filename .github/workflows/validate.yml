@@ -1,0 +1,32 @@
+name: Validar dados e scripts
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validar dados.json e programas.json
+        run: npm run validate:data
+
+      - name: Verificar sintaxe de arquivos JS/MJS
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "Checking syntax: $file"
+            node --check "$file"
+          done < <(find . -path ./node_modules -prune -o -type f \( -name '*.js' -o -name '*.mjs' \) -print0)

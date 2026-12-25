@@ -435,7 +435,7 @@
     "links": [
       {
         "titulo": "Site Oficial do Torneio Meninas na Matemática (TM²)",
-        "url": "https://tm2.org.br/"
+        "url": "https://www.tm2.org.br/"
       },
       {
         "titulo": "Competição Feminina da OBI (IC-Unicamp)",
@@ -444,6 +444,6 @@
     ],
     "grupo": "feiras",
     "escola_publica_apenas": false,
-    "site_oficial": "https://tm2.org.br/"
+    "site_oficial": "https://www.tm2.org.br/"
   }
 ]

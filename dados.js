@@ -1140,7 +1140,7 @@ window.OLIMPIADAS_DATA = [
       },
       {
         "titulo": "Documentação ONIA (LNCC)",
-        "url": "https://onia.lncc.br/"
+        "url": "https://www.oniabrasil.com.br/"
       }
     ],
     "site_oficial": "https://www.oniabrasil.com.br/",
@@ -3449,10 +3449,10 @@ window.OLIMPIADAS_DATA = [
     "materiais_estudo": [
       {
         "titulo": "Site Oficial TM²",
-        "url": "https://tm2.org.br/"
+        "url": "https://www.tm2.org.br/"
       }
     ],
-    "site_oficial": "https://tm2.org.br/",
+    "site_oficial": "https://www.tm2.org.br/",
     "descricao": "O Torneio Meninas na Matemática (TM²) incentiva a participação feminina em olimpíadas de Matemática de alto desempenho. Participam estudantes convidadas a partir dos resultados da OBMEP, da OBM e de olimpíadas regionais, nos níveis 8º/9º ano e Ensino Médio.",
     "incentivo": "Funciona como principal seletiva brasileira para a EGMO (European Girls’ Mathematical Olympiad), além de oferecer mentoria e conexão com pesquisadoras e medalhistas.",
     "como_funciona": {
@@ -3939,10 +3939,10 @@ window.OLIMPIADAS_DATA = [
     "materiais_estudo": [
       {
         "titulo": "Site Oficial MNR",
-        "url": "https://mnr.org.br/"
+        "url": "https://mnr.robocup.org.br/"
       }
     ],
-    "site_oficial": "https://mnr.org.br/",
+    "site_oficial": "https://mnr.robocup.org.br/",
     "descricao": "A Mostra Nacional de Robótica (MNR) é uma mostra científica paralela à OBR e à RoboCup Brasil que aceita trabalhos de robótica educacional, automação, visão computacional e IA em todos os níveis escolares, do Fundamental à Pós-Graduação.",
     "incentivo": "Valoriza projetos práticos com certificado oficial, anais publicados, bolsas de Iniciação Científica Júnior (CNPq) e apresentação em evento nacional.",
     "como_funciona": {
@@ -4455,7 +4455,7 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
     "links": [
       {
         "titulo": "Site Oficial do Torneio Meninas na Matemática (TM²)",
-        "url": "https://tm2.org.br/"
+        "url": "https://www.tm2.org.br/"
       },
       {
         "titulo": "Competição Feminina da OBI (IC-Unicamp)",
@@ -4464,6 +4464,6 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
     ],
     "grupo": "feiras",
     "escola_publica_apenas": false,
-    "site_oficial": "https://tm2.org.br/"
+    "site_oficial": "https://www.tm2.org.br/"
   }
 ];

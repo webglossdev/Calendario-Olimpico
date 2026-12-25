@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
+    <meta name="theme-color" content="#0037B0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+    <link rel="manifest" href="manifest.json">
+    <script src="theme-init.js"></script>
     <title>Dúvidas e Glossário — Calendário Olímpico</title>
     <meta name="description" content="Respostas rápidas para quem está começando e explicação simples de siglas como PIC Jr., IMPA Tech, CNPq, NOIC, POTI, Fuvest, Comvest e Vunesp.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -273,44 +276,6 @@
 
     <script src="dados.js" defer></script>
     <script src="shared-shell.js" defer></script>
-    <script>
-        (function () {
-            'use strict';
-            function norm(s) {
-                return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-            }
-            document.addEventListener('DOMContentLoaded', function () {
-                var input = document.getElementById('glossary-search');
-                var clearBtn = document.getElementById('glossary-clear');
-                var resetBtn = document.getElementById('glossary-empty-reset');
-                var countEl = document.getElementById('glossary-count');
-                var emptyEl = document.getElementById('glossary-empty');
-                var cards = Array.prototype.slice.call(document.querySelectorAll('#glossary-grid .glossary-card'));
-
-                function filter() {
-                    var q = norm(input ? input.value : '');
-                    var visible = 0;
-                    cards.forEach(function (card) {
-                        var hay = norm((card.getAttribute('data-term') || '') + ' ' + card.textContent);
-                        var match = !q || hay.indexOf(q) !== -1;
-                        card.hidden = !match;
-                        if (match) visible += 1;
-                    });
-                    if (countEl) countEl.textContent = visible === 1 ? '1 termo' : visible + ' termos';
-                    if (emptyEl) emptyEl.hidden = visible > 0;
-                }
-
-                function clear() {
-                    if (input) input.value = '';
-                    filter();
-                    if (input) input.focus();
-                }
-
-                if (input) input.addEventListener('input', filter);
-                if (clearBtn) clearBtn.addEventListener('click', clear);
-                if (resetBtn) resetBtn.addEventListener('click', clear);
-            });
-        })();
-    </script>
+    <script src="glossario.js" defer></script>
 </body>
 </html>

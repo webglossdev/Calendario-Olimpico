@@ -1,0 +1,25 @@
+{
+  "name": "Calendário Olímpico",
+  "short_name": "Olímpico",
+  "description": "Guia brasileiro gratuito de olimpíadas científicas, feiras, datas, provas e bolsas.",
+  "lang": "pt-BR",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0037B0",
+  "background_color": "#F8F9FF",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230037B0'/%3E%3Cpath d='M96 42l12 36 36 12-36 12-12 36-12-36-36-12 36-12z' fill='%23F8F9FF'/%3E%3Ccircle cx='138' cy='58' r='10' fill='%237CE5FF'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%230037B0'/%3E%3Cpath d='M256 112l32 96 96 32-96 32-32 96-32-96-96-32 96-32z' fill='%23F8F9FF'/%3E%3Ccircle cx='368' cy='156' r='26' fill='%237CE5FF'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
