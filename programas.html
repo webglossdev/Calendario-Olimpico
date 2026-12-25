@@ -1,226 +1,314 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description"
-        content="Programas Científicos, Bolsas CNPq, IMPA Tech, Ilum e Vagas Olímpicas em universidades públicas brasileiras.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;document.documentElement.dataset.theme=t;document.documentElement.dataset.themeResolved=t;document.documentElement.style.colorScheme=t;}}catch(_){}</script>
-    <title>Bolsas &amp; Vagas Olímpicas — Calendário Olímpico</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315212C'/%3E%3Crect x='7' y='7' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='18' y='7' width='7' height='7' rx='2' fill='%23C0391D'/%3E%3Crect x='7' y='18' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='18' y='18' width='7' height='7' rx='2' fill='%23fff'/%3E%3C/svg%3E">
-    <link rel="canonical" href="https://calendarioolimpico.com.br/programas.html">
+    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
+    <title>Bolsas em dinheiro e vagas em universidades — Calendário Olímpico</title>
+    <meta name="description" content="Descubra como medalhas em olimpíadas científicas viram bolsas do CNPq, vagas sem vestibular no IMPA Tech, USP, Unicamp e Unesp, e cursos gratuitos.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .checker-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-5);
+            margin-bottom: var(--space-6);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+        .checker-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+            gap: var(--space-4);
+            align-items: start;
+        }
+        @media (max-width: 820px) {
+            .checker-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .checker-step__label {
+            display: block;
+            font-family: var(--font-display);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: var(--space-2);
+        }
+        .checker-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+        }
+        .prog-group {
+            margin-bottom: var(--space-8);
+        }
+        .prog-group__head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
+        }
+        .prog-group__desc {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .prog-card {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            height: 100%;
+        }
+        .prog-card--muted {
+            opacity: 0.72;
+            border-style: dashed;
+        }
+        .prog-card__badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .prog-card__benefit {
+            padding: var(--space-3);
+            background: var(--surface-low);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--text);
+        }
+        .prog-card__steps {
+            padding-left: var(--space-4);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+        .prog-card__steps li {
+            list-style: disc;
+        }
+        .prog-card__actions {
+            margin-top: auto;
+            padding-top: var(--space-2);
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+        }
+        .prog-card__actions .btn {
+            flex: 1 1 auto;
+        }
+        .mini-glossary {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: var(--space-3);
+            margin-top: var(--space-4);
+        }
+        .mini-glossary__item {
+            background: var(--surface-low);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: var(--space-3);
+            font-size: var(--text-sm);
+        }
+        .mini-glossary__term {
+            font-family: var(--font-display);
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+    </style>
 </head>
-
 <body data-page="programas">
-    <a class="skip-link" href="#main-content">Pular para os programas e bolsas</a>
-
     <header id="navbar"></header>
 
     <main id="main-content" tabindex="-1">
-        <section class="page-header" aria-labelledby="page-title">
-            <div class="wrap">
-                <p class="hero-eyebrow">
-                    <span class="live-dot" aria-hidden="true"></span>
-                    <span>Retorno Acadêmico e Social das Medalhas</span>
-                </p>
-                <h1 id="page-title" class="page-header__title">Bolsas Científicas e Vagas Olímpicas</h1>
-                <p class="page-header__lede">
-                    Da iniciação científica júnior paga pelo CNPq ao ingresso sem vestibular na USP, Unicamp, Unesp e IMPA Tech. Simule abaixo quais caminhos combinam com seu momento escolar.
-                </p>
+        <div class="container">
+            <!-- Calm White Hero Bento -->
+            <section class="hero-bento" aria-labelledby="programas-title">
+                <div>
+                    <div class="hero-bento__eyebrow">
+                        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg>
+                        <span>Recompensas reais · Guia em português simples</span>
+                    </div>
+                    <h1 id="programas-title" class="hero-bento__title">Bolsas em dinheiro e vagas em universidades</h1>
+                    <p class="hero-bento__desc">
+                        Medalhas em olimpíadas científicas podem virar bolsa em dinheiro pelo <strong>CNPq</strong>, vaga sem vestibular no <strong>IMPA Tech</strong>, <strong>USP</strong>, <strong>Unicamp</strong> e <strong>Unesp</strong>, ou cursos gratuitos como o <strong>POTI</strong> e bolsas no <strong>Ismart</strong>.
+                    </p>
+                </div>
+                <div class="hero-bento__stats" aria-label="Resumo dos programas mapeados">
+                    <div class="hero-stat">
+                        <div class="hero-stat__val" id="stat-prog-total">16</div>
+                        <div class="hero-stat__lbl">programas mapeados</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat__val" id="stat-prog-grupos">4</div>
+                        <div class="hero-stat__lbl">grupos claros</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat__val" id="stat-prog-publica">2</div>
+                        <div class="hero-stat__lbl">só escola pública</div>
+                    </div>
+                </div>
+            </section>
 
-                <!-- Interactive Eligibility Simulator inside Double-Bezel Tray -->
-                <div class="bezel-outer simulator-bezel">
-                    <div class="bezel-inner simulator-panel" aria-labelledby="sim-title">
-                        <div class="simulator-panel__head">
-                            <h2 id="sim-title">Simulador Rápido de Elegibilidade</h2>
-                            <span id="sim-summary" class="badge-pill badge-pill--live">16 programas mapeados</span>
+            <!-- 2-Step Interactive Eligibility Checker -->
+            <section class="checker-card" aria-labelledby="checker-title">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);">
+                    <div>
+                        <h2 id="checker-title" style="font-size:var(--text-lg);">Veja o que combina com você</h2>
+                        <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Escolha seu ano escolar e o tipo de escola para destacar os programas certos.</p>
+                    </div>
+                    <span class="badge badge--cobalt tabular-nums" id="checker-count" aria-live="polite">Mostrando todos os programas</span>
+                </div>
+
+                <div class="checker-grid">
+                    <div>
+                        <span class="checker-step__label">1. Qual é o seu ano escolar?</span>
+                        <div class="checker-chips" role="group" aria-label="Filtrar por ano escolar">
+                            <button type="button" class="chip" data-grade="todos" aria-pressed="true">Todos</button>
+                            <button type="button" class="chip" data-grade="fund1" aria-pressed="false">Fund. I</button>
+                            <button type="button" class="chip" data-grade="fund2" aria-pressed="false">Fund. II</button>
+                            <button type="button" class="chip" data-grade="medio" aria-pressed="false">Ensino Médio</button>
+                            <button type="button" class="chip" data-grade="superior" aria-pressed="false">Livre / Superior</button>
                         </div>
+                    </div>
 
-                        <div class="simulator-controls">
-                            <div class="field">
-                                <label for="sim-level-select">Seu nível ou etapa atual</label>
-                                <select id="sim-level-select">
-                                    <option value="Todas">Qualquer nível (exibir todos)</option>
-                                    <option value="fundamental">Ensino Fundamental (6º ao 9º ano)</option>
-                                    <option value="medio">Ensino Médio (1ª a 3ª série)</option>
-                                    <option value="graduacao">Concluinte / Ingresso na Graduação</option>
-                                </select>
-                            </div>
-
-                            <div class="field">
-                                <label for="sim-rede-select">Rede escolar / Perfil</label>
-                                <select id="sim-rede-select">
-                                    <option value="Todas">Rede Pública ou Privada</option>
-                                    <option value="publica">Prioridade / Cotas para Rede Pública</option>
-                                    <option value="geral">Acesso amplo por mérito acadêmico</option>
-                                </select>
-                            </div>
-
-                            <div class="field">
-                                <label for="programas-search">Buscar programa ou instituição</label>
-                                <input id="programas-search" type="search" autocomplete="off" placeholder="CNPq, IMPA Tech, USP, Ismart, FEBRACE…">
-                            </div>
+                    <div>
+                        <span class="checker-step__label">2. Qual é a sua escola?</span>
+                        <div class="segmented" role="group" aria-label="Filtrar por tipo de escola">
+                            <button type="button" class="segmented__btn" data-school="publica" aria-pressed="true">Escola pública</button>
+                            <button type="button" class="segmented__btn" data-school="particular" aria-pressed="false">Escola particular</button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- Opportunity Ladder Overview -->
-        <section class="catalog-shell wrap stack-md">
-            <div class="stack-sm">
-                <h2 class="section-heading">A Escada de Conquistas Olímpicas</h2>
-                <div class="prize-ladder prize-ladder--horizontal">
-                    <article class="prize-step">
-                        <span class="prize-step__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-star-fill"/></svg></span>
-                        <div>
-                            <span class="prize-step__phase">ETAPA 1</span>
-                            <strong class="prize-step__title">Medalha Escolar ou Nacional</strong>
-                            <p class="muted-copy">Conquiste menção honrosa, bronze, prata ou ouro nas fases nacionais.</p>
-                        </div>
-                    </article>
-                    <article class="prize-step">
-                        <span class="prize-step__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-sparkle"/></svg></span>
-                        <div>
-                            <span class="prize-step__phase">ETAPA 2</span>
-                            <strong class="prize-step__title">Bolsas CNPq &amp; Treinamento</strong>
-                            <p class="muted-copy">Acesso ao PIC Jr. (R$ 300/mês), POTI e imersões em laboratórios.</p>
-                        </div>
-                    </article>
-                    <article class="prize-step">
-                        <span class="prize-step__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-trophy"/></svg></span>
-                        <div>
-                            <span class="prize-step__phase">ETAPA 3</span>
-                            <strong class="prize-step__title">Seletivas e Feiras Globais</strong>
-                            <p class="muted-copy">Equipes brasileiras na IMO, IPhO, IOI, IChO, IOAA e Regeneron ISEF.</p>
-                        </div>
-                    </article>
-                    <article class="prize-step">
-                        <span class="prize-step__icon" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-globe"/></svg></span>
-                        <div>
-                            <span class="prize-step__phase">ETAPA 4</span>
-                            <strong class="prize-step__title">Graduação Sem Vestibular</strong>
-                            <p class="muted-copy">Vagas diretas na USP, Unicamp, Unesp, Unifei e IMPA Tech com auxílios.</p>
-                        </div>
-                    </article>
+                <div id="particular-warning" class="alert-box alert-box--amber" role="alert" hidden>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+                    <span><strong>Atenção: a bolsa PIC Jr. (R$ 300/mês) do CNPq e as bolsas do Ismart são apenas para estudantes de escola pública.</strong> Alunos de escola particular ainda podem concorrer a vagas olímpicas, cursos gratuitos e medalhas.</span>
                 </div>
-            </div>
+            </section>
 
-            <!-- Category Tabs & Cards Grid -->
-            <div class="chip-row scroll-fade-x" id="prog-cat-chips" role="group" aria-label="Filtrar por categoria">
-                <button type="button" class="choice-chip" data-prog-cat="Todas" aria-pressed="true">Todos os programas (16)</button>
-                <button type="button" class="choice-chip" data-prog-cat="Bolsas & Iniciação Científica" aria-pressed="false">Bolsas &amp; Iniciação</button>
-                <button type="button" class="choice-chip" data-prog-cat="Vagas Olímpicas & Graduação" aria-pressed="false">Vagas Olímpicas &amp; Graduação</button>
-                <button type="button" class="choice-chip" data-prog-cat="Treinamento & Imersão Olímpica" aria-pressed="false">Treinamento &amp; Imersão</button>
-                <button type="button" class="choice-chip" data-prog-cat="Bolsas de Talento & Mentoria" aria-pressed="false">Bolsas de Talento</button>
-                <button type="button" class="choice-chip" data-prog-cat="Feiras Científicas & Equidade" aria-pressed="false">Feiras &amp; Equidade</button>
-            </div>
+            <!-- 4 Groups Container -->
+            <div id="programas-groups" aria-live="polite"></div>
 
-            <div class="results-meta-bar">
-                <span id="contagem-programas" aria-live="polite">16 programas exibidos</span>
-                <button type="button" id="btn-reset-programas" class="btn-plain" hidden>Limpar filtros</button>
-            </div>
-
-            <div id="lista-programas" class="programas-grid"></div>
-        </section>
-
-        <!-- Responsive Comparison Matrix -->
-        <section class="reference-section" aria-labelledby="table-prog-title">
-            <div class="wrap stack-md">
-                <div>
-                    <h2 id="table-prog-title">Quadro Comparativo de Programas e Ingresso</h2>
-                    <p class="muted-copy">Resumo prático de benefícios financeiros, vagas diretas e critérios de inscrição.</p>
-                </div>
-
-                <div class="table-wrapper table-wrapper--responsive">
-                    <table>
+            <!-- Compact Comparison Table -->
+            <section class="card" aria-labelledby="compare-pathways-title" style="margin-bottom:var(--space-6);">
+                <h2 id="compare-pathways-title" style="margin-bottom:var(--space-2);">Tabela comparativa rápida</h2>
+                <p class="muted" style="font-size:var(--text-sm);margin-bottom:var(--space-4);">
+                    Compare os principais caminhos que usam medalhas de olimpíadas científicas. Sempre confirme as regras no edital oficial do ano.
+                </p>
+                <div class="table-scroll">
+                    <table class="compare-table">
                         <thead>
                             <tr>
-                                <th scope="col">Programa &amp; Instituição</th>
-                                <th scope="col">Categoria</th>
-                                <th scope="col">Público-Alvo</th>
-                                <th scope="col">Principal Benefício</th>
-                                <th scope="col">Como Ingressar</th>
+                                <th scope="col">Programa</th>
+                                <th scope="col">Benefício principal</th>
+                                <th scope="col">Quem pode participar</th>
+                                <th scope="col">Olimpíadas mais aceitas</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <th scope="row">PIC Jr. · OBMEP / IMPA / CNPq</th>
-                                <td data-label="Categoria">Bolsa &amp; Iniciação</td>
-                                <td data-label="Público-Alvo">Medalhistas OBMEP (Fund. II e Médio)</td>
-                                <td data-label="Benefício">Bolsa CNPq de R$ 300/mês + Aulas + Hotel de Hilbert</td>
-                                <td data-label="Ingresso">Premiação na 2ª Fase da OBMEP</td>
+                                <th scope="row">PIC Jr. (CNPq)</th>
+                                <td>Bolsa de R$ 300/mês por 12 meses + aulas</td>
+                                <td>Medalhistas nacionais (bolsa só escola pública)</td>
+                                <td>OBMEP</td>
                             </tr>
                             <tr>
-                                <th scope="row">PIBIC-EM / ICJr · CNPq &amp; IFs</th>
-                                <td data-label="Categoria">Bolsa &amp; Pesquisa</td>
-                                <td data-label="Público-Alvo">Ensino Médio e Técnico</td>
-                                <td data-label="Benefício">Bolsa de R$ 300/mês + Pesquisa orientada</td>
-                                <td data-label="Ingresso">Editais de universidades e destaque nacional</td>
+                                <th scope="row">IMPA Tech</th>
+                                <td>Graduação gratuita no RJ + moradia + auxílio</td>
+                                <td>Pública e particular (concluintes do EM)</td>
+                                <td>OBMEP, OBM, OBF, OBI, OBQ</td>
                             </tr>
                             <tr>
-                                <th scope="row">IMPA Tech · IMPA (Rio de Janeiro)</th>
-                                <td data-label="Categoria">Graduação Olímpica</td>
-                                <td data-label="Público-Alvo">Concluintes do Ensino Médio</td>
-                                <td data-label="Benefício">Faculdade gratuita + Moradia + Alimentação + Auxílio</td>
-                                <td data-label="Ingresso">80% das vagas via medalhas científicas</td>
+                                <th scope="row">USP (Fuvest)</th>
+                                <td>Vagas diretas sem vestibular tradicional</td>
+                                <td>Pública e particular (medalhistas do EM)</td>
+                                <td>OBMEP, OBF, OBI, OBQ, OBB, ONHB e outras</td>
                             </tr>
                             <tr>
-                                <th scope="row">Vagas Olímpicas · USP, Unicamp, Unesp</th>
-                                <td data-label="Categoria">Ingresso Direto</td>
-                                <td data-label="Público-Alvo">Medalhistas do Ensino Médio</td>
-                                <td data-label="Benefício">Matrícula na graduação sem vestibular tradicional</td>
-                                <td data-label="Ingresso">Editais anuais Fuvest, Comvest, Vunesp e Unifei</td>
+                                <th scope="row">Unicamp (Comvest)</th>
+                                <td>Vagas olímpicas em dezenas de cursos</td>
+                                <td>Pública e particular (medalhistas do EM)</td>
+                                <td>OBMEP, OBA, OBI, OBF, ONHB, ONC e outras</td>
                             </tr>
                             <tr>
-                                <th scope="row">Ilum Escola de Ciência · CNPEM</th>
-                                <td data-label="Categoria">Graduação Científica</td>
-                                <td data-label="Público-Alvo">Concluintes do Ensino Médio</td>
-                                <td data-label="Benefício">Curso integral gratuito no Sirius + Moradia + Notebook</td>
-                                <td data-label="Ingresso">Histórico científico + ENEM + Entrevista</td>
+                                <th scope="row">Unesp (Vunesp)</th>
+                                <td>Vagas adicionais para medalhistas</td>
+                                <td>Pública e particular (medalhistas do EM)</td>
+                                <td>OBMEP, OBF, OBQ, OBA, ONC e outras</td>
                             </tr>
                             <tr>
-                                <th scope="row">POTI · IMPA</th>
-                                <td data-label="Categoria">Treinamento Olímpico</td>
-                                <td data-label="Público-Alvo">6º ano ao 3º ano do Médio</td>
-                                <td data-label="Benefício">Aulas gratuitas para OBMEP e OBM</td>
-                                <td data-label="Ingresso">Inscrição aberta em poti.impa.br</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Instituto Ismart &amp; Instituto Ponte</th>
-                                <td data-label="Categoria">Bolsas de Talento</td>
-                                <td data-label="Público-Alvo">7º ao 9º ano (Rede Pública / Baixa Renda)</td>
-                                <td data-label="Benefício">Bolsas em escolas de ponta e mentoria universitária</td>
-                                <td data-label="Ingresso">Processo seletivo anual no 1º semestre</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">PICME · IMPA / CNPq / CAPES</th>
-                                <td data-label="Categoria">Bolsa Universitária</td>
-                                <td data-label="Público-Alvo">Ex-medalhistas OBMEP/OBM na graduação</td>
-                                <td data-label="Benefício">Bolsa de IC (R$ 700/mês) ou Mestrado (R$ 2.100/mês)</td>
-                                <td data-label="Ingresso">Coordenação PICME da universidade de matrícula</td>
+                                <th scope="row">Ismart</th>
+                                <td>Bolsa integral em colégio de excelência + mentoria</td>
+                                <td>Apenas escola pública / baixa renda (7º e 9º ano)</td>
+                                <td>Diferencial: OBMEP, OBA e ótimo histórico</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-            </div>
-        </section>
+            </section>
+
+            <!-- Short Plain-PT-BR Glossary Note -->
+            <section class="card" aria-labelledby="mini-glossary-title">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);">
+                    <div>
+                        <h2 id="mini-glossary-title" style="font-size:var(--text-lg);">O que significam essas siglas?</h2>
+                        <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Explicação rápida para quem está vendo esses nomes pela primeira vez.</p>
+                    </div>
+                    <a href="glossario.html" class="btn btn--secondary btn--sm">Ver glossário completo</a>
+                </div>
+                <div class="mini-glossary">
+                    <div class="mini-glossary__item">
+                        <div class="mini-glossary__term">CNPq</div>
+                        <p class="muted">Órgão do governo federal que paga bolsas em dinheiro para pesquisa e iniciação científica, como a do PIC Jr.</p>
+                    </div>
+                    <div class="mini-glossary__item">
+                        <div class="mini-glossary__term">IMPA Tech</div>
+                        <p class="muted">Faculdade pública e gratuita do IMPA no Rio de Janeiro que usa até 80% das vagas para medalhistas olímpicos.</p>
+                    </div>
+                    <div class="mini-glossary__item">
+                        <div class="mini-glossary__term">Fuvest</div>
+                        <p class="muted">Instituição que organiza os vestibulares e o edital de vagas olímpicas da USP (Universidade de São Paulo).</p>
+                    </div>
+                    <div class="mini-glossary__item">
+                        <div class="mini-glossary__term">Comvest</div>
+                        <p class="muted">Comissão que cuida do ingresso e das vagas olímpicas sem vestibular da Unicamp.</p>
+                    </div>
+                    <div class="mini-glossary__item">
+                        <div class="mini-glossary__term">Vunesp</div>
+                        <p class="muted">Fundação responsável pelas provas e pelo edital de vagas olímpicas da Unesp.</p>
+                    </div>
+                    <div class="mini-glossary__item">
+                        <div class="mini-glossary__term">POTI</div>
+                        <p class="muted">Rede de cursos gratuitos de matemática do IMPA, com turmas presenciais e online.</p>
+                    </div>
+                    <div class="mini-glossary__item">
+                        <div class="mini-glossary__term">Ismart</div>
+                        <p class="muted">Instituto que oferece bolsas integrais em escolas particulares para alunos dedicados da rede pública.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
     <footer class="site-footer"></footer>
 
-    <script src="dados.js"></script>
-    <script src="telemetry.js"></script>
-    <script src="security.js"></script>
-    <script src="shared-shell.js"></script>
-    <script src="programas.js"></script>
+    <script src="dados.js" defer></script>
+    <script src="shared-shell.js" defer></script>
+    <script src="programas.js" defer></script>
 </body>
-
 </html>

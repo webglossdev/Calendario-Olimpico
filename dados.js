@@ -1,3 +1,6 @@
+// Arquivo gerado automaticamente por scripts/sync-data.mjs — não edite manualmente.
+// Fontes: dados.json e programas.json
+window.CALENDARIO_SCHEMA_VERSION = '2027.1';
 window.OLIMPIADAS_DATA = [
   {
     "id": "obmep2026",
@@ -118,7 +121,16 @@ window.OLIMPIADAS_DATA = [
           "Convite direto para a Fase Única da Olimpíada Brasileira de Matemática (OBM), que seleciona a equipe do Brasil para a IMO (Olimpíada Internacional de Matemática)."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": true,
+    "bolsa_nota": "Bolsa CNPq PIC Jr. de R$ 300/mês apenas para medalhistas de escola pública.",
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obf2026",
@@ -229,7 +241,15 @@ window.OLIMPIADAS_DATA = [
           "Treinamento intensivo em laboratórios universitários e vaga na delegação brasileira para representar o país no exterior."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": true,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obq2026",
@@ -320,7 +340,15 @@ window.OLIMPIADAS_DATA = [
           "Treinamento prático de laboratório e vaga na equipe brasileira com viagem custeada para a IChO (Olimpíada Internacional de Química) e OIAQ."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": true,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obqjr2026",
@@ -396,7 +424,15 @@ window.OLIMPIADAS_DATA = [
           "Indicação para bolsas de Iniciação Científica Júnior (CNPq) e destaque em processos seletivos de bolsas escolares."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": true,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obi2026",
@@ -534,7 +570,15 @@ window.OLIMPIADAS_DATA = [
           "Disputa da Seletiva da IOI (International Olympiad in Informatics) e EGOI (European Girls' Olympiad in Informatics), com viagem internacional custeada para os selecionados."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "oba2026",
@@ -622,7 +666,15 @@ window.OLIMPIADAS_DATA = [
           "Treinamento em Barra do Piraí (RJ) e vaga nas equipes brasileiras para a IOAA e OLAA com viagem internacional."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obb2026",
@@ -717,7 +769,15 @@ window.OLIMPIADAS_DATA = [
           "Os 4 primeiros colocados formam a delegação da IBO (International Biology Olympiad) e os 4 seguintes formam a equipe da OIAB (Olimpíada Ibero-americana de Biologia)."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "onc2026",
@@ -809,7 +869,15 @@ window.OLIMPIADAS_DATA = [
           "Convite aos destaques estaduais/nacionais para a solenidade oficial de premiação junto ao MCTI."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": true,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obr2026",
@@ -924,7 +992,15 @@ window.OLIMPIADAS_DATA = [
           "Credenciamento oficial das equipes campeãs nacionais para representar o Brasil na RoboCup Internacional, além de elegibilidade em Vagas Olímpicas (Unicamp, Unesp, Unifei)."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": true,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "canguru2026",
@@ -1006,7 +1082,15 @@ window.OLIMPIADAS_DATA = [
           "Top 4% seguinte: Certificado de Honra ao Mérito Nacional."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "onia2026",
@@ -1101,7 +1185,15 @@ window.OLIMPIADAS_DATA = [
           "Convocação dos medalhistas de Ouro do Ensino Médio para a Seletiva Internacional que define a delegação brasileira na IOAI (International Olympiad in Artificial Intelligence)."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "onhb2026",
@@ -1216,7 +1308,15 @@ window.OLIMPIADAS_DATA = [
           "Indicação de estudantes de escolas públicas premiados para bolsas de Iniciação Científica Júnior (CNPq)."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obl2026",
@@ -1304,7 +1404,15 @@ window.OLIMPIADAS_DATA = [
           "Os 4 a 8 melhores estudantes formam o Time Brasil na International Linguistics Olympiad (IOL)."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obecon2026",
@@ -1400,7 +1508,15 @@ window.OLIMPIADAS_DATA = [
           "Os 5 melhores medalhistas de Ouro integram o Time Brasil na IEO, com treinamento intensivo de Economia, Finanças e Business Case."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obg2026",
@@ -1499,7 +1615,15 @@ window.OLIMPIADAS_DATA = [
           "Classificação dos melhores estudantes individuais para a seletiva que forma a equipe do Brasil na International Geography Olympiad (iGeo)."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "sapientia2026",
@@ -1580,7 +1704,15 @@ window.OLIMPIADAS_DATA = [
           "Troféus, certificados de excelência em inovação e bolsas/apoio financeiro às equipes vencedoras."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "iyptbrasil2026",
@@ -1677,7 +1809,15 @@ window.OLIMPIADAS_DATA = [
           "Convocação dos estudantes de maior destaque individual para compor o Time Brasil no Torneio Internacional de Jovens Físicos (IYPT)."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "onee2026",
@@ -1766,7 +1906,15 @@ window.OLIMPIADAS_DATA = [
           "Disputa presencial na ANEEL com troféus e premiações especiais para os campeões nacionais e escolas destaque."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obsma2026",
@@ -1852,7 +2000,15 @@ window.OLIMPIADAS_DATA = [
           "Acesso a bolsas de Iniciação Científica Júnior (CNPq/Fiocruz) e publicação do projeto no repositório oficial da Fiocruz."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": true,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obrac2026",
@@ -1927,7 +2083,15 @@ window.OLIMPIADAS_DATA = [
           "Medalhas nacionais de Ouro, Prata e Bronze e bolsas de Iniciação Científica Júnior (CNPq) conforme edital vigente."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obap2026",
@@ -2006,7 +2170,15 @@ window.OLIMPIADAS_DATA = [
           "Elegibilidade a Vagas Olímpicas (como na Unicamp) e seletivas internacionais."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "onfil2026",
@@ -2099,7 +2271,15 @@ window.OLIMPIADAS_DATA = [
           "Habilitação para a Seletiva Nacional (ensaio em língua estrangeira: inglês, espanhol, francês ou alemão) que escolhe os representantes do Brasil na International Philosophy Olympiad (IPO)."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "o22026",
@@ -2196,7 +2376,15 @@ window.OLIMPIADAS_DATA = [
           "Reconhecimento institucional da escola no programa Escola Azul Brasil (UNESCO/UNIFESP)."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": true,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "op2026",
@@ -2278,7 +2466,15 @@ window.OLIMPIADAS_DATA = [
           "Certificados de Honra ao Mérito por Unidade da Federação (UF)."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obict2026",
@@ -2376,7 +2572,15 @@ window.OLIMPIADAS_DATA = [
           "Medalha física de Mérito Olímpico concedida aos estudantes classificados na faixa de premiação nacional."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obadm2026",
@@ -2451,7 +2655,15 @@ window.OLIMPIADAS_DATA = [
           "Medalhas de Ouro, Prata e Bronze e Certificados de Honra ao Mérito para os melhores colocados nacionais e estaduais, com reconhecimento junto aos Conselhos Regionais de Administração."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obeng2026",
@@ -2527,7 +2739,15 @@ window.OLIMPIADAS_DATA = [
           "Certificados oficiais de Medalha de Ouro, Prata, Bronze e Honra ao Mérito Nacional de acordo com o percentil de desempenho, com opção de medalha física."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "tbc2026",
@@ -2597,7 +2817,15 @@ window.OLIMPIADAS_DATA = [
           "Certificado de participação e certificados de premiação nacional (Ouro, Prata, Bronze e Menção Honrosa) para os estudantes que atingem as notas de corte de cada nível, além de elegibilidade à medalha física."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obgp2026",
@@ -2675,7 +2903,15 @@ window.OLIMPIADAS_DATA = [
           "Certificados digitais de participação e de conquista (Ouro, Prata, Bronze e Menção Honrosa) conforme a faixa de pontuação nacional, com opção de aquisição/recebimento da medalha física."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obesq2026",
@@ -2752,7 +2988,15 @@ window.OLIMPIADAS_DATA = [
           "Medalhas físicas nacionais de Ouro, Prata e Bronze e Certificados de Menção Honrosa entregues em solenidade oficial do Programa Nacional Olimpíadas de Química."
         ]
       }
-    ]
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
   },
   {
     "id": "obsust2026",
@@ -2849,10 +3093,931 @@ window.OLIMPIADAS_DATA = [
           "Destaque e menções honrosas para professores orientadores e escolas com alto engajamento em projetos e formação socioambiental."
         ]
       }
+    ],
+    "tipo": "olimpiada",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24"
+  },
+  {
+    "id": "obm2026",
+    "sigla": "OBM",
+    "nome": "Olimpíada Brasileira de Matemática",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Matemática"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": true,
+    "bolsa_nota": "Convite à Semana Olímpica e apoio para seletivas internacionais; bolsas PIC Jr. vinculadas à classificação via OBMEP.",
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-08-01",
+        "data-f": "2026-09-15",
+        "descricao": "Confirmação de participação dos classificados (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-10-08",
+        "descricao": "Fase Única — Dia 1 (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-10-09",
+        "descricao": "Fase Única — Dia 2 (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBM",
+        "url": "https://www.obm.org.br/"
+      },
+      {
+        "titulo": "Provas e Gabaritos OBM",
+        "url": "https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/"
+      }
+    ],
+    "site_oficial": "https://www.obm.org.br/",
+    "descricao": "Realizada pela Sociedade Brasileira de Matemática (SBM) e pelo IMPA, a OBM é a competição nacional de mais alto nível em Matemática do Brasil, reunindo estudantes classificados pela OBMEP, por olimpíadas estaduais e pelo nível Universitário. A prova discursiva exige demonstrações rigorosas e criatividade matemática.",
+    "incentivo": "Os medalhistas da OBM são convocados para a Semana Olímpica, disputam as equipes do Brasil na IMO (Olimpíada Internacional de Matemática), Cone Sul, OIM e EGMO, e têm acesso privilegiado às Vagas Olímpicas de USP, Unicamp, Unesp e IMPA Tech.",
+    "como_funciona": {
+      "inscricao": "Por convite/classificação via OBMEP, olimpíadas regionais ou instituições de ensino superior",
+      "formato": "Fase Única presencial discursiva em 2 dias (Níveis 1, 2, 3 e Universitário)",
+      "custo": "100% gratuita para classificados",
+      "seletiva_internacional": "Seleciona as equipes do Brasil para IMO, OIM, Cone Sul e EGMO"
+    },
+    "premiacoes_resumo": [
+      "Medalhas Nacionais (Ouro, Prata e Bronze)",
+      "Menções Honrosas",
+      "Semana Olímpica da OBM",
+      "Seletiva Internacional (IMO / OIM / Cone Sul / EGMO)",
+      "Vagas Olímpicas (USP, Unicamp, Unesp, IMPA Tech)"
+    ]
+  },
+  {
+    "id": "obfep2026",
+    "sigla": "OBFEP",
+    "nome": "Olimpíada Brasileira de Física das Escolas Públicas",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Física"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": true,
+    "bolsa_nota": "Medalhistas da rede pública podem ser indicados para bolsas de Iniciação Científica Júnior (ICJr/CNPq).",
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-04-15",
+        "data-f": "2026-07-15",
+        "descricao": "Inscrições de escolas públicas pelo sistema da SBF (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-08-25",
+        "descricao": "1ª Fase — Prova objetiva na escola (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-10-24",
+        "descricao": "2ª Fase — Prova teórica e experimental (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBFEP",
+        "url": "https://www1.fisica.org.br/~obfep/"
+      },
+      {
+        "titulo": "Provas Anteriores OBFEP",
+        "url": "https://www1.fisica.org.br/~obfep/"
+      }
+    ],
+    "site_oficial": "https://www1.fisica.org.br/~obfep/",
+    "descricao": "Organizada pela Sociedade Brasileira de Física (SBF) com apoio do CNPq e do MCTI, a OBFEP é exclusiva para estudantes de escolas públicas do 9º ano do Ensino Fundamental e de todo o Ensino Médio. Busca despertar vocações científicas e ampliar o acesso a laboratórios e olimpíadas de Física.",
+    "incentivo": "Além de medalhas nacionais e estaduais, a OBFEP indica medalhistas para bolsas de Iniciação Científica Júnior (CNPq), abre caminho para a OBF e fortalece o currículo em editais de Vagas Olímpicas.",
+    "como_funciona": {
+      "inscricao": "Gratuita, realizada pela escola pública no portal da SBF (abril a julho)",
+      "formato": "2 fases presenciais (1ª objetiva na escola; 2ª teórica e experimental em polo)",
+      "custo": "100% gratuita (exclusiva para escolas públicas)",
+      "seletiva_internacional": "Articulada com a OBF para progressão em competições nacionais e internacionais"
+    },
+    "premiacoes_resumo": [
+      "Medalhas Estaduais e Nacionais (Ouro, Prata e Bronze)",
+      "Certificados de Menção Honrosa",
+      "Bolsas ICJr/CNPq (conforme edital)",
+      "Vagas Olímpicas (conforme editais universitários)"
+    ]
+  },
+  {
+    "id": "obafog2026",
+    "sigla": "OBAFOG",
+    "nome": "Olimpíada Brasileira de Foguetes",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Astronomia",
+      "Astronáutica",
+      "Física"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-02-23",
+        "data-f": "2026-05-01",
+        "descricao": "Inscrição de escolas e equipes junto à OBA/OBAFOG (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-03-01",
+        "data-f": "2026-05-15",
+        "descricao": "Período de construção e lançamento dos foguetes na escola (referência 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2026-10-12",
+        "data-f": "2026-11-15",
+        "descricao": "Jornada de Foguetes para equipes destaque (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBA / OBAFOG",
+        "url": "https://www.oba.org.br/"
+      }
+    ],
+    "site_oficial": "https://www.oba.org.br/",
+    "descricao": "Antiga MOBFOG (Mostra Brasileira de Foguetes), a OBAFOG é organizada pela SAB e AEB em conjunto com a OBA. Estudantes do 1º ano do Fundamental ao Ensino Médio constroem e lançam foguetes obliquamente (garrafa PET, papel ou propelente químico), unindo prática experimental, física e engenharia aeroespacial.",
+    "incentivo": "Distribui dezenas de milhares de medalhas nacionais e convida as equipes de maior alcance para a Jornada de Foguetes em Barra do Piraí (RJ), com troféus e oficinas práticas.",
+    "como_funciona": {
+      "inscricao": "Pela escola no sistema oficial da OBA/OBAFOG (fevereiro a maio)",
+      "formato": "Atividade prática presencial de construção e lançamento de foguetes (individual ou em equipe)",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Convite para a Jornada de Foguetes Nacional (RJ)"
+    },
+    "premiacoes_resumo": [
+      "Medalhas Nacionais de Ouro, Prata e Bronze",
+      "Certificados Oficiais SAB / AEB",
+      "Convite para a Jornada de Foguetes (Barra do Piraí - RJ)"
+    ]
+  },
+  {
+    "id": "obmepmirim2026",
+    "sigla": "OBMEP Mirim",
+    "nome": "Olimpíada Brasileira de Matemática das Escolas Públicas e Privadas Mirim",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I"
+    ],
+    "materias": [
+      "Matemática"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-04-06",
+        "data-f": "2026-06-15",
+        "descricao": "Inscrições das escolas municipais, estaduais e federais (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-08-25",
+        "descricao": "1ª Fase — Prova lúdica e objetiva na escola (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-11-10",
+        "descricao": "2ª Fase — Prova objetiva final na escola (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBMEP Mirim",
+        "url": "https://olimpiadamirim.obmep.org.br/"
+      }
+    ],
+    "site_oficial": "https://olimpiadamirim.obmep.org.br/",
+    "descricao": "Versão da OBMEP dedicada às crianças do 2º ao 5º ano do Ensino Fundamental, organizada pelo IMPA com apoio do MEC e do CNPq. Com provas ilustradas e acessíveis, incentiva a curiosidade matemática desde os anos iniciais (Mirim 1: 2º e 3º anos; Mirim 2: 4º e 5º anos).",
+    "incentivo": "Introduz milhões de crianças ao universo das olimpíadas científicas de forma leve, preparando a transição natural para a OBMEP a partir do 6º ano.",
+    "como_funciona": {
+      "inscricao": "Institucional pela escola no portal da OBMEP Mirim (abril a junho)",
+      "formato": "2 fases presenciais aplicadas na própria escola (15 questões objetivas cada)",
+      "custo": "100% gratuita para escolas públicas",
+      "seletiva_internacional": "Não se aplica (etapa de iniciação científica infantil)"
+    },
+    "premiacoes_resumo": [
+      "Certificados Digitais de Ouro, Prata e Bronze",
+      "Reconhecimento escolar e incentivo à leitura matemática"
+    ]
+  },
+  {
+    "id": "olitef2026",
+    "sigla": "OLITEF",
+    "nome": "Olimpíada do Tesouro Direto de Educação Financeira",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Educação Financeira",
+      "Matemática",
+      "Economia"
+    ],
+    "modalidade": "Online",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-04-01",
+        "data-f": "2026-08-31",
+        "descricao": "Inscrições de escolas e estudantes no portal OLITEF (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-09-08",
+        "data-f": "2026-09-10",
+        "descricao": "Fase Única — Prova online nas escolas (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OLITEF",
+        "url": "https://www.olitef.com.br/"
+      }
+    ],
+    "site_oficial": "https://www.olitef.com.br/",
+    "descricao": "Promovida pelo Tesouro Nacional e pela B3 com apoio do MEC, a OLITEF democratiza a educação financeira para estudantes do 6º ano do Ensino Fundamental à 3ª série do Ensino Médio. A prova aborda planejamento financeiro, juros, inflação e cidadania econômica.",
+    "incentivo": "Oferece medalhas físicas, certificados oficiais e premiações em títulos públicos e kits educacionais para escolas e professores engajados.",
+    "como_funciona": {
+      "inscricao": "Gratuita pela escola ou professor no portal oficial da OLITEF",
+      "formato": "Fase Única online com questões objetivas contextualizadas",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Premiação nacional com destaque para escolas públicas e privadas"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais Tesouro Nacional / B3",
+      "Premiações em títulos do Tesouro Direto e kits escolares"
+    ]
+  },
+  {
+    "id": "tm22026",
+    "sigla": "TM²",
+    "nome": "Torneio Meninas na Matemática",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Matemática"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-08-01",
+        "data-f": "2026-09-10",
+        "descricao": "Convite e confirmação das estudantes selecionadas (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-10-16",
+        "descricao": "Fase Única — Prova discursiva (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial TM²",
+        "url": "https://tm2.org.br/"
+      }
+    ],
+    "site_oficial": "https://tm2.org.br/",
+    "descricao": "O Torneio Meninas na Matemática (TM²) incentiva a participação feminina em olimpíadas de Matemática de alto desempenho. Participam estudantes convidadas a partir dos resultados da OBMEP, da OBM e de olimpíadas regionais, nos níveis 8º/9º ano e Ensino Médio.",
+    "incentivo": "Funciona como principal seletiva brasileira para a EGMO (European Girls’ Mathematical Olympiad), além de oferecer mentoria e conexão com pesquisadoras e medalhistas.",
+    "como_funciona": {
+      "inscricao": "Por convite oficial baseado em desempenho na OBMEP, OBM ou olimpíadas estaduais",
+      "formato": "Fase Única presencial com 5 questões discursivas",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Seletiva principal para a EGMO (Olimpíada Europeia Feminina de Matemática)"
+    },
+    "premiacoes_resumo": [
+      "Medalhas Nacionais de Ouro, Prata e Bronze",
+      "Menções Honrosas",
+      "Vaga na Seletiva da EGMO",
+      "Semana de Treinamento Olímpico"
+    ]
+  },
+  {
+    "id": "obn2026",
+    "sigla": "OBN",
+    "nome": "Olimpíada Brasileira de Neurociências",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Neurociências",
+      "Biologia"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-01-15",
+        "data-f": "2026-03-10",
+        "descricao": "Inscrições individuais via comitês locais (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-03-28",
+        "descricao": "Fase Local / Seletiva Regional (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-05-16",
+        "descricao": "Fase Nacional (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBN (Brazilian Brain Bee)",
+        "url": "https://www.brazilianbrainbee.org/"
+      }
+    ],
+    "site_oficial": "https://www.brazilianbrainbee.org/",
+    "descricao": "Capítulo brasileiro da International Brain Bee, a OBN desafia estudantes do Ensino Médio em temas de neuroanatomia, neurofisiologia, memória, doenças neurológicas e diagnóstico clínico.",
+    "incentivo": "O campeão nacional representa o Brasil na International Brain Bee (IBB), com forte visibilidade acadêmica para estudantes interessados em Medicina, Neurociências e Biomedicina.",
+    "como_funciona": {
+      "inscricao": "Individual pelos comitês locais/regionais no portal oficial (janeiro a março)",
+      "formato": "Fases local/regional e final nacional com prova teórica e neuroanatomia prática",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Classifica o representante do Brasil para a International Brain Bee (IBB)"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Troféus Regionais e Nacionais",
+      "Certificados Oficiais Brazilian Brain Bee",
+      "Vaga para representar o Brasil na International Brain Bee"
+    ]
+  },
+  {
+    "id": "obsat2026",
+    "sigla": "OBSAT",
+    "nome": "Olimpíada Brasileira de Satélites",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Astronáutica",
+      "Física",
+      "Engenharia"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": true,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-02-10",
+        "data-f": "2026-05-15",
+        "descricao": "Inscrições de equipes e envio da missão (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-06-01",
+        "data-f": "2026-08-30",
+        "descricao": "Etapa regional de projeto e protótipo CubeSat (referência 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2026-10-18",
+        "data-f": "2026-10-22",
+        "descricao": "Etapa Nacional e lançamentos experimentais (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBSAT",
+        "url": "https://www.obsat.org.br/"
+      }
+    ],
+    "site_oficial": "https://www.obsat.org.br/",
+    "descricao": "Organizada pelo MCTI em parceria com a Agência Espacial Brasileira (AEB) e a UFSCar, a OBSAT desafia equipes a projetar, montar e lançar pequenos satélites educacionais (picosatélites/CubeSats) com missões científicas reais.",
+    "incentivo": "Oferece experiência prática única em engenharia espacial, eletrônica embarcada, programação e análise de telemetria, além de bolsas e oportunidades de lançamento estratosférico.",
+    "como_funciona": {
+      "inscricao": "Gratuita em equipes de estudantes + tutor no portal oficial da OBSAT",
+      "formato": "Fases de concepção teórica, desenvolvimento de protótipo e etapa nacional prática",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Destaque aeroespacial nacional com apoio do MCTI e AEB"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Troféus Regionais e Nacionais",
+      "Lançamento estratosférico de satélites vencedores",
+      "Bolsas de pesquisa/ICJr em editais parceiros"
+    ]
+  },
+  {
+    "id": "omif2026",
+    "sigla": "OMIF",
+    "nome": "Olimpíada de Matemática das Instituições Federais",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Matemática"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-01",
+        "data-f": "2026-05-15",
+        "descricao": "Inscrições pelos campi da Rede Federal (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-06-18",
+        "descricao": "1ª Fase — Prova objetiva no campus (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-10-23",
+        "data-f": "2026-10-25",
+        "descricao": "2ª Fase — Final presencial e encontro nacional (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OMIF",
+        "url": "https://omif.com.br/"
+      }
+    ],
+    "site_oficial": "https://omif.com.br/",
+    "descricao": "Voltada para estudantes do Ensino Médio integrado/técnico dos Institutos Federais, CEFETs e escolas técnicas da Rede Federal, a OMIF combina competição matemática com oficinas, palestras e intercâmbio entre campi de todo o país.",
+    "incentivo": "Além das medalhas e certificados, a fase final promove um encontro presencial nacional que fortalece a comunidade científica da Rede Federal.",
+    "como_funciona": {
+      "inscricao": "Gratuita, realizada pelos professores/campi da Rede Federal",
+      "formato": "2 fases presenciais (1ª objetiva no campus; 2ª discursiva em sede nacional)",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Não se aplica"
+    },
+    "premiacoes_resumo": [
+      "Medalhas Nacionais (Ouro, Prata e Bronze)",
+      "Menções Honrosas",
+      "Encontro Presencial Nacional da Rede Federal"
+    ]
+  },
+  {
+    "id": "omu2026",
+    "sigla": "OMU",
+    "nome": "Olimpíada de Matemática da Unicamp",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Matemática"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-02",
+        "data-f": "2026-04-30",
+        "descricao": "Inscrições de equipes (3 estudantes) no portal da Unicamp (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-05-11",
+        "data-f": "2026-05-18",
+        "descricao": "1ª Fase — Online em equipe (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-06-15",
+        "data-f": "2026-06-22",
+        "descricao": "2ª Fase — Online em equipe (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-09-20",
+        "descricao": "3ª Fase — Final presencial na Unicamp (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OMU (IMECC-Unicamp)",
+        "url": "https://www.olimpiada.ime.unicamp.br/"
+      }
+    ],
+    "site_oficial": "https://www.olimpiada.ime.unicamp.br/",
+    "descricao": "Realizada pelo Instituto de Matemática, Estatística e Computação Científica da Unicamp (IMECC), a OMU é uma tradicional competição em equipe (3 estudantes) que valoriza colaboração, redação matemática clara e resolução criativa de problemas.",
+    "incentivo": "A 3ª fase acontece presencialmente em Campinas (SP) com provas individuais e em equipe, sendo uma das olimpíadas aceitas em editais de Vagas Olímpicas da Unicamp.",
+    "como_funciona": {
+      "inscricao": "Em equipes de 3 estudantes (com isenção de taxa para escolas públicas)",
+      "formato": "2 fases online de resolução em equipe + 3ª fase presencial na Unicamp",
+      "custo": "Gratuita para escolas públicas (taxa por equipe para escolas privadas)",
+      "seletiva_internacional": "Não se aplica"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze (Níveis Alfa e Beta)",
+      "Certificados Oficiais IMECC-Unicamp",
+      "Aceita em editais de Vagas Olímpicas da Unicamp"
+    ]
+  },
+  {
+    "id": "olp2026",
+    "sigla": "OLP",
+    "nome": "Olimpíada de Língua Portuguesa",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Língua Portuguesa",
+      "Redação",
+      "Literatura"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-01",
+        "data-f": "2026-05-31",
+        "descricao": "Inscrições de professores e escolas públicas (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-06-01",
+        "data-f": "2026-08-31",
+        "descricao": "Oficinas e seleção escolar/municipal de textos (referência 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data": "2026-12-04",
+        "descricao": "Etapa Nacional e reconhecimento de finalistas (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Portal Escrevendo o Futuro (OLP)",
+        "url": "https://www.escrevendoofuturo.org.br/"
+      }
+    ],
+    "site_oficial": "https://www.escrevendoofuturo.org.br/",
+    "descricao": "Concurso nacional de produção de textos promovido pelo Cenpec e parceiros (Programa Escrevendo o Futuro), voltado a estudantes e professores de escolas públicas do 5º ano do Fundamental à 3ª série do Ensino Médio. Trabalha gêneros como poema, memórias literárias, crônica, documentário e artigo de opinião.",
+    "incentivo": "Reconhece práticas pedagógicas exemplares de leitura e escrita em todo o Brasil, com encontros formativos, livros, troféus e medalhas nacionais.",
+    "como_funciona": {
+      "inscricao": "Gratuita, realizada por professores de escolas públicas no portal Escrevendo o Futuro",
+      "formato": "Oficinas em sala de aula com etapas escolar, municipal, estadual, regional e nacional",
+      "custo": "100% gratuita (escolas públicas)",
+      "seletiva_internacional": "Não se aplica"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Troféus Regionais e Nacionais",
+      "Certificados Oficiais Escrevendo o Futuro",
+      "Formação e acervos literários para escolas vencedoras"
+    ]
+  },
+  {
+    "id": "febrace2026",
+    "sigla": "FEBRACE",
+    "nome": "Feira Brasileira de Ciências e Engenharia",
+    "tipo": "feira",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Ciências",
+      "Engenharia",
+      "Interdisciplinar"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": true,
+    "bolsa_cnpq": true,
+    "bolsa_nota": "Projetos finalistas podem concorrer a bolsas de Iniciação Científica Júnior (CNPq) e credenciais internacionais.",
+    "vagas_olimpicas": true,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-07-01",
+        "data-f": "2026-10-15",
+        "descricao": "Submissão gratuita de projetos científicos e de engenharia (referência 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2026-03-23",
+        "data-f": "2026-03-27",
+        "descricao": "Mostra de Finalistas presencial na USP (edição anual de referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial FEBRACE (USP)",
+        "url": "https://febrace.org.br/"
+      }
+    ],
+    "site_oficial": "https://febrace.org.br/",
+    "descricao": "Realizada anualmente pela Escola Politécnica da Universidade de São Paulo (USP), a FEBRACE é a maior feira nacional de ciências e engenharia da educação básica, reunindo projetos investigativos de estudantes do 8º ano do Fundamental ao Ensino Médio (e técnico).",
+    "incentivo": "Além de medalhas, troféus e bolsas CNPq, seleciona a delegação brasileira para a Regeneron ISEF (EUA), a maior feira internacional de ciências do mundo.",
+    "como_funciona": {
+      "inscricao": "Individual ou em equipe de até 3 estudantes + orientador, pela plataforma oficial",
+      "formato": "Submissão de relatório/pôster online e Mostra Nacional presencial na USP",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Credencia projetos para a Regeneron ISEF (EUA) e feiras parceiras"
+    },
+    "premiacoes_resumo": [
+      "Troféus e Medalhas por Categoria",
+      "Credenciais para a Regeneron ISEF (EUA)",
+      "Bolsas de Iniciação Científica Júnior (CNPq)",
+      "Aceita em editais de Vagas Olímpicas/Científicas (USP e parceiras)"
+    ]
+  },
+  {
+    "id": "mostratec2026",
+    "sigla": "MOSTRATEC",
+    "nome": "Mostra Brasileira de Ciência e Tecnologia",
+    "tipo": "feira",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Ciências",
+      "Tecnologia",
+      "Engenharia"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": true,
+    "equipe": true,
+    "bolsa_cnpq": true,
+    "bolsa_nota": "Projetos destacados concorrem a bolsas de fomento e credenciais para feiras científicas internacionais.",
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-04-01",
+        "data-f": "2026-07-15",
+        "descricao": "Submissão de projetos e credenciamento via feiras afiliadas (referência 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2026-10-26",
+        "data-f": "2026-10-30",
+        "descricao": "Exposição presencial em Novo Hamburgo (RS) (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial MOSTRATEC (Liberato)",
+        "url": "https://www.mostratec.com.br/"
+      }
+    ],
+    "site_oficial": "https://www.mostratec.com.br/",
+    "descricao": "Promovida pela Fundação Liberato em Novo Hamburgo (RS), a MOSTRATEC é uma das mais tradicionais feiras internacionais de ciência e tecnologia da América Latina, abrangendo Educação Infantil, Ensino Fundamental e Ensino Médio/Técnico.",
+    "incentivo": "Conecta estudantes a universidades, indústria e centros de pesquisa, oferecendo bolsas, estágios e credenciais para dezenas de feiras científicas internacionais.",
+    "como_funciona": {
+      "inscricao": "Via feiras afiliadas ou submissão direta no portal oficial (individual ou em equipe)",
+      "formato": "Avaliação documental e exposição presencial em estandes (Novo Hamburgo - RS)",
+      "custo": "Taxa institucional para finalistas (com programas de apoio/isenção em editais)",
+      "seletiva_internacional": "Credencia projetos para feiras na América, Europa, Ásia e África"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Troféus MOSTRATEC",
+      "Credenciais para feiras científicas internacionais",
+      "Bolsas de pesquisa e prêmios especiais de parceiros"
+    ]
+  },
+  {
+    "id": "mnr2026",
+    "sigla": "MNR",
+    "nome": "Mostra Nacional de Robótica",
+    "tipo": "feira",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Robótica",
+      "Tecnologia",
+      "Engenharia"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": true,
+    "bolsa_cnpq": true,
+    "bolsa_nota": "Projetos selecionados podem concorrer a bolsas ICJr/CNPq e participação em eventos científicos.",
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-15",
+        "data-f": "2026-07-31",
+        "descricao": "Submissão gratuita de artigos e vídeos de robótica (referência 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2026-10-15",
+        "data-f": "2026-10-18",
+        "descricao": "Mostra Nacional presencial durante a RoboCup Brasil (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial MNR",
+        "url": "https://mnr.org.br/"
+      }
+    ],
+    "site_oficial": "https://mnr.org.br/",
+    "descricao": "A Mostra Nacional de Robótica (MNR) é uma mostra científica paralela à OBR e à RoboCup Brasil que aceita trabalhos de robótica educacional, automação, visão computacional e IA em todos os níveis escolares, do Fundamental à Pós-Graduação.",
+    "incentivo": "Valoriza projetos práticos com certificado oficial, anais publicados, bolsas de Iniciação Científica Júnior (CNPq) e apresentação em evento nacional.",
+    "como_funciona": {
+      "inscricao": "Gratuita, individual ou em equipe, com envio de artigo curto e vídeo no portal da MNR",
+      "formato": "Mostra virtual e seleção de trabalhos para apresentação presencial nacional",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Integração com a comunidade RoboCup Brasil"
+    },
+    "premiacoes_resumo": [
+      "Certificados Oficiais e Publicação nos Anais da MNR",
+      "Destaque para bolsas ICJr/CNPq",
+      "Apresentação presencial na etapa nacional"
+    ]
+  },
+  {
+    "id": "maratona-sbc2026",
+    "sigla": "Maratona SBC",
+    "nome": "Maratona de Programação da SBC",
+    "tipo": "maratona",
+    "nivel_escolar": [
+      "Livre"
+    ],
+    "materias": [
+      "Programação",
+      "Informática",
+      "Matemática"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2026-12-24",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-06-01",
+        "data-f": "2026-08-15",
+        "descricao": "Inscrições de times universitários (3 alunos + coach) (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-09-12",
+        "descricao": "Fase Zero / Primeira Fase Regional presencial (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-11-07",
+        "descricao": "Final Brasileira presencial (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial Maratona de Programação da SBC",
+        "url": "https://maratona.sbc.org.br/"
+      }
+    ],
+    "site_oficial": "https://maratona.sbc.org.br/",
+    "descricao": "Promovida pela Sociedade Brasileira de Computação (SBC), a Maratona de Programação é a etapa brasileira e latino-americana do ICPC (International Collegiate Programming Contest). Times de três estudantes de graduação (ou início de pós-graduação) resolvem problemas algorítmicos com apenas um computador em 5 horas.",
+    "incentivo": "É a principal porta de entrada para carreiras de engenharia de software de alto impacto e big tech, além de classificar as melhores universidades brasileiras para as Finais Mundiais do ICPC.",
+    "como_funciona": {
+      "inscricao": "Por equipe (3 estudantes + técnico/professor) via instituição de ensino superior",
+      "formato": "Primeira Fase em sedes regionais + Final Brasileira presencial (5 horas de prova)",
+      "custo": "Taxa de inscrição por time paga pela instituição ou equipe",
+      "seletiva_internacional": "Classifica para a Final Latino-Americana e Final Mundial do ICPC"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze (Final Brasileira)",
+      "Troféus para as melhores instituições e equipes",
+      "Vaga nas Finais Latino-Americana e Mundial do ICPC"
     ]
   }
 ];
-
 window.PROGRAMAS_CIENTIFICOS_DATA = [
   {
     "id": "pic-jr-obmep",
@@ -2879,7 +4044,11 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Portal da Matemática OBMEP",
         "url": "https://portaldaobmep.impa.br/"
       }
-    ]
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": true,
+    "site_oficial": "https://www.obmep.org.br/pic.htm",
+    "nota_elegibilidade": "Bolsa CNPq de R$ 300/mês apenas para medalhistas de escola pública; alunos de escola privada participam academicamente sem bolsa."
   },
   {
     "id": "pibic-em-cnpq",
@@ -2906,7 +4075,11 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Exemplo de Programa PIBIC-EM (INPE / Gov.br)",
         "url": "https://www.gov.br/inpe/pt-br/area-conhecimento/fomento-a-pesquisa-e-desenvolvimento/pibic-pibiti"
       }
-    ]
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://www.gov.br/cnpq/pt-br",
+    "nota_elegibilidade": "Prioridade para escolas públicas; escolas privadas dependem das regras de cada edital local."
   },
   {
     "id": "picme-impa",
@@ -2929,7 +4102,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Site Oficial do PICME (IMPA)",
         "url": "https://picme.obmep.org.br/"
       }
-    ]
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://picme.obmep.org.br/"
   },
   {
     "id": "impa-tech",
@@ -2956,7 +4132,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Portal Oficial IMPA Tech",
         "url": "https://impatech.edu.br/"
       }
-    ]
+    ],
+    "grupo": "vagas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://impatech.edu.br/processo-seletivo/como-ingressar/"
   },
   {
     "id": "vagas-olimpicas-universidades",
@@ -2987,7 +4166,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Vagas Olímpicas Unesp (Vunesp)",
         "url": "https://www.vunesp.com.br/"
       }
-    ]
+    ],
+    "grupo": "vagas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://www.fuvest.br/"
   },
   {
     "id": "ilum-cnpem",
@@ -3010,7 +4192,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Site Oficial da Ilum Escola de Ciência (CNPEM)",
         "url": "https://ilum.cnpem.br/"
       }
-    ]
+    ],
+    "grupo": "vagas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://ilum.cnpem.br/"
   },
   {
     "id": "poti-impa",
@@ -3037,7 +4222,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Acervo de Apostilas e Videoaulas POTI",
         "url": "https://poti.impa.br/index.php/site/material"
       }
-    ]
+    ],
+    "grupo": "cursos",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://poti.impa.br/"
   },
   {
     "id": "hotel-de-hilbert-semanas",
@@ -3064,7 +4252,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Programa PIC e Hotel de Hilbert (OBMEP)",
         "url": "https://www.obmep.org.br/pic.htm"
       }
-    ]
+    ],
+    "grupo": "cursos",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://olimpiada.ic.unicamp.br/"
   },
   {
     "id": "portal-matematica-clubes",
@@ -3086,7 +4277,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Portal da Matemática (IMPA)",
         "url": "https://portaldaobmep.impa.br/"
       }
-    ]
+    ],
+    "grupo": "cursos",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://portaldaobmep.impa.br/"
   },
   {
     "id": "noic-olimpiadas",
@@ -3108,7 +4302,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Portal Oficial do NOIC",
         "url": "https://noic.com.br/"
       }
-    ]
+    ],
+    "grupo": "cursos",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://noic.com.br/"
   },
   {
     "id": "fundacao-behring",
@@ -3130,7 +4327,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Site Oficial da Fundação Behring",
         "url": "https://fundacaobehring.org/"
       }
-    ]
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://fundacaobehring.org/"
   },
   {
     "id": "instituto-ismart",
@@ -3152,7 +4352,11 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Site Oficial do Instituto Ismart",
         "url": "https://www.ismart.org.br/"
       }
-    ]
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": true,
+    "site_oficial": "https://www.ismart.org.br/",
+    "nota_elegibilidade": "Vagas voltadas a estudantes de baixa renda oriundos da rede pública de ensino, conforme critérios do edital anual."
   },
   {
     "id": "instituto-ponte",
@@ -3174,7 +4378,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Site Oficial do Instituto Ponte",
         "url": "https://www.institutoponte.org.br/"
       }
-    ]
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://www.institutoponte.org.br/"
   },
   {
     "id": "lideres-estudar",
@@ -3196,7 +4403,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Portal da Fundação Estudar",
         "url": "https://www.estudar.org.br/"
       }
-    ]
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://www.estudar.org.br/"
   },
   {
     "id": "febrace-mostratec",
@@ -3222,7 +4432,10 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Portal Oficial da MOSTRATEC",
         "url": "https://www.mostratec.com.br/"
       }
-    ]
+    ],
+    "grupo": "feiras",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://febrace.org.br/"
   },
   {
     "id": "tm2-cf-obi-meninas",
@@ -3248,8 +4461,9 @@ window.PROGRAMAS_CIENTIFICOS_DATA = [
         "titulo": "Competição Feminina da OBI (IC-Unicamp)",
         "url": "https://olimpiada.ic.unicamp.br/"
       }
-    ]
+    ],
+    "grupo": "feiras",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://tm2.org.br/"
   }
 ];
-
-window.CALENDARIO_SCHEMA_VERSION = '2026.2';

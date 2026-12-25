@@ -1,122 +1,284 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description"
-        content="Provas Anteriores e Guias de Estudo das Olimpíadas Científicas do Brasil com checklist de progresso local.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;document.documentElement.dataset.theme=t;document.documentElement.dataset.themeResolved=t;document.documentElement.style.colorScheme=t;}}catch(_){}</script>
-    <title>Provas Anteriores &amp; Roteiros — Calendário Olímpico</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315212C'/%3E%3Crect x='7' y='7' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='18' y='7' width='7' height='7' rx='2' fill='%23C0391D'/%3E%3Crect x='7' y='18' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='18' y='18' width='7' height='7' rx='2' fill='%23fff'/%3E%3C/svg%3E">
-    <link rel="canonical" href="https://calendarioolimpico.com.br/provas.html">
+    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
+    <title>Provas anteriores e guias gratuitos — Calendário Olímpico</title>
+    <meta name="description" content="Banco de provas anteriores, gabaritos, roteiros de estudo com progresso salvo no seu aparelho e guias gratuitos do NOIC, Neps Academy e POTI.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .study-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+            gap: var(--space-5);
+            align-items: start;
+        }
+        @media (max-width: 960px) {
+            .study-split {
+                grid-template-columns: 1fr;
+            }
+        }
+        .study-card {
+            width: 100%;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            cursor: pointer;
+        }
+        .study-card__top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: var(--space-3);
+        }
+        .study-card__sigla {
+            font-family: var(--font-display);
+            font-size: var(--text-lg);
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+        .study-card__name {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+        .study-card__progress {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .study-card__progress-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: var(--text-xs);
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .checklist-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+            list-style: none;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: stretch;
+            gap: var(--space-2);
+            background: var(--surface-low);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: var(--space-2) var(--space-3);
+            transition: border-color var(--transition-fast), background-color var(--transition-fast);
+        }
+        .checklist-item:hover {
+            border-color: var(--border-strong);
+        }
+        .checklist-item--done {
+            background: var(--secondary-soft);
+            border-color: transparent;
+        }
+        .checklist-item__label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            flex: 1 1 auto;
+            min-height: var(--tap-min);
+            cursor: pointer;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--text);
+            min-width: 0;
+        }
+        .checklist-item--done .checklist-item__text {
+            text-decoration: line-through;
+            color: var(--on-secondary-soft);
+        }
+        .checklist-item__check {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--secondary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .checklist-item__open {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: var(--tap-min);
+            min-height: var(--tap-min);
+            border-radius: var(--radius-xs);
+            color: var(--primary);
+            flex-shrink: 0;
+            text-decoration: none;
+            transition: background-color var(--transition-fast);
+        }
+        .checklist-item__open:hover {
+            background: var(--surface-mid);
+            text-decoration: none;
+        }
+        .track-card {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            height: 100%;
+        }
+        .track-card__footer {
+            margin-top: auto;
+            padding-top: var(--space-2);
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+        }
+        .filter-count {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+        }
+        .intro-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            margin-top: var(--space-3);
+        }
+    </style>
 </head>
-
 <body data-page="provas">
-    <a class="skip-link" href="#main-content">Pular para o acervo de provas</a>
-
     <header id="navbar"></header>
 
     <main id="main-content" tabindex="-1">
-        <section class="page-header" aria-labelledby="page-title">
-            <div class="wrap page-header__grid">
+        <div class="container">
+            <!-- Calm White Hero Bento -->
+            <section class="hero-bento" aria-labelledby="provas-title">
                 <div>
-                    <p class="hero-eyebrow">
-                        <span class="live-dot" aria-hidden="true"></span>
-                        <span>Acervo Oficial &amp; Checklist Local</span>
+                    <div class="hero-bento__eyebrow">
+                        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg>
+                        <span>Biblioteca gratuita · Sem cadastro</span>
+                    </div>
+                    <h1 id="provas-title" class="hero-bento__title">Provas anteriores e guias gratuitos</h1>
+                    <p class="hero-bento__desc">
+                        Estude com provas oficiais e marque o que você já concluiu — o progresso fica salvo só no seu aparelho.
+                        Comece pelo <strong>NOIC</strong> (guias gratuitos feitos por medalhistas), pratique na <strong>Neps Academy</strong> (exercícios de programação) e assista às aulas gratuitas de matemática no <strong>POTI</strong>.
                     </p>
-                    <h1 id="page-title" class="page-header__title">Provas Anteriores e Roteiros de Estudo</h1>
-                    <p class="page-header__lede">
-                        Acesse bancos oficiais de provas, gabaritos comentados, guias de fases e acompanhe seus materiais estudados diretamente neste dispositivo.
-                    </p>
+                    <div class="intro-pills">
+                        <span class="badge badge--cobalt">NOIC: guias de medalhistas</span>
+                        <span class="badge badge--emerald">Neps Academy: exercícios de código</span>
+                        <span class="badge badge--amber">POTI: aulas gratuitas de matemática</span>
+                    </div>
+                </div>
+                <div class="hero-bento__stats" aria-label="Resumo da biblioteca de estudos">
+                    <div class="hero-stat">
+                        <div class="hero-stat__val" id="stat-provas-total">0</div>
+                        <div class="hero-stat__lbl">olimpíadas com material</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat__val" id="stat-materiais-total">0</div>
+                        <div class="hero-stat__lbl">links e provas oficiais</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat__val" id="stat-concluidos-total">0</div>
+                        <div class="hero-stat__lbl">marcados por você</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filter Bar -->
+            <section class="filter-bar" aria-label="Filtrar provas e materiais">
+                <div class="search-field">
+                    <svg class="icon search-field__icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+                    <label for="provas-search" class="sr-only">Buscar por sigla, nome ou matéria</label>
+                    <input type="search" id="provas-search" class="search-field__input" placeholder="Buscar por sigla, nome ou matéria (ex: OBMEP, OBI, Física)..." autocomplete="off">
                 </div>
 
-                <div class="page-header__actions">
-                    <div class="bezel-outer mastery-hub">
-                        <div class="bezel-inner mastery-hub__inner">
-                            <div class="mastery-ring-wrap">
-                                <progress class="mastery-ring" id="study-mastery-ring" value="0" max="100" aria-label="Progresso de cadernos concluídos" aria-valuetext="0%" style="--p: 0%;"></progress>
-                                <span id="study-mastery-pct" class="mastery-ring__pct tabular" aria-hidden="true">0%</span>
-                            </div>
-                            <div class="mastery-hub__meta">
-                                <span id="study-rank-badge" class="rank-pill">Nível: Iniciante</span>
-                                <strong class="tabular" id="study-progress-summary">0 / 0 cadernos concluídos</strong>
-                            </div>
-                            <button type="button" id="btn-open-route-provas" class="btn btn--tinted btn--small">
-                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-bookmark-fill"/></svg>
-                                <span>Minha Rota</span>
-                            </button>
+                <label for="provas-nivel" class="sr-only">Filtrar por nível escolar</label>
+                <select id="provas-nivel" class="select-field">
+                    <option value="">Todos os níveis</option>
+                    <option value="Ensino Fundamental I">Ensino Fundamental I</option>
+                    <option value="Ensino Fundamental II">Ensino Fundamental II</option>
+                    <option value="Ensino Médio">Ensino Médio</option>
+                    <option value="Livre">Livre</option>
+                </select>
+
+                <label for="provas-area" class="sr-only">Filtrar por área ou matéria</label>
+                <select id="provas-area" class="select-field">
+                    <option value="">Todas as áreas</option>
+                </select>
+
+                <button type="button" id="provas-rota-toggle" class="chip" aria-pressed="false">
+                    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-bookmark"></use></svg>
+                    <span id="provas-rota-label">Apenas Minha Rota (0)</span>
+                </button>
+
+                <button type="button" id="provas-clear-btn" class="btn btn--ghost">Limpar filtros</button>
+            </section>
+
+            <!-- Accessible Tabs -->
+            <div class="tabs" role="tablist" aria-label="Seções de estudo">
+                <button type="button" class="tab" role="tab" id="tab-provas" aria-controls="panel-provas" aria-selected="true" tabindex="0">
+                    Provas e Gabaritos
+                </button>
+                <button type="button" class="tab" role="tab" id="tab-guias" aria-controls="panel-guias" aria-selected="false" tabindex="-1">
+                    Guias gratuitos (NOIC)
+                </button>
+                <button type="button" class="tab" role="tab" id="tab-sites" aria-controls="panel-sites" aria-selected="false" tabindex="-1">
+                    Sites e Simulados
+                </button>
+            </div>
+
+            <!-- Tab 1: Provas e Gabaritos -->
+            <section class="tabpanel" role="tabpanel" id="panel-provas" aria-labelledby="tab-provas">
+                <div class="filter-count" id="provas-count" aria-live="polite">Carregando biblioteca...</div>
+
+                <div class="study-split" id="study-split">
+                    <div class="cards-stack" id="provas-list" role="list" aria-label="Olimpíadas com provas e materiais"></div>
+
+                    <aside class="action-panel" id="study-panel" aria-label="Painel de estudos da olimpíada selecionada">
+                        <div class="empty-state" style="border-style:solid;padding:var(--space-6) var(--space-4);">
+                            <p class="empty-state__title">Escolha uma olimpíada</p>
+                            <p class="empty-state__desc">Selecione um cartão ao lado para abrir provas, marcar tarefas concluídas e mandar seu roteiro no WhatsApp.</p>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="catalog-shell wrap stack-md">
-            <!-- Starter Entry Strip -->
-            <div class="stack-sm">
-                <span class="matcher-group__label">Portas de entrada recomendadas</span>
-                <div id="starter-guides" class="starter-strip"></div>
-            </div>
-
-            <!-- Filters -->
-            <form class="command-bar" role="search" onsubmit="event.preventDefault();">
-                <div class="command-bar__row">
-                    <div class="search-field">
-                        <label for="provas-search" class="visually-hidden">Buscar acervo de provas</label>
-                        <svg class="icon icon--sm search-field__icon" aria-hidden="true"><use href="#i-search"/></svg>
-                        <input id="provas-search" type="search" autocomplete="off" placeholder="Filtrar por olimpíada, matéria ou tema (OBMEP, OBA, OBI…)">
-                        <kbd class="search-field__kbd">/</kbd>
-                    </div>
-
-                    <select id="provas-subject-select" class="control-select" aria-label="Área científica">
-                        <option value="Todas">Todas as áreas</option>
-                        <option value="Matemática">Matemática</option>
-                        <option value="Física">Física</option>
-                        <option value="Astronomia">Astronomia</option>
-                        <option value="Informática">Informática &amp; Robótica</option>
-                        <option value="Química">Química</option>
-                        <option value="Biologia">Biologia</option>
-                        <option value="Humanas">Linguística &amp; Humanas</option>
-                    </select>
-
-                    <select id="provas-level-select" class="control-select" aria-label="Etapa escolar">
-                        <option value="Todas">Todas as etapas</option>
-                        <option value="Ensino Fundamental I">Fundamental I</option>
-                        <option value="Ensino Fundamental II">Fundamental II</option>
-                        <option value="Ensino Médio">Ensino Médio</option>
-                        <option value="Livre">Superior &amp; Livre</option>
-                    </select>
+                    </aside>
                 </div>
 
-                <div class="results-meta-bar">
-                    <span id="provas-count-label" aria-live="polite">Sincronizando acervos…</span>
-
-                    <div class="quick-perks">
-                        <button type="button" id="btn-provas-saved" class="choice-chip" aria-pressed="false">Apenas Minha Rota</button>
-                        <button type="button" id="btn-provas-expand-all" class="btn-plain">Expandir todos</button>
-                        <button type="button" id="btn-provas-reset" class="btn-plain" hidden>Limpar filtros</button>
-                    </div>
+                <div id="provas-empty" class="empty-state" hidden>
+                    <svg class="icon icon--lg muted" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+                    <h2 class="empty-state__title">Nenhuma olimpíada encontrada</h2>
+                    <p class="empty-state__desc">Tente limpar a busca, trocar o nível escolar ou desativar o filtro da Minha Rota.</p>
+                    <button type="button" class="btn btn--secondary" id="provas-empty-reset">Limpar filtros</button>
                 </div>
-            </form>
+            </section>
 
-            <div id="provas-catalog" class="stack-sm"></div>
-        </section>
+            <!-- Tab 2: Guias gratuitos (NOIC) -->
+            <section class="tabpanel" role="tabpanel" id="panel-guias" aria-labelledby="tab-guias" hidden>
+                <p class="muted" style="margin-bottom:var(--space-4);max-width:68ch;">
+                    Trilhas organizadas para quem está começando agora. Todos os links levam direto para materiais oficiais gratuitos feitos por medalhistas e instituições públicas.
+                </p>
+                <div class="cards-grid" id="guias-grid"></div>
+            </section>
+
+            <!-- Tab 3: Sites e Simulados -->
+            <section class="tabpanel" role="tabpanel" id="panel-sites" aria-labelledby="tab-sites" hidden>
+                <p class="muted" style="margin-bottom:var(--space-4);max-width:68ch;">
+                    Plataformas recomendadas em português para assistir aulas, resolver listas com correção imediata e treinar com simulados.
+                </p>
+                <div class="cards-grid" id="sites-grid"></div>
+            </section>
+        </div>
     </main>
 
     <footer class="site-footer"></footer>
 
-    <script src="dados.js"></script>
-    <script src="telemetry.js"></script>
-    <script src="security.js"></script>
-    <script src="shared-shell.js"></script>
-    <script src="provas.js"></script>
+    <script src="dados.js" defer></script>
+    <script src="shared-shell.js" defer></script>
+    <script src="provas.js" defer></script>
 </body>
-
 </html>

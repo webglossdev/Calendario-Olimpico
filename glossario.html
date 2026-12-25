@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
+    <title>Dúvidas e Glossário — Calendário Olímpico</title>
+    <meta name="description" content="Respostas rápidas para quem está começando e explicação simples de siglas como PIC Jr., IMPA Tech, CNPq, NOIC, POTI, Fuvest, Comvest e Vunesp.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .faq-item[open] {
+            border-color: var(--primary);
+        }
+        .faq-item summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-3);
+            min-height: 56px;
+            padding: var(--space-4) var(--space-5);
+            cursor: pointer;
+            font-family: var(--font-display);
+            font-size: var(--text-base);
+            font-weight: 700;
+            color: var(--text);
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-item__icon {
+            transition: transform var(--transition-fast);
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .faq-item[open] .faq-item__icon {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+        .faq-item__body {
+            padding: 0 var(--space-5) var(--space-5);
+            color: var(--text-muted);
+            font-size: var(--text-sm);
+            line-height: 1.6;
+        }
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: var(--space-3);
+        }
+        .glossary-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .glossary-card__term {
+            font-family: var(--font-display);
+            font-size: var(--text-lg);
+            font-weight: 800;
+            color: var(--text);
+        }
+        .glossary-card__def {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body data-page="glossario">
+    <header id="navbar"></header>
+
+    <main id="main-content" tabindex="-1">
+        <div class="container">
+            <!-- Calm White Hero Bento -->
+            <section class="hero-bento hero-bento--single" aria-labelledby="glossario-title">
+                <div>
+                    <div class="hero-bento__eyebrow">
+                        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-help"></use></svg>
+                        <span>Guia para iniciantes</span>
+                    </div>
+                    <h1 id="glossario-title" class="hero-bento__title">Dúvidas e glossário em português simples</h1>
+                    <p class="hero-bento__desc">
+                        Nunca participou de uma olimpíada científica? Sem problema. Aqui você entende como funciona e o que significa cada sigla sem enrolação.
+                    </p>
+                </div>
+            </section>
+
+            <!-- FAQ Accordions -->
+            <section aria-labelledby="faq-title" style="margin-bottom:var(--space-8);">
+                <h2 id="faq-title" style="margin-bottom:var(--space-4);">Dúvidas rápidas</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>
+                            <span>O que é uma olimpíada científica?</span>
+                            <svg class="icon faq-item__icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+                        </summary>
+                        <div class="faq-item__body">
+                            É um desafio de conhecimento (como matemática, astronomia, programação, física ou história) para estudantes do Fundamental e do Médio. Não é uma corrida para decorar fórmulas: as questões premiam curiosidade, criatividade e raciocínio.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>Preciso pagar para participar?</span>
+                            <svg class="icon faq-item__icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+                        </summary>
+                        <div class="faq-item__body">
+                            A maioria é 100% gratuita para estudantes de escola pública (como OBMEP, OBI, ONC e OBA). Para escolas particulares, algumas competições cobram uma taxa simbólica da escola — e estudantes bolsistas costumam ter isenção conforme o edital oficial.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>Como faço se minha escola não conhece?</span>
+                            <svg class="icon faq-item__icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+                        </summary>
+                        <div class="faq-item__body">
+                            Salve a prova na sua <strong>Minha Rota</strong>, abra o painel da lista e toque em <strong>Imprimir pedido para a coordenação</strong> ou mande a mensagem pronta no <strong>WhatsApp</strong> para um professor ou coordenador. Leva menos de um minuto e muitas escolas passam a participar assim.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>Posso fazer sozinho ou em equipe?</span>
+                            <svg class="icon faq-item__icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+                        </summary>
+                        <div class="faq-item__body">
+                            Depende da competição! Provas como OBMEP, OBF e OBI são individuais. Já desafios como ONHB (História), OBR (Robótica) e Maratona SBC funcionam em equipe. Em cada cartão do site você vê se é individual ou em equipe.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>Como funcionam as bolsas e vagas olímpicas?</span>
+                            <svg class="icon faq-item__icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+                        </summary>
+                        <div class="faq-item__body">
+                            Medalhistas nacionais podem ganhar bolsa em dinheiro (como o PIC Jr. de R$ 300/mês do CNPq para escola pública) ou usar a medalha para disputar vagas diretas sem vestibular no IMPA Tech, USP, Unicamp e Unesp. Veja todos os detalhes na página <a href="programas.html">Bolsas e Vagas</a>.
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <!-- Searchable Glossary -->
+            <section aria-labelledby="termos-title">
+                <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-4);">
+                    <div>
+                        <h2 id="termos-title">Glossário de siglas e termos</h2>
+                        <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">20 termos explicados em uma frase cada.</p>
+                    </div>
+                    <span class="badge badge--neutral tabular-nums" id="glossary-count" aria-live="polite">20 termos</span>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="search-field">
+                        <svg class="icon search-field__icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+                        <label for="glossary-search" class="sr-only">Buscar termo ou sigla no glossário</label>
+                        <input type="search" id="glossary-search" class="search-field__input" placeholder="Buscar sigla ou termo (ex: CNPq, PIC Jr., .ics, Fuvest)..." autocomplete="off">
+                    </div>
+                    <button type="button" id="glossary-clear" class="btn btn--ghost">Limpar</button>
+                </div>
+
+                <div class="glossary-grid" id="glossary-grid">
+                    <article class="card glossary-card" data-term="pic jr. programa de iniciacao cientifica jr obmep bolsa 300">
+                        <h3 class="glossary-card__term">PIC Jr.</h3>
+                        <p class="glossary-card__def">Programa da OBMEP com aulas extras e bolsa de R$ 300/mês do CNPq para medalhistas de escola pública.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="impa tech graduacao faculdade rio de janeiro vagas olimpicas">
+                        <h3 class="glossary-card__term">IMPA Tech</h3>
+                        <p class="glossary-card__def">Faculdade gratuita do IMPA no Rio de Janeiro que reserva até 80% das vagas para medalhistas de olimpíadas.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="cnpq conselho nacional de desenvolvimento cientifico bolsa dinheiro">
+                        <h3 class="glossary-card__term">CNPq</h3>
+                        <p class="glossary-card__def">Órgão do governo federal que financia pesquisas e paga bolsas mensais em dinheiro para estudantes premiados.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="pnoq programa nacional olimpiadas quimica">
+                        <h3 class="glossary-card__term">PNOQ</h3>
+                        <p class="glossary-card__def">Programa Nacional das Olimpíadas de Química que organiza e integra as competições de química no Brasil.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="sbf sociedade brasileira de fisica obf">
+                        <h3 class="glossary-card__term">SBF</h3>
+                        <p class="glossary-card__def">Sociedade Brasileira de Física, responsável por organizar a Olimpíada Brasileira de Física (OBF) e seletivas.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="noic nucleo olimpico incentivo conhecimento guias gratuitos medalhistas">
+                        <h3 class="glossary-card__term">NOIC</h3>
+                        <p class="glossary-card__def">Site gratuito criado por ex-medalhistas com guias passo a passo para estudar para mais de 15 olimpíadas.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="neps academy programacao codigo obi exercicios">
+                        <h3 class="glossary-card__term">Neps Academy</h3>
+                        <p class="glossary-card__def">Plataforma brasileira com aulas curtas e exercícios de programação corrigidos na hora, ótima para treinar para a OBI.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="poti polos olimpicos treinamento intensivo impa matematica">
+                        <h3 class="glossary-card__term">POTI</h3>
+                        <p class="glossary-card__def">Rede de cursos gratuitos de matemática do IMPA com aulas presenciais e online focadas em OBMEP e OBM.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="ismart instituto bolsas escola publica baixa renda">
+                        <h3 class="glossary-card__term">Ismart</h3>
+                        <p class="glossary-card__def">Instituto que dá bolsas integrais em escolas particulares e mentoria para alunos dedicados da rede pública.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="fuvest usp vestibular vagas olimpicas">
+                        <h3 class="glossary-card__term">Fuvest</h3>
+                        <p class="glossary-card__def">Instituição que organiza os vestibulares e o processo de vagas olímpicas da Universidade de São Paulo (USP).</p>
+                    </article>
+                    <article class="card glossary-card" data-term="comvest unicamp vestibular vagas olimpicas">
+                        <h3 class="glossary-card__term">Comvest</h3>
+                        <p class="glossary-card__def">Comissão da Unicamp que gerencia o vestibular e a modalidade de vagas olímpicas sem vestibular.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="vunesp unesp vestibular vagas olimpicas">
+                        <h3 class="glossary-card__term">Vunesp</h3>
+                        <p class="glossary-card__def">Fundação responsável por aplicar os vestibulares e selecionar medalhistas nas vagas olímpicas da Unesp.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="mencao honrosa certificado premio obmep">
+                        <h3 class="glossary-card__term">Menção Honrosa</h3>
+                        <p class="glossary-card__def">Certificado oficial entregue a quem teve ótimo desempenho, logo abaixo das medalhas de ouro, prata e bronze.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="fase discursiva prova escrita conta passo a passo">
+                        <h3 class="glossary-card__term">Fase Discursiva</h3>
+                        <p class="glossary-card__def">Etapa da prova em que você escreve e explica como chegou à resposta, em vez de apenas marcar alternativas.</p>
+                    </article>
+                    <article class="card glossary-card" data-term=".ics arquivo calendario agenda google iphone">
+                        <h3 class="glossary-card__term">.ics</h3>
+                        <p class="glossary-card__def">Formato padrão de arquivo de agenda para importar datas de inscrição e provas no celular ou computador.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="gnu agplv3 licenca codigo aberto github">
+                        <h3 class="glossary-card__term">GNU AGPLv3</h3>
+                        <p class="glossary-card__def">Licença de software livre que garante que este site continue aberto, gratuito e auditável por qualquer pessoa.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="febrace feira brasileira ciencias engenharia usp">
+                        <h3 class="glossary-card__term">FEBRACE</h3>
+                        <p class="glossary-card__def">Maior feira brasileira de projetos de ciências e engenharia para estudantes, realizada anualmente na USP.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="mostratec mostra internacional ciencia tecnologia novo hamburgo">
+                        <h3 class="glossary-card__term">MOSTRATEC</h3>
+                        <p class="glossary-card__def">Grande feira internacional de ciência e tecnologia realizada no Rio Grande do Sul com projetos escolares.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="mnr mostra nacional de robotica obr">
+                        <h3 class="glossary-card__term">MNR</h3>
+                        <p class="glossary-card__def">Mostra Nacional de Robótica, evento científico que reúne projetos de robótica feitos por alunos de todo o país.</p>
+                    </article>
+                    <article class="card glossary-card" data-term="maratona sbc programacao computacao equipe">
+                        <h3 class="glossary-card__term">Maratona SBC</h3>
+                        <p class="glossary-card__def">Competição de programação em equipes da Sociedade Brasileira de Computação com foco em algoritmos rápidos.</p>
+                    </article>
+                </div>
+
+                <div id="glossary-empty" class="empty-state" style="margin-top:var(--space-4);" hidden>
+                    <p class="empty-state__title">Nenhum termo encontrado</p>
+                    <p class="empty-state__desc">Tente buscar por outra palavra ou limpe o campo de busca para ver todos os 20 termos.</p>
+                    <button type="button" class="btn btn--secondary" id="glossary-empty-reset">Ver todos os termos</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+
+    <script src="dados.js" defer></script>
+    <script src="shared-shell.js" defer></script>
+    <script>
+        (function () {
+            'use strict';
+            function norm(s) {
+                return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                var input = document.getElementById('glossary-search');
+                var clearBtn = document.getElementById('glossary-clear');
+                var resetBtn = document.getElementById('glossary-empty-reset');
+                var countEl = document.getElementById('glossary-count');
+                var emptyEl = document.getElementById('glossary-empty');
+                var cards = Array.prototype.slice.call(document.querySelectorAll('#glossary-grid .glossary-card'));
+
+                function filter() {
+                    var q = norm(input ? input.value : '');
+                    var visible = 0;
+                    cards.forEach(function (card) {
+                        var hay = norm((card.getAttribute('data-term') || '') + ' ' + card.textContent);
+                        var match = !q || hay.indexOf(q) !== -1;
+                        card.hidden = !match;
+                        if (match) visible += 1;
+                    });
+                    if (countEl) countEl.textContent = visible === 1 ? '1 termo' : visible + ' termos';
+                    if (emptyEl) emptyEl.hidden = visible > 0;
+                }
+
+                function clear() {
+                    if (input) input.value = '';
+                    filter();
+                    if (input) input.focus();
+                }
+
+                if (input) input.addEventListener('input', filter);
+                if (clearBtn) clearBtn.addEventListener('click', clear);
+                if (resetBtn) resetBtn.addEventListener('click', clear);
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -13,6 +13,15 @@
 import fs from 'fs';
 import path from 'path';
 
+const first = v => (Array.isArray(v) ? v[0] : v);
+
+const norm = s =>
+    String(s ?? '')
+        .normalize('NFD')
+        .replace(/\p{Diacritic}/gu, '')
+        .toLowerCase()
+        .trim();
+
 export default async function handler(req, res) {
     // Cabeçalhos CORS Públicos para permitir consumo por qualquer site ou app
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -36,59 +45,89 @@ export default async function handler(req, res) {
         let items = [];
         const filePath = path.join(process.cwd(), 'dados.json');
 
-        if (fs.existsSync(filePath)) {
-            const raw = fs.readFileSync(filePath, 'utf8');
-            items = JSON.parse(raw);
+        if (!fs.existsSync(filePath)) {
+            console.error('[API Olimpíadas Error]: dados.json não encontrado em', filePath);
+            return res.status(500).json({ error: 'Base de dados indisponível' });
         }
 
-        // Filtros via Query Parameters:
+        const raw = fs.readFileSync(filePath, 'utf8');
+        items = JSON.parse(raw);
+
+        // Filtros via Query Parameters (aceitam string ou array):
         // ?sigla=OBMEP
         // ?materia=Matemática
-        // ?nivel=Ensino Médio
+        // ?nivel=Ensino Fundamental I
         // ?modalidade=Presencial
+        // ?tipo=olimpiada|feira|maratona
+        // ?gratuita=true
         // ?search=termo
-        const { sigla, materia, nivel, modalidade, search } = req.query;
+        const query = req.query || {};
+        const sigla = first(query.sigla);
+        const materia = first(query.materia);
+        const nivel = first(query.nivel);
+        const modalidade = first(query.modalidade);
+        const tipo = first(query.tipo);
+        const gratuita = first(query.gratuita);
+        const search = first(query.search);
 
         let filtered = items;
 
         if (sigla) {
-            filtered = filtered.filter(item =>
-                (item.sigla || '').toLowerCase() === sigla.toLowerCase()
-            );
+            const qSigla = norm(sigla);
+            filtered = filtered.filter(item => norm(item.sigla) === qSigla);
         }
 
         if (materia) {
+            const qMateria = norm(materia);
             filtered = filtered.filter(item =>
                 Array.isArray(item.materias) &&
-                item.materias.some(m => m.toLowerCase().includes(materia.toLowerCase()))
+                item.materias.some(m => norm(m).includes(qMateria))
             );
         }
 
         if (nivel) {
+            const qNivel = norm(nivel);
             filtered = filtered.filter(item =>
                 Array.isArray(item.nivel_escolar) &&
-                item.nivel_escolar.some(n => n.toLowerCase().includes(nivel.toLowerCase()))
+                item.nivel_escolar.some(n => norm(n) === qNivel)
             );
         }
 
         if (modalidade) {
-            filtered = filtered.filter(item =>
-                (item.modalidade || '').toLowerCase() === modalidade.toLowerCase()
-            );
+            const qModalidade = norm(modalidade);
+            filtered = filtered.filter(item => norm(item.modalidade) === qModalidade);
+        }
+
+        if (tipo) {
+            const qTipo = norm(tipo);
+            filtered = filtered.filter(item => norm(item.tipo) === qTipo);
+        }
+
+        if (gratuita !== undefined && gratuita !== '') {
+            const gNorm = norm(gratuita);
+            if (gNorm === 'true' || gNorm === '1' || gNorm === 'sim') {
+                filtered = filtered.filter(item => Boolean(item.gratuita) === true);
+            } else if (gNorm === 'false' || gNorm === '0' || gNorm === 'nao') {
+                filtered = filtered.filter(item => Boolean(item.gratuita) === false);
+            } else {
+                return res.status(400).json({
+                    error: 'Parâmetro gratuita inválido. Use true/false, 1/0 ou sim/nao.'
+                });
+            }
         }
 
         if (search) {
-            const q = search.toLowerCase();
+            const q = norm(search);
             filtered = filtered.filter(item =>
-                (item.sigla || '').toLowerCase().includes(q) ||
-                (item.nome || '').toLowerCase().includes(q) ||
-                (item.descricao || '').toLowerCase().includes(q)
+                norm(item.sigla).includes(q) ||
+                norm(item.nome).includes(q) ||
+                norm(item.descricao).includes(q)
             );
         }
 
         return res.status(200).json({
             api: 'Calendário Olímpico REST API',
-            version: '1.0.0',
+            version: '2.0.0',
             license: 'GNU Affero General Public License v3.0 (GNU AGPLv3)',
             terms_and_notice: 'O uso desta API em serviços de rede exige que o serviço derivado mantenha seu código aberto sob a GNU AGPLv3 (Seção 13).',
             total_items: filtered.length,

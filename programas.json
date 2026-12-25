@@ -1,0 +1,449 @@
+[
+  {
+    "id": "pic-jr-obmep",
+    "sigla": "PIC Jr.",
+    "nome": "Programa de Iniciação Científica Jr. da OBMEP",
+    "instituicao": "IMPA · CNPq · MEC",
+    "categoria": "Bolsas & Iniciação Científica",
+    "publico": "Medalhistas Nacionais da OBMEP (6º ano do Fund. à 3ª série do EM)",
+    "beneficio_destaque": "Bolsa CNPq de R$ 300/mês (12 meses) + Encontros Universitários",
+    "custo": "100% Gratuito (com bolsa paga ao estudante)",
+    "o_que_faz": "Oferece aos alunos premiados na OBMEP um ano inteiro de aulas avançadas de Matemática em polos presenciais (universidades federais e estaduais de todo o Brasil) ou em turmas virtuais orientadas por professores universitários, com acesso ao Fórum do Hotel de Hilbert e materiais exclusivos do IMPA.",
+    "por_que_participar": "Além de receber uma bolsa financeira mensal de R$ 300,00 paga pelo CNPq (para alunos de escolas públicas), você desenvolve raciocínio demonstrativo de nível universitário, faz amizade com os estudantes mais brilhantes do seu estado e concorre a uma vaga no famoso Encontro do Hotel de Hilbert com tudo pago!",
+    "como_entrar": [
+      "Conquistar Medalha Nacional (Ouro, Prata ou Bronze) na OBMEP (alunos de escolas públicas têm bolsa CNPq garantida; alunos de escolas privadas medalhistas também podem participar como alunos especiais).",
+      "Em alguns polos com vagas remanescentes, estudantes com Menção Honrosa são convocados.",
+      "Confirmar a matrícula no sistema oficial do PIC entre fevereiro e março do ano seguinte à premiação e abrir conta bancária em nome do estudante para recebimento da bolsa."
+    ],
+    "links": [
+      {
+        "titulo": "Página Oficial do PIC Jr. (OBMEP/IMPA)",
+        "url": "https://www.obmep.org.br/pic.htm"
+      },
+      {
+        "titulo": "Portal da Matemática OBMEP",
+        "url": "https://portaldaobmep.impa.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": true,
+    "site_oficial": "https://www.obmep.org.br/pic.htm",
+    "nota_elegibilidade": "Bolsa CNPq de R$ 300/mês apenas para medalhistas de escola pública; alunos de escola privada participam academicamente sem bolsa."
+  },
+  {
+    "id": "pibic-em-cnpq",
+    "sigla": "PIBIC-EM / ICJr",
+    "nome": "Programa Institucional de Bolsas de Iniciação Científica no Ensino Médio",
+    "instituicao": "CNPq · FAPs Estaduais · Universidades Federais e IFs",
+    "categoria": "Bolsas & Iniciação Científica",
+    "publico": "Estudantes do Ensino Médio e Técnico de escolas públicas (e privadas conforme edital)",
+    "beneficio_destaque": "Bolsa mensal de R$ 300/mês + Pesquisa real em laboratório universitário",
+    "custo": "100% Gratuito (com bolsa paga ao estudante)",
+    "o_que_faz": "Integra estudantes do Ensino Médio diretamente a grupos de pesquisa e laboratórios de Universidades Federais, Estaduais, Institutos Federais (IFs) e centros como Fiocruz, INPE e Embrapa. Sob orientação de um pesquisador doutor, o estudante desenvolve um projeto científico real ao longo de 12 meses.",
+    "por_que_participar": "Você vive a rotina de um cientista antes mesmo de entrar na faculdade, aprende a escrever relatórios e artigos, apresenta seu trabalho em congressos de Iniciação Científica, recebe bolsa mensal do CNPq ou das FAPs estaduais (FAPESP, FAPERJ, FAPEMIG, FUNCEME) e constrói um currículo imbatível.",
+    "como_entrar": [
+      "Via Olimpíadas Científicas: Medalhistas da ONC, OBF, OBQ, OBB, OBR, OBSMA e O2 podem ser indicados diretamente pelas comissões organizadoras para bolsas ICJr/CNPq.",
+      "Via Editais das Universidades/IFs: Entre abril e agosto, universidades públicas e Institutos Federais abrem editais próprios de PIBIC-EM para estudantes de escolas conveniadas ou por inscrição direta.",
+      "Ter frequência escolar regular e disponibilidade de 8 a 12 horas semanais para as atividades de pesquisa."
+    ],
+    "links": [
+      {
+        "titulo": "Portal CNPq — Iniciação Científica Júnior",
+        "url": "https://www.gov.br/cnpq/pt-br"
+      },
+      {
+        "titulo": "Exemplo de Programa PIBIC-EM (INPE / Gov.br)",
+        "url": "https://www.gov.br/inpe/pt-br/area-conhecimento/fomento-a-pesquisa-e-desenvolvimento/pibic-pibiti"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://www.gov.br/cnpq/pt-br",
+    "nota_elegibilidade": "Prioridade para escolas públicas; escolas privadas dependem das regras de cada edital local."
+  },
+  {
+    "id": "picme-impa",
+    "sigla": "PICME",
+    "nome": "Programa de Iniciação Científica e Mestrado",
+    "instituicao": "IMPA · CNPq · CAPES",
+    "categoria": "Bolsas & Iniciação Científica",
+    "publico": "Medalhistas da OBMEP ou da OBM que ingressaram em qualquer curso universitário",
+    "beneficio_destaque": "Bolsa de IC (R$ 700/mês) e Bolsa de Mestrado (R$ 2.100/mês)",
+    "custo": "100% Gratuito (com bolsa CNPq/CAPES)",
+    "o_que_faz": "Permite que medalhistas da OBMEP ou da OBM estudem Matemática avançada em paralelo à sua graduação universitária (seja em Engenharia, Computação, Economia, Física, Medicina ou Matemática) em dezenas de universidades brasileiras parceiras.",
+    "por_que_participar": "A medalha que você conquista hoje no Ensino Fundamental ou Médio continua rendendo frutos na faculdade! O PICME paga bolsa de Iniciação Científica durante a graduação e permite emendar com Mestrado acadêmico com bolsa da CAPES/CNPq.",
+    "como_entrar": [
+      "Ter conquistado medalha na OBMEP (Regional ou Nacional) ou na OBM durante a educação básica.",
+      "Estar matriculado em curso de graduação em uma universidade participante ou próxima a um polo do PICME.",
+      "Solicitar ingresso junto ao coordenador do PICME na sua universidade no início do semestre letivo."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial do PICME (IMPA)",
+        "url": "https://picme.obmep.org.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://picme.obmep.org.br/"
+  },
+  {
+    "id": "impa-tech",
+    "sigla": "IMPA Tech",
+    "nome": "Bacharelado em Matemática da Tecnologia e Inovação",
+    "instituicao": "IMPA · Prefeitura do Rio (Porto Maravalley)",
+    "categoria": "Vagas Olímpicas & Graduação",
+    "publico": "Concluintes do Ensino Médio (80% das vagas via Olimpíadas Científicas)",
+    "beneficio_destaque": "Graduação gratuita no RJ + Moradia Estudantil + Bolsa Auxílio + Alimentação",
+    "custo": "100% Gratuito (com moradia e auxílio financeiro para todos os aprovados)",
+    "o_que_faz": "Primeiro curso de graduação do Instituto de Matemática Pura e Aplicada (IMPA), sediado no hub de inovação Porto Maravalley (Rio de Janeiro). Com duração de 4 anos, forma profissionais de elite com ciclo básico forte e quatro ênfases: Matemática, Ciência da Computação, Ciência de Dados e Física.",
+    "por_que_participar": "Até 80% das 100 vagas anuais são preenchidas diretamente pela pontuação das suas medalhas na OBMEP, OBF, OBI, OBQ e OBM (sem precisar fazer ENEM!). Todos os estudantes aprovados de fora do Rio recebem passagem aérea, alojamento individual mobiliado gratuito, refeições e auxílio financeiro mensal!",
+    "como_entrar": [
+      "Na 1ª Fase do processo seletivo (geralmente entre novembro e dezembro), inscrever-se gratuitamente apresentando suas medalhas na OBMEP (Nível 3), OBF, OBI, OBQ ou OBM (ou nota de Matemática do ENEM para os 20% restantes).",
+      "Cada medalha (Ouro, Prata ou Bronze nacional) soma pontos conforme o edital oficial.",
+      "Participar da 2ª Fase online (atividades colaborativas em grupo e entrevista individual)."
+    ],
+    "links": [
+      {
+        "titulo": "Como Ingressar no IMPA Tech",
+        "url": "https://impatech.edu.br/processo-seletivo/como-ingressar/"
+      },
+      {
+        "titulo": "Portal Oficial IMPA Tech",
+        "url": "https://impatech.edu.br/"
+      }
+    ],
+    "grupo": "vagas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://impatech.edu.br/processo-seletivo/como-ingressar/"
+  },
+  {
+    "id": "vagas-olimpicas-universidades",
+    "sigla": "Vagas Olímpicas",
+    "nome": "Ingresso Direto sem Vestibular (USP, Unicamp, Unesp, Unifei e UFABC)",
+    "instituicao": "Fuvest (USP) · Comvest (Unicamp) · Vunesp (Unesp) · Unifei · UFABC",
+    "categoria": "Vagas Olímpicas & Graduação",
+    "publico": "Medalhistas nacionais ou internacionais do Ensino Médio",
+    "beneficio_destaque": "Matrícula direta na graduação sem precisar prestar o vestibular tradicional",
+    "custo": "Inscrição gratuita na maioria dos editais (Unicamp, Unesp, Unifei, UFABC)",
+    "o_que_faz": "Modalidade oficial de seleção em que as mais prestigiadas universidades públicas do Brasil reservam ou criam vagas adicionais em dezenas de cursos de graduação (Engenharias, Ciência da Computação, Matemática, Física, Química, Biologia, Economia, História, Estatística) exclusivamente para premiados em olimpíadas científicas.",
+    "por_que_participar": "Suas medalhas conquistadas durante o Ensino Médio (geralmente válidas por 2 a 3 anos) viram pontos diretos para você entrar na USP, Unicamp, Unesp, Unifei ou UFABC sem a pressão de disputar uma única prova de vestibular!",
+    "como_entrar": [
+      "Conquistar medalha nacional (Ouro, Prata, Bronze ou, em alguns cursos, Menção Honrosa/Estadual) em olimpíadas aceitas pelos editais (como OBMEP, OBF, OBQ, OBI, OBB, OBA, ONHB, ONC, OBR, OBECON, OBG, OBL, IYPT).",
+      "Acompanhar a abertura dos editais específicos de Vagas Olímpicas entre novembro e janeiro (Comvest/Unicamp, Fuvest/USP, Vunesp/Unesp, Unifei e UFABC).",
+      "Anexar os certificados oficiais de premiação e escolher o curso compatível com a área da sua medalha."
+    ],
+    "links": [
+      {
+        "titulo": "Vagas Olímpicas USP (Fuvest)",
+        "url": "https://www.fuvest.br/"
+      },
+      {
+        "titulo": "Vagas Olímpicas Unicamp (Comvest)",
+        "url": "https://www.comvest.unicamp.br/"
+      },
+      {
+        "titulo": "Vagas Olímpicas Unesp (Vunesp)",
+        "url": "https://www.vunesp.com.br/"
+      }
+    ],
+    "grupo": "vagas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://www.fuvest.br/"
+  },
+  {
+    "id": "ilum-cnpem",
+    "sigla": "Ilum · CNPEM",
+    "nome": "Ilum Escola de Ciência (Centro Nacional de Pesquisa em Energia e Materiais)",
+    "instituicao": "CNPEM · MEC (Campinas - SP)",
+    "categoria": "Vagas Olímpicas & Graduação",
+    "publico": "Concluintes do Ensino Médio apaixonados por ciência experimental e computação",
+    "beneficio_destaque": "Graduação gratuita no CNPEM (Sirius) + Moradia + Alimentação + Notebook",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Faculdade gratuita e inovadora mantida pelo CNPEM (mesmo centro que opera o acelerador de partículas Sirius, em Campinas - SP). Oferece o Bacharelado em Ciência e Tecnologia em período integral, integrando Física, Química, Biologia, Matemática, Ciência de Dados, IA e Humanidades com acesso direto aos laboratórios nacionais.",
+    "por_que_participar": "Todos os 40 aprovados por ano recebem moradia estudantil gratuita em Campinas, alimentação completa, transporte, curso de inglês e um notebook de alta performance para usar durante o curso! O processo seletivo valoriza fortemente estudantes que participaram de olimpíadas científicas e projetos de iniciação científica.",
+    "como_entrar": [
+      "Inscrever-se gratuitamente no processo seletivo anual da Ilum (geralmente entre outubro e dezembro).",
+      "Preencher a Manifestação de Interesse detalhando sua trajetória científica, participação em olimpíadas, feiras de ciências e curiosidade intelectual.",
+      "Passar pelo filtro da nota do ENEM e pela etapa de entrevistas individuais com professores pesquisadores do CNPEM."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial da Ilum Escola de Ciência (CNPEM)",
+        "url": "https://ilum.cnpem.br/"
+      }
+    ],
+    "grupo": "vagas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://ilum.cnpem.br/"
+  },
+  {
+    "id": "poti-impa",
+    "sigla": "POTI",
+    "nome": "Polos Olímpicos de Treinamento Intensivo",
+    "instituicao": "IMPA · Sociedade Brasileira de Matemática (SBM)",
+    "categoria": "Treinamento & Imersão Olímpica",
+    "publico": "Qualquer estudante do 6º ano do Fundamental à 3ª série do Ensino Médio",
+    "beneficio_destaque": "Cursos presenciais e virtuais 100% gratuitos com foco em OBMEP e OBM",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Rede nacional de treinamento olímpico gratuito mantida pelo IMPA que oferece aulas semanais de Álgebra, Combinatória, Geometria e Teoria dos Números em polos presenciais espalhados pelo Brasil e no Polo Virtual (com apostilas, listas de problemas, videoaulas e plantões de dúvidas).",
+    "por_que_participar": "Mesmo que sua escola não tenha aulas de preparação olímpica, o POTI coloca gratuitamente nas suas mãos o mesmo treinamento que forma os medalhistas de Ouro da OBMEP e da Olimpíada Brasileira de Matemática (OBM)!",
+    "como_entrar": [
+      "Acessar o site oficial do POTI entre fevereiro e abril (ou a qualquer momento para o Polo Virtual).",
+      "Escolher entre um Polo Presencial próximo à sua cidade ou o POTI Virtual.",
+      "Selecionar o seu nível (Nível 1, 2 ou 3) e acompanhar o cronograma semanal de listas e aulas."
+    ],
+    "links": [
+      {
+        "titulo": "Portal Oficial do POTI (IMPA)",
+        "url": "https://poti.impa.br/"
+      },
+      {
+        "titulo": "Acervo de Apostilas e Videoaulas POTI",
+        "url": "https://poti.impa.br/index.php/site/material"
+      }
+    ],
+    "grupo": "cursos",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://poti.impa.br/"
+  },
+  {
+    "id": "hotel-de-hilbert-semanas",
+    "sigla": "Imersões Nacionais",
+    "nome": "Encontro do Hotel de Hilbert & Semanas Olímpicas (OBI, OBF, OBQ, OBA)",
+    "instituicao": "IMPA · IC-Unicamp · SBF · ABQ · SAB/AEB",
+    "categoria": "Treinamento & Imersão Olímpica",
+    "publico": "Estudantes de alto desempenho no PIC Jr. e medalhistas nacionais (OBI, OBF, OBQ, OBA)",
+    "beneficio_destaque": "Viagens, hospedagem, aulas intensivas e seletivas internacionais custeadas",
+    "custo": "Custeado pelas organizações para os alunos convocados",
+    "o_que_faz": "Reúne presencialmente os estudantes de maior destaque do país em semanas intensivas de imersão científica: o Encontro do Hotel de Hilbert (IMPA/OBMEP), a Semana Olímpica da OBI (no Instituto de Computação da Unicamp), a Jornada Espacial da OBA (em São José dos Campos - INPE/ITA) e a Escola de Outono de Linguística (OBL).",
+    "por_que_participar": "São experiências transformadoras de 4 a 7 dias onde você assiste a aulas com cientistas renomados, realiza provas seletivas para representar o Brasil no exterior (IMO, IOI, IPhO, IChO, IOAA, IOL) e cria laços para a vida toda com jovens talentos de todos os estados brasileiros.",
+    "como_entrar": [
+      "Hotel de Hilbert (OBMEP): Destacar-se nas avaliações e tarefas online do programa PIC Jr. ao longo do ano.",
+      "Semana Olímpica da OBI: Conquistar as maiores notas entre os medalhistas de Ouro de cada nível na 3ª Fase Nacional da OBI.",
+      "Jornada Espacial (OBA): Alcançar pontuação de excelência no Nível 4 da OBA e destacar-se nas etapas seletivas online."
+    ],
+    "links": [
+      {
+        "titulo": "Semana Olímpica da OBI (IC-Unicamp)",
+        "url": "https://olimpiada.ic.unicamp.br/"
+      },
+      {
+        "titulo": "Programa PIC e Hotel de Hilbert (OBMEP)",
+        "url": "https://www.obmep.org.br/pic.htm"
+      }
+    ],
+    "grupo": "cursos",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://olimpiada.ic.unicamp.br/"
+  },
+  {
+    "id": "portal-matematica-clubes",
+    "sigla": "Portal & Clubes OBMEP",
+    "nome": "Portal da Matemática & Clubes de Matemática da OBMEP",
+    "instituicao": "IMPA · Instituto TIM · MEC",
+    "categoria": "Treinamento & Imersão Olímpica",
+    "publico": "Estudantes e professores do 6º ano do Fundamental ao Ensino Médio",
+    "beneficio_destaque": "Centenas de cursos gratuitos, cadernos de exercícios e desafios colaborativos",
+    "custo": "100% Gratuito",
+    "o_que_faz": "O Portal da Matemática oferece videoaulas curtas, apostilas teóricas e testes interativos cobrindo todo o currículo escolar e olímpico. Já os Clubes de Matemática da OBMEP incentivam grupos de alunos de uma mesma escola a investigarem problemas abertos, jogos lógicos e desafios matemáticos em equipe.",
+    "por_que_participar": "É a melhor plataforma gratuita em língua portuguesa para construir base sólida em Matemática no seu próprio ritmo, tirar dúvidas em fóruns moderados e preparar sua escola para conquistar mais medalhas.",
+    "como_entrar": [
+      "No Portal da Matemática: acesso livre e imediato (basta criar um cadastro gratuito para salvar seu progresso).",
+      "Nos Clubes de Matemática: reunir colegas da escola com um professor padrinho e cadastrar o clube gratuitamente no portal oficial."
+    ],
+    "links": [
+      {
+        "titulo": "Portal da Matemática (IMPA)",
+        "url": "https://portaldaobmep.impa.br/"
+      }
+    ],
+    "grupo": "cursos",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://portaldaobmep.impa.br/"
+  },
+  {
+    "id": "noic-olimpiadas",
+    "sigla": "NOIC",
+    "nome": "Núcleo Olímpico de Incentivo ao Conhecimento",
+    "instituicao": "Comunidade Científica Estudantil & Ex-Medalhistas",
+    "categoria": "Treinamento & Imersão Olímpica",
+    "publico": "Estudantes de qualquer série que desejam se preparar para olimpíadas",
+    "beneficio_destaque": "Guias completos de estudo, listas comentadas e cursos para 15+ olimpíadas",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Criado por estudantes olímpicos e medalhistas internacionais brasileiros, o NOIC disponibiliza gratuitamente roteiros de estudo do básico ao avançado para Matemática, Física, Química, Informática, Astronomia, Biologia, Linguística, Economia e IYPT.",
+    "por_que_participar": "Você aprende diretamente com quem já ganhou medalhas nacionais e internacionais, descobrindo quais livros ler, quais tópicos mais caem em cada fase e como resolver questões discursivas passo a passo.",
+    "como_entrar": [
+      "Acessar diretamente o portal do NOIC (não exige inscrição nem mensalidade).",
+      "Escolher a olimpíada desejada no menu 'Olimpíadas' ou 'Guias de Estudo' e seguir as aulas em níveis (Básico, Intermediário e Avançado)."
+    ],
+    "links": [
+      {
+        "titulo": "Portal Oficial do NOIC",
+        "url": "https://noic.com.br/"
+      }
+    ],
+    "grupo": "cursos",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://noic.com.br/"
+  },
+  {
+    "id": "fundacao-behring",
+    "sigla": "Fundação Behring",
+    "nome": "Bolsas Fundação Behring & Apoio às Equipes Olímpicas Brasileiras",
+    "instituicao": "Fundação Behring · Parceiros Olímpicos (IMPA, SBC, SBF)",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Jovens talentos olímpicos e estudantes aprovados em universidades de ponta no Brasil e exterior",
+    "beneficio_destaque": "Bolsas de estudo, patrocínio de delegações internacionais e redes de tecnologia",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Fundação filantrópica brasileira focada no apoio a jovens talentos excepcionais em ciência, tecnologia, matemática e programação. Patrocina treinamentos e viagens de equipes brasileiras em olimpíadas internacionais (como IMO, IOI, EGOI, IPhO) e concede bolsas universitárias e de intercâmbio em parceria com instituições de excelência.",
+    "por_que_participar": "Viabiliza financeiramente que estudantes brasileiros premiados participem de competições mundiais, escolas de verão internacionais e cursos superiores de ponta em Computação, Matemática e Engenharia sem barreiras financeiras.",
+    "como_entrar": [
+      "Destacar-se nas fases finais e seletivas internacionais de olimpíadas parceiras (OBMEP/OBM, OBI, OBF) ou ser aprovado em programas universitários apoiados pela fundação.",
+      "Acompanhar os programas e chamadas abertas no site institucional da Fundação Behring."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial da Fundação Behring",
+        "url": "https://fundacaobehring.org/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://fundacaobehring.org/"
+  },
+  {
+    "id": "instituto-ismart",
+    "sigla": "Ismart",
+    "nome": "Instituto Social para Motivar, Apoiar e Reconhecer Talentos",
+    "instituicao": "Instituto Ismart",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Estudantes de alta performance da rede pública / baixa renda (7º e 9º anos do Fundamental)",
+    "beneficio_destaque": "Bolsas integrais em colégios particulares de excelência + Material + Auxílio + Mentoria até a universidade",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Identifica jovens talentos de baixa renda (de 7º e 9º ano) e concede bolsas de estudo integrais em escolas particulares de excelência (projetos Alicerce e Bolsa Talento) ou acesso à plataforma Ismart Online, acompanhando o estudante com mentoria, material escolar, transporte e apoio até a graduação.",
+    "por_que_participar": "Muitos bolsistas do Ismart começam sua jornada destacando-se na OBMEP e na OBA! O programa abre portas para as melhores escolas e universidades do Brasil e do mundo com suporte financeiro e emocional completo.",
+    "como_entrar": [
+      "Estar matriculado no 7º ano (para o Projeto Alicerce) ou no 9º ano (para o Bolsa Talento / Ismart Online), ter excelente histórico escolar e renda familiar per capita de até 2 salários mínimos.",
+      "Inscrever-se no processo seletivo anual do Ismart (geralmente entre março e junho) e realizar as etapas de teste digital, prova presencial, dinâmica e entrevista."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial do Instituto Ismart",
+        "url": "https://www.ismart.org.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": true,
+    "site_oficial": "https://www.ismart.org.br/",
+    "nota_elegibilidade": "Vagas voltadas a estudantes de baixa renda oriundos da rede pública de ensino, conforme critérios do edital anual."
+  },
+  {
+    "id": "instituto-ponte",
+    "sigla": "Instituto Ponte",
+    "nome": "Programa de Ascensão Social e Bolsas de Excelência — Instituto Ponte",
+    "instituicao": "Instituto Ponte",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Estudantes de escolas públicas do 7º ano do Fundamental à 1ª série do EM",
+    "beneficio_destaque": "Bolsas em escolas parceiras + Curso de Inglês + Programação + Mentoria",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Organização que conecta estudantes dedicados da rede pública (com forte presença de medalhistas e menções honrosas da OBMEP) a bolsas de estudo em escolas particulares de referência, aulas de inglês, tecnologia, acompanhamento pedagógico e mentoria de carreira até a conclusão da universidade.",
+    "por_que_participar": "Reconhece diretamente o esforço de quem participa de olimpíadas científicas! Ter medalha ou menção honrosa na OBMEP é um grande diferencial no processo seletivo do Instituto Ponte.",
+    "como_entrar": [
+      "Estudar em escola pública (7º ao 9º ano ou 1º ano do EM), possuir notas acima da média em Português e Matemática e renda familiar de até 1,5 salário mínimo por pessoa.",
+      "Realizar a inscrição gratuita no processo seletivo anual no site do Instituto Ponte (com provas de Matemática, Português, Redação e entrevistas)."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial do Instituto Ponte",
+        "url": "https://www.institutoponte.org.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://www.institutoponte.org.br/"
+  },
+  {
+    "id": "lideres-estudar",
+    "sigla": "Líderes Estudar",
+    "nome": "Programa de Bolsas Líderes Estudar & Prep Estudar Fora",
+    "instituicao": "Fundação Estudar",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Jovens de alta performance aprovados em graduação ou intercâmbio no Brasil ou no exterior",
+    "beneficio_destaque": "Bolsa financeira para graduação (Brasil ou Exterior) + Comunidade vitalícia de liderança",
+    "custo": "Inscrição gratuita (apoio a candidatos de baixa renda)",
+    "o_que_faz": "Seleciona os jovens mais promissores do Brasil para oferecer bolsas de estudo (parciais ou de manutenção) para cursos de graduação completa ou intercâmbio acadêmico nas melhores universidades brasileiras (USP, ITA, Unicamp, IMPA Tech, FGV) e internacionais (MIT, Harvard, Stanford, Oxford), além do programa gratuito Prep Estudar Fora para alunos do Ensino Médio.",
+    "por_que_participar": "Uma parcela expressiva dos bolsistas Líderes Estudar e aprovados no Prep Estudar Fora construiu seu currículo conquistando medalhas em olimpíadas científicas como OBMEP, OBF, OBI, OBQ, IYPT e OBECON!",
+    "como_entrar": [
+      "Para alunos do Ensino Médio (1º e 2º ano): inscrever-se no Prep Estudar Fora (preparação gratuita para candidaturas a universidades no exterior).",
+      "Para universitários ou calouros aprovados: inscrever-se no processo seletivo anual do Programa de Bolsas Líderes Estudar (geralmente no primeiro semestre)."
+    ],
+    "links": [
+      {
+        "titulo": "Portal da Fundação Estudar",
+        "url": "https://www.estudar.org.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://www.estudar.org.br/"
+  },
+  {
+    "id": "febrace-mostratec",
+    "sigla": "FEBRACE & MOSTRATEC",
+    "nome": "Feira Brasileira de Ciências e Engenharia (USP) & Mostratec",
+    "instituicao": "LSI-TEC / Poli-USP · Fundação Liberato · MCTI / CNPq",
+    "categoria": "Feiras Científicas & Equidade",
+    "publico": "Estudantes do 8º/9º ano do Fundamental, Ensino Médio e Técnico de todo o Brasil",
+    "beneficio_destaque": "Bolsas CNPq + Troféus + Credenciamento para a Regeneron ISEF (EUA)",
+    "custo": "Submissão gratuita para projetos de escolas públicas / feiras afiliadas",
+    "o_que_faz": "As duas maiores mostras de iniciação científica e tecnológica pré-universitária da América Latina. Nelas, estudantes apresentam protótipos de engenharia, softwares, experimentos biológicos ou pesquisas sociais desenvolvidos na escola, sendo avaliados por centenas de mestres e doutores na USP (São Paulo) e na Mostratec (Novo Hamburgo - RS).",
+    "por_que_participar": "Se você gosta de colocar a mão na massa e criar projetos reais (como na OBSMA, OBR, Sapientia ou IYPT), a FEBRACE e a MOSTRATEC distribuem bolsas do CNPq, equipamentos tecnológicos, estágios e selecionam os projetos brasileiros que viajam para os Estados Unidos na Regeneron ISEF (a maior feira de ciências do mundo)!",
+    "como_entrar": [
+      "Desenvolver um projeto de investigação científica ou tecnológica (individual ou em grupo de até 3 estudantes) com orientação de um professor.",
+      "Submeter o plano de pesquisa e relatório diretamente no sistema da FEBRACE (geralmente até outubro/novembro) ou conquistar credencial em uma feira de ciências regional afiliada."
+    ],
+    "links": [
+      {
+        "titulo": "Portal Oficial da FEBRACE (Poli-USP)",
+        "url": "https://febrace.org.br/"
+      },
+      {
+        "titulo": "Portal Oficial da MOSTRATEC",
+        "url": "https://www.mostratec.com.br/"
+      }
+    ],
+    "grupo": "feiras",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://febrace.org.br/"
+  },
+  {
+    "id": "tm2-cf-obi-meninas",
+    "sigla": "TM² & CF-OBI",
+    "nome": "Torneio Meninas na Matemática (IMPA) & Competição Feminina da OBI",
+    "instituicao": "IMPA · SBM · SBC / IC-Unicamp · MCTI",
+    "categoria": "Feiras Científicas & Equidade",
+    "publico": "Alunas do Ensino Fundamental II e do Ensino Médio de escolas públicas e privadas",
+    "beneficio_destaque": "Medalhas Nacionais + Treinamento Olímpico + Vaga na EGMO e EGOI (Europa)",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Iniciativas oficiais do IMPA (TM²) e da Unicamp/SBC (CF-OBI) criadas para ampliar o protagonismo feminino na Matemática e na Computação. Oferecem competições dedicadas, aulas preparatórias, mentorias com pesquisadoras e seletivas diretas para as olimpíadas internacionais femininas.",
+    "por_que_participar": "Além de disputar medalhas nacionais de Ouro, Prata e Bronze (que contam pontos em editais de Vagas Olímpicas como Unicamp e USP!), as alunas premiadas recebem convite para treinamentos exclusivos e podem representar o Brasil na EGMO (European Girls' Mathematical Olympiad) e na EGOI (European Girls' Olympiad in Informatics)!",
+    "como_entrar": [
+      "No TM² (IMPA): Classificar-se por meio da nota obtida na 1ª Fase da OBMEP ou da OBM, ou por indicação das escolas participantes.",
+      "Na CF-OBI (Unicamp): Inscrever-se gratuitamente pela escola na OBI e participar da fase dedicada da Competição Feminina em setembro."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial do Torneio Meninas na Matemática (TM²)",
+        "url": "https://tm2.org.br/"
+      },
+      {
+        "titulo": "Competição Feminina da OBI (IC-Unicamp)",
+        "url": "https://olimpiada.ic.unicamp.br/"
+      }
+    ],
+    "grupo": "feiras",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://tm2.org.br/"
+  }
+]

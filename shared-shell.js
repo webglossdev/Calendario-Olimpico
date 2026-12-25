@@ -1,43 +1,48 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Calendário Olímpico — Shared Platform Shell & Interactive Core
-   Unifies Navigation (popover overflow), Theme Controller (meta color-scheme),
-   SVG Sprite, Global Watchlist Drawer (<dialog>), Top-Layer Transitions,
-   ICS Export, and Cross-Page Store without DOM MutationObserver hacks.
+   Calendário Olímpico — Shared Shell & Client State (Bento Season Pass)
+   Vanilla JS · Zero Dependencies · Strict XSS Hygiene · GNU AGPLv3
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
     'use strict';
 
-    const FAVORITES_KEY = 'calolimpico_favoritos_v1';
-    const STUDIED_KEY = 'calolimpico_studied_v1';
-    const PROFILE_KEY = 'co_student_profile_v1';
-    const THEME_KEY = 'co-theme';
+    const KEYS = {
+        theme: 'co-theme',
+        rota: 'co-rota',
+        compare: 'co-compare',
+        progress: 'co-study-progress'
+    };
+
+    const MAX_COMPARE = 3;
 
     const NAV_ITEMS = [
-        { href: 'index.html', label: 'Explorar', page: 'home', icon: 'i-house' },
-        { href: 'calendario.html', label: 'Agenda', page: 'calendario', icon: 'i-calendar' },
-        { href: 'provas.html', label: 'Provas & Treino', page: 'provas', icon: 'i-list' },
-        { href: 'programas.html', label: 'Bolsas & Vagas', page: 'programas', icon: 'i-trophy' },
-        { href: 'privacidade.html', label: 'Privacidade', page: 'privacidade', icon: 'i-shield' }
+        { page: 'explorar', href: 'index.html', label: 'Explorar', icon: 'search' },
+        { page: 'calendario', href: 'calendario.html', label: 'Datas', icon: 'calendar' },
+        { page: 'provas', href: 'provas.html', label: 'Provas', icon: 'book' },
+        { page: 'programas', href: 'programas.html', label: 'Bolsas', icon: 'trophy' }
     ];
 
-    const PAGE_DEPTH = {
-        'home': 0,
-        'index.html': 0,
-        'calendario': 1,
-        'calendario.html': 1,
-        'provas': 2,
-        'provas.html': 2,
-        'programas': 3,
-        'programas.html': 3,
-        'privacidade': 4,
-        'privacidade.html': 4,
-        'admin': 5,
-        'admin.html': 5
+    const PAGE_ALIASES = {
+        home: 'explorar',
+        index: 'explorar',
+        explorar: 'explorar',
+        calendario: 'calendario',
+        datas: 'calendario',
+        provas: 'provas',
+        programas: 'programas',
+        bolsas: 'programas',
+        glossario: 'glossario',
+        privacidade: 'privacidade'
+    };
+
+    const THEME_META = {
+        system: { label: 'Sistema', icon: 'monitor', colorScheme: 'light dark' },
+        light: { label: 'Claro', icon: 'sun', colorScheme: 'light' },
+        dark: { label: 'Escuro', icon: 'moon', colorScheme: 'dark' }
     };
 
     const MONTHS_PT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-    const MONTHS_FULL = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 
+    // ─── Pure Utilities ──────────────────────────────────────────────────────
     function escapeHtml(str) {
         return String(str ?? '')
             .replace(/&/g, '&amp;')
@@ -47,969 +52,1369 @@
             .replace(/'/g, '&#39;');
     }
 
-    function getCurrentPageKey() {
-        if (document.body?.dataset?.page) return document.body.dataset.page;
-        const p = (window.location.pathname || '').split('/').pop() || 'index.html';
-        if (p.includes('calendario')) return 'calendario';
-        if (p.includes('provas')) return 'provas';
-        if (p.includes('programas')) return 'programas';
-        if (p.includes('privacidade')) return 'privacidade';
-        if (p.includes('admin')) return 'admin';
-        return 'home';
+    function safeUrl(url) {
+        const raw = String(url || '').trim();
+        if (!raw) return '#';
+        try {
+            const parsed = new URL(raw, window.location.origin);
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                return parsed.href;
+            }
+        } catch (_err) {
+            return '#';
+        }
+        return '#';
     }
 
-    // ─── SVG Sprite (Single Canonical Definition) ────────────────────────────
+    function normalize(str) {
+        return String(str ?? '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .trim();
+    }
+
+    function readJson(key, fallback) {
+        try {
+            const raw = window.localStorage.getItem(key);
+            if (!raw) return fallback;
+            const parsed = JSON.parse(raw);
+            return parsed ?? fallback;
+        } catch (_err) {
+            return fallback;
+        }
+    }
+
+    function writeJson(key, value) {
+        try {
+            window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (_err) {
+            /* storage disabled or full */
+        }
+    }
+
+    function icon(name, cls) {
+        const classes = cls ? `icon ${escapeHtml(cls)}` : 'icon';
+        return `<svg class="${classes}" aria-hidden="true" focusable="false"><use href="#i-${escapeHtml(name)}"></use></svg>`;
+    }
+
+    function getData() {
+        return Array.isArray(window.OLIMPIADAS_DATA) ? window.OLIMPIADAS_DATA : [];
+    }
+
+    function getPrograms() {
+        return Array.isArray(window.PROGRAMAS_CIENTIFICOS_DATA) ? window.PROGRAMAS_CIENTIFICOS_DATA : [];
+    }
+
+    function findItem(sigla) {
+        const target = normalize(sigla);
+        return getData().find((item) => normalize(item.sigla) === target || normalize(item.id) === target) || null;
+    }
+
+    function detectActivePage() {
+        const bodyPage = normalize(document.body && document.body.dataset ? document.body.dataset.page : '');
+        if (bodyPage && PAGE_ALIASES[bodyPage]) return PAGE_ALIASES[bodyPage];
+        const file = normalize((window.location.pathname || '').split('/').pop() || 'index.html');
+        if (file.includes('calendario')) return 'calendario';
+        if (file.includes('provas')) return 'provas';
+        if (file.includes('programas')) return 'programas';
+        if (file.includes('glossario')) return 'glossario';
+        if (file.includes('privacidade')) return 'privacidade';
+        return 'explorar';
+    }
+
+    // ─── SVG Sprite Injection ────────────────────────────────────────────────
     function injectSvgSprite() {
         if (document.getElementById('co-svg-sprite')) return;
-        const sprite = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        sprite.id = 'co-svg-sprite';
-        sprite.setAttribute('aria-hidden', 'true');
-        sprite.setAttribute('focusable', 'false');
-        sprite.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;';
-        sprite.innerHTML = `
-            <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-            <symbol id="i-star-fill" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-            <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4-6.5 4V5.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-            <symbol id="i-bookmark-fill" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4-6.5 4V5.5a1 1 0 0 1 1-1z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-            <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-            <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-            <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.75" cy="6.5" r="1.25" fill="currentColor"/><circle cx="4.75" cy="12" r="1.25" fill="currentColor"/><circle cx="4.75" cy="17.5" r="1.25" fill="currentColor"/></symbol>
-            <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-            <symbol id="i-xmark" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-            <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M8 16L16 8M9.5 8H16v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-            <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-            <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.4 2.1 5.9 6.5 6.5-4.4.6-5.9 2.1-6.5 6.5-.6-4.4-2.1-5.9-6.5-6.5 4.4-.6 5.9-2.1 6.5-6.5zM18.5 15.5c.3 1.9.9 2.5 2.8 2.8-1.9.3-2.5.9-2.8 2.8-.3-1.9-.9-2.5-2.8-2.8 1.9-.3 2.5-.9 2.8-2.8z" fill="currentColor"/></symbol>
-            <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-            <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-            <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10.7 10.7 0 0 1 12 5c7 0 10 7 10 7a18.2 18.2 0 0 1-3.2 4.3M6.6 6.6C4.1 8.3 2 12 2 12s3 7 10 7a10.6 10.6 0 0 0 5.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-            <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-            <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17 6h3a2 2 0 0 1 2 2v1a4 4 0 0 1-4 4h-1M7 6H4a2 2 0 0 0-2 2v1a4 4 0 0 0 4 4h1M12 14v4M9 20h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-            <symbol id="i-microscope" viewBox="0 0 24 24"><path d="M6 18h12M10 21h4M10 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 9l4-4M17 2l3 3-3 3M9 14v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-            <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.8-3 8.9-7 10-4-1.1-7-5.2-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8 3.7-3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-            <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-            <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-            <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 9.5L10.5 12l-3 2.5M12.5 14.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-            <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-            <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
-            <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5 9.5-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v16H7a2.5 2.5 0 0 0-2.5 2.5V5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 19A2.5 2.5 0 0 1 7 16.5h12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-            <symbol id="i-sub-math" viewBox="0 0 24 24"><path d="M4 6h16M8 6l4 12 4-12M6 18h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-sub-physics" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-35 12 12)"/></symbol>
-            <symbol id="i-sub-astronomy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 14.5c2.5-4 10.5-6.5 17-2M5.5 16.5c2.5 1.5 6 2 9 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="6" r="1.5" fill="currentColor"/></symbol>
-            <symbol id="i-sub-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-sub-chem" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3.5L14 8V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="15" r="1" fill="currentColor"/><circle cx="14" cy="17" r="1" fill="currentColor"/></symbol>
-            <symbol id="i-sub-eco" viewBox="0 0 24 24"><path d="M6 3C15 3 20 8 20 17C20 17 17 21 8 21C6 15 6 9 6 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 21C9 17 13 13 20 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-sub-bio" viewBox="0 0 24 24"><path d="M5 4c4 0 7 3.5 7 8s3 8 7 8M19 4c-4 0-7 3.5-7 8s-3 8-7 8M6.5 7.5h11M6.5 16.5h11M9 12h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-            <symbol id="i-sub-ling" viewBox="0 0 24 24"><path d="M4 6h8M8 6v12M13 18l4-12 4 12M14.5 14h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="i-sub-multi" viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-            <symbol id="i-motif-math" viewBox="0 0 120 120"><circle cx="66" cy="62" r="38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"/><polygon points="66,24 99,81 33,81" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M22 96L104 26M52 24v76M28 62h76" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55"/></symbol>
-            <symbol id="i-motif-physics" viewBox="0 0 120 120"><circle cx="62" cy="60" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="62" cy="60" rx="46" ry="18" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(28 62 60)"/><ellipse cx="62" cy="60" rx="46" ry="18" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-32 62 60)"/><ellipse cx="62" cy="60" rx="18" ry="44" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55"/></symbol>
-            <symbol id="i-motif-astro" viewBox="0 0 120 120"><circle cx="62" cy="58" r="22" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="62" cy="60" rx="50" ry="16" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-18 62 60)"/><circle cx="96" cy="30" r="4" fill="currentColor" opacity="0.7"/><circle cx="28" cy="84" r="2.5" fill="currentColor" opacity="0.6"/><path d="M96 18v24M84 30h24" stroke="currentColor" stroke-width="1.3" opacity="0.6"/></symbol>
-            <symbol id="i-motif-code" viewBox="0 0 120 120"><rect x="26" y="26" width="68" height="68" rx="12" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M50 48L36 60l14 12M70 48l14 12-14 12M65 42l-10 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="44" r="3" fill="currentColor"/><circle cx="94" cy="76" r="3" fill="currentColor"/></symbol>
-            <symbol id="i-motif-chem" viewBox="0 0 120 120"><polygon points="62,22 92,39 92,75 62,92 32,75 32,39" fill="none" stroke="currentColor" stroke-width="1.6"/><polygon points="62,33 82,45 82,69 62,81 42,69 42,45" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 4"/><circle cx="62" cy="22" r="3.5" fill="currentColor"/><circle cx="92" cy="75" r="3.5" fill="currentColor"/><circle cx="32" cy="75" r="3.5" fill="currentColor"/></symbol>
-            <symbol id="i-motif-bio" viewBox="0 0 120 120"><path d="M38 20c0 24 44 26 44 40s-44 16-44 40M82 20c0 24-44 26-44 40s44 16 44 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M43 32h34M46 46h28M46 74h28M43 88h34" stroke="currentColor" stroke-width="1.4" opacity="0.7"/></symbol>
-            <symbol id="i-motif-eco" viewBox="0 0 120 120"><circle cx="62" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55"/><path d="M36 86C36 46 66 26 94 26c0 28-18 60-58 60z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M30 92c18-18 36-34 64-66" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-            <symbol id="i-motif-ling" viewBox="0 0 120 120"><rect x="26" y="24" width="68" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M40 44h40M40 58h32M40 72h22" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="80" cy="76" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-            <symbol id="i-motif-multi" viewBox="0 0 120 120"><polygon points="60,18 98,42 98,78 60,102 22,78 22,42" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M60 18v84M22 42l38 22 38-22M60 64l38 14M60 64L22 78" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.65"/></symbol>
-        `;
-        document.body.prepend(sprite);
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.id = 'co-svg-sprite';
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;';
+        svg.innerHTML = [
+            '<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v16H7a2.5 2.5 0 0 0-2.5 2.5V5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 19A2.5 2.5 0 0 1 7 16.5h12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>',
+            '<symbol id="i-school" viewBox="0 0 24 24"><path d="M3 9.5L12 4l9 5.5-9 5.5-9-5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 12v5.5c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V12M21 9.5V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4-6.5 4V5.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-bookmark-filled" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4-6.5 4V5.5a1 1 0 0 1 1-1z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.5-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.4 8.9c.2-.4.5-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .6l-.5.6c-.1.1-.1.3 0 .5a6.6 6.6 0 0 0 2.7 2.4c.2.1.4.1.5-.1l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5 0 .4-.3 1.2-1 1.6-.6.3-1.5.4-3-.2a9.8 9.8 0 0 1-4.3-4c-.7-1.1-.8-2.2-.3-3.1z" fill="currentColor"/></symbol>',
+            '<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="11.5" r="1" fill="currentColor"/></symbol>',
+            '<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v12m0 0l-4-4m4 4l4-4M4 17.5v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5L11 13M18 14v4.5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1H10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.5h16M18.5 6.5v13a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5v-13M9 6.5V4.5h6v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 7.5L4 12l4.5 4.5M4.5 12h9.5a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20h7M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5 9.5-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4L2.8 19.5h18.4L12 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.5v4.5M12 16.8v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M16 11a2.5 2.5 0 1 0 0-5M17.5 14.3c1.8.6 3 2.2 3 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 4v16M4 8h8M4 16h8M16 4v16M12 12h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.4M12 16.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.8-3 8.9-7 10-4-1.1-7-5.2-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8 3.7-3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2.8a9.2 9.2 0 0 0-2.9 17.9c.5.1.6-.2.6-.5v-1.7c-2.6.6-3.1-1.1-3.1-1.1-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .8 1.5 2.2 1 2.7.8.1-.6.3-1 .6-1.3-2-.2-4.2-1-4.2-4.5 0-1 .4-1.8 1-2.5-.1-.2-.4-1.2.1-2.5 0 0 .8-.2 2.5 1a8.5 8.5 0 0 1 4.6 0c1.7-1.2 2.5-1 2.5-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.5 1 2.5 0 3.5-2.2 4.3-4.2 4.5.3.3.6.8.6 1.7v2.5c0 .3.2.6.6.5A9.2 9.2 0 0 0 12 2.8z" fill="currentColor"/></symbol>',
+            '<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>',
+            '<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17 6h3a2 2 0 0 1 2 2v1a4 4 0 0 1-4 4h-1M7 6H4a2 2 0 0 0-2 2v1a4 4 0 0 0 4 4h1M12 14v4M9 20h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>',
+            '<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.4 2.1 5.9 6.5 6.5-4.4.6-5.9 2.1-6.5 6.5-.6-4.4-2.1-5.9-6.5-6.5 4.4-.6 5.9-2.1 6.5-6.5zM18.5 15.5c.3 1.9.9 2.5 2.8 2.8-1.9.3-2.5.9-2.8 2.8-.3-1.9-.9-2.5-2.8-2.8 1.9-.3 2.5-.9 2.8-2.8z" fill="currentColor"/></symbol>'
+        ].join('');
+        document.body.prepend(svg);
     }
 
-    // ─── Progressive Enhancement Polyfills (Loaded ONLY when missing) ────────
-    function loadProgressivePolyfills() {
-        if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
-            import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});
-        }
-        if (!('commandForElement' in HTMLButtonElement.prototype)) {
-            import('https://esm.run/invokers-polyfill').catch(() => {});
-        }
-    }
-
-    // ─── Cross-Document View Transition Direction Helper ─────────────────────
-    window.addEventListener('pagereveal', (e) => {
-        if (!e.viewTransition || !window.navigation?.activation) return;
+    // ─── Theme Controller ────────────────────────────────────────────────────
+    function getTheme() {
         try {
-            const fromPath = new URL(window.navigation.activation.from.url).pathname.split('/').pop() || 'index.html';
-            const toPath = new URL(window.navigation.activation.entry.url).pathname.split('/').pop() || 'index.html';
-            const fromD = PAGE_DEPTH[fromPath] ?? 0;
-            const toD = PAGE_DEPTH[toPath] ?? 0;
-            if (toD > fromD) e.viewTransition.types.add('next');
-            else if (toD < fromD) e.viewTransition.types.add('previous');
-        } catch (_) {}
-    });
-
-    // ─── Color Scheme Controller (System Default + User Override) ────────────
-    function getStoredTheme() {
-        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
-    }
-
-    function getOsScheme() {
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-
-    function getResolvedScheme() {
-        const stored = getStoredTheme();
-        return (stored === 'light' || stored === 'dark') ? stored : getOsScheme();
-    }
-
-    function applyColorSchemeMeta(value) {
-        const meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta) meta.setAttribute('content', value || 'light dark');
-        const resolved = (value === 'light' || value === 'dark') ? value : getOsScheme();
-        document.documentElement.dataset.themeResolved = resolved;
-        document.documentElement.setAttribute('data-theme', resolved);
-        document.documentElement.style.colorScheme = (value === 'light' || value === 'dark') ? value : 'light dark';
-        updateThemeControlsUI();
-        window.dispatchEvent(new CustomEvent('co:theme-changed', { detail: { stored: getStoredTheme(), resolved } }));
-    }
-
-    function setThemePreference(mode) {
-        try {
-            if (mode === 'light' || mode === 'dark') {
-                localStorage.setItem(THEME_KEY, mode);
-                applyColorSchemeMeta(mode);
-            } else {
-                localStorage.removeItem(THEME_KEY);
-                applyColorSchemeMeta('light dark');
-            }
-        } catch (_) {
-            applyColorSchemeMeta(mode === 'light' || mode === 'dark' ? mode : 'light dark');
+            const saved = window.localStorage.getItem(KEYS.theme);
+            if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
+        } catch (_err) {
+            /* ignore */
         }
+        return 'system';
     }
 
-    function toggleTwoStateTheme() {
-        const current = getResolvedScheme();
-        const target = current === 'dark' ? 'light' : 'dark';
-        const os = getOsScheme();
-        // Per dark-mode-toggle guide: if toggling back to OS preference, remove stored key
-        if (target === os) {
-            setThemePreference('system');
+    function applyTheme(mode) {
+        const valid = THEME_META[mode] ? mode : 'system';
+        const root = document.documentElement;
+        if (valid === 'system') {
+            root.removeAttribute('data-theme');
         } else {
-            setThemePreference(target);
+            root.setAttribute('data-theme', valid);
         }
-    }
 
-    function updateThemeControlsUI() {
-        const resolved = getResolvedScheme();
-        const btn = document.getElementById('btn-theme-toggle');
-        if (btn) {
-            const label = resolved === 'dark' ? 'Alternar para tema claro' : 'Alternar para tema escuro';
-            btn.setAttribute('aria-label', label);
-            btn.setAttribute('title', label);
-            btn.dataset.resolved = resolved;
-            const srText = btn.querySelector('.theme-sr-label');
-            if (srText) srText.textContent = label;
+        let meta = document.querySelector('meta[name="color-scheme"]');
+        if (!meta) {
+            meta = document.createElement('meta');
+            meta.name = 'color-scheme';
+            document.head.appendChild(meta);
         }
-    }
+        meta.content = THEME_META[valid].colorScheme;
 
-    window.addEventListener('storage', (e) => {
-        if (e.key === THEME_KEY) applyColorSchemeMeta(e.newValue || 'light dark');
-    });
-
-    if (window.matchMedia) {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-            if (!getStoredTheme()) applyColorSchemeMeta('light dark');
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+            const info = THEME_META[valid];
+            btn.setAttribute('aria-label', `Tema: ${info.label}. Clique para alternar.`);
+            btn.setAttribute('title', `Tema: ${info.label}`);
+            btn.innerHTML = `${icon(info.icon, 'icon--sm')}<span class="theme-btn__label">${escapeHtml(info.label)}</span>`;
         });
     }
 
-    // ─── Dialog Top-Layer Exit Animation + Closedby Fallback ─────────────────
-    let _supportsDisplayTransition;
-    function canTransitionDisplay() {
-        if (_supportsDisplayTransition !== undefined) return _supportsDisplayTransition;
-        if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    function setTheme(mode) {
+        const valid = THEME_META[mode] ? mode : 'system';
+        try {
+            window.localStorage.setItem(KEYS.theme, valid);
+        } catch (_err) {
+            /* ignore */
+        }
+        applyTheme(valid);
+        document.dispatchEvent(new CustomEvent('co:theme-change', { detail: { theme: valid } }));
+    }
+
+    function cycleTheme() {
+        const current = getTheme();
+        const order = ['system', 'light', 'dark'];
+        const next = order[(order.indexOf(current) + 1) % order.length];
+        setTheme(next);
+    }
+
+    // ─── Toast Notification (aria-live="polite") ─────────────────────────────
+    let toastTimeout = null;
+
+    function ensureToastContainer() {
+        let container = document.getElementById('co-toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'co-toast-container';
+            container.className = 'toast-container';
+            container.setAttribute('aria-live', 'polite');
+            container.setAttribute('aria-atomic', 'true');
+            document.body.appendChild(container);
+        }
+        return container;
+    }
+
+    function toast(message, actionLabel, onAction) {
+        const container = ensureToastContainer();
+        container.innerHTML = '';
+        if (toastTimeout) clearTimeout(toastTimeout);
+
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.setAttribute('role', 'status');
+
+        const msg = document.createElement('span');
+        msg.textContent = String(message || '');
+        el.appendChild(msg);
+
+        if (actionLabel && typeof onAction === 'function') {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'toast__action';
+            btn.textContent = actionLabel;
+            btn.addEventListener('click', () => {
+                onAction();
+                el.remove();
+            });
+            el.appendChild(btn);
+        }
+
+        container.appendChild(el);
+        toastTimeout = setTimeout(() => {
+            if (el.parentNode) el.remove();
+        }, actionLabel ? 5500 : 3200);
+    }
+
+    // ─── Minha Rota Store ────────────────────────────────────────────────────
+    function getRota() {
+        const raw = readJson(KEYS.rota, []);
+        if (!Array.isArray(raw)) return [];
+        const seen = new Set();
+        return raw.filter((s) => {
+            const k = String(s || '').trim().toUpperCase();
+            if (!k || seen.has(k)) return false;
+            seen.add(k);
+            return true;
+        });
+    }
+
+    function syncRotaBadges() {
+        const count = getRota().length;
+        document.querySelectorAll('[data-rota-count]').forEach((el) => {
+            el.textContent = String(count);
+        });
+        document.querySelectorAll('[data-rota-badge-text]').forEach((el) => {
+            el.textContent = `Minha Rota (${count})`;
+        });
+    }
+
+    function dispatchRotaChange(siglas) {
+        syncRotaBadges();
+        document.dispatchEvent(new CustomEvent('co:rota-change', { detail: { rota: siglas, count: siglas.length } }));
+    }
+
+    function isSaved(sigla) {
+        const target = String(sigla || '').trim().toUpperCase();
+        return getRota().some((s) => s.toUpperCase() === target);
+    }
+
+    function addRota(sigla) {
+        const clean = String(sigla || '').trim().toUpperCase();
+        if (!clean) return false;
+        const list = getRota();
+        if (list.includes(clean)) return true;
+        list.push(clean);
+        writeJson(KEYS.rota, list);
+        dispatchRotaChange(list);
+        toast(`${clean} salva na Minha Rota.`);
+        return true;
+    }
+
+    function removeRota(sigla) {
+        const clean = String(sigla || '').trim().toUpperCase();
+        const prev = getRota();
+        if (!prev.includes(clean)) return false;
+        const next = prev.filter((s) => s !== clean);
+        writeJson(KEYS.rota, next);
+        dispatchRotaChange(next);
+        toast(`${clean} removida da Minha Rota.`, 'Desfazer', () => {
+            const current = getRota();
+            if (!current.includes(clean)) {
+                current.push(clean);
+                writeJson(KEYS.rota, current);
+                dispatchRotaChange(current);
+                if (document.getElementById('route-drawer')?.open) renderRouteDrawerContent();
+            }
+        });
+        return false;
+    }
+
+    function toggleRota(sigla) {
+        return isSaved(sigla) ? removeRota(sigla) : addRota(sigla);
+    }
+
+    // ─── Compare Store (max 3) ───────────────────────────────────────────────
+    function getCompare() {
+        const raw = readJson(KEYS.compare, []);
+        if (!Array.isArray(raw)) return [];
+        return raw.slice(0, MAX_COMPARE).map((s) => String(s || '').trim().toUpperCase()).filter(Boolean);
+    }
+
+    function renderCompareTray() {
+        let tray = document.getElementById('co-compare-tray');
+        const list = getCompare();
+        if (!list.length) {
+            if (tray) tray.remove();
+            return;
+        }
+        if (!tray) {
+            tray = document.createElement('div');
+            tray.id = 'co-compare-tray';
+            tray.className = 'compare-tray no-print';
+            tray.setAttribute('role', 'region');
+            tray.setAttribute('aria-label', 'Comparar olimpíadas selecionadas');
+            document.body.appendChild(tray);
+        }
+
+        const chipsHtml = list.map((sigla) => (
+            `<span class="badge badge--cobalt" style="padding-right:4px;">${escapeHtml(sigla)} <button type="button" class="icon-btn" style="min-width:var(--tap-min);min-height:var(--tap-min);margin:-10px -8px -10px 0;" data-compare-remove="${escapeHtml(sigla)}" aria-label="Remover ${escapeHtml(sigla)} da comparação">${icon('close', 'icon--sm')}</button></span>`
+        )).join('');
+
+        tray.innerHTML = `
+            <div class="compare-tray__items">
+                <strong style="font-size:var(--text-xs);margin-right:4px;">Comparar (${list.length}/${MAX_COMPARE}):</strong>
+                ${chipsHtml}
+            </div>
+            <div class="compare-tray__actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-compare-clear>Limpar</button>
+                <button type="button" class="btn btn--primary btn--sm" data-compare-open>${icon('compare', 'icon--sm')} Comparar agora</button>
+            </div>
+        `;
+
+        tray.querySelectorAll('[data-compare-remove]').forEach((btn) => {
+            btn.addEventListener('click', () => toggleCompare(btn.dataset.compareRemove));
+        });
+        tray.querySelector('[data-compare-clear]')?.addEventListener('click', clearCompare);
+        tray.querySelector('[data-compare-open]')?.addEventListener('click', openCompareModal);
+    }
+
+    function toggleCompare(sigla) {
+        const clean = String(sigla || '').trim().toUpperCase();
+        if (!clean) return false;
+        let list = getCompare();
+        if (list.includes(clean)) {
+            list = list.filter((s) => s !== clean);
+            writeJson(KEYS.compare, list);
+            renderCompareTray();
+            document.dispatchEvent(new CustomEvent('co:compare-change', { detail: { compare: list } }));
             return false;
         }
-        const probe = document.createElement('div');
-        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
-        document.body.appendChild(probe);
-        getComputedStyle(probe).display;
-        probe.style.display = 'none';
-        _supportsDisplayTransition = getComputedStyle(probe).display === 'block';
-        probe.remove();
-        return _supportsDisplayTransition;
+        if (list.length >= MAX_COMPARE) {
+            toast(`Você pode comparar até ${MAX_COMPARE} olimpíadas por vez.`);
+            return false;
+        }
+        list.push(clean);
+        writeJson(KEYS.compare, list);
+        renderCompareTray();
+        document.dispatchEvent(new CustomEvent('co:compare-change', { detail: { compare: list } }));
+        return true;
     }
 
-    function supportsTopLayerExit() {
-        return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+    function clearCompare() {
+        writeJson(KEYS.compare, []);
+        renderCompareTray();
+        document.dispatchEvent(new CustomEvent('co:compare-change', { detail: { compare: [] } }));
     }
 
-    function openDialog(dialog) {
-        if (!dialog) return;
-        dialog.removeAttribute('data-closing');
-        if (typeof dialog.showModal === 'function') {
-            if (!dialog.open) dialog.showModal();
+    // ─── Study Progress Store ────────────────────────────────────────────────
+    function getProgress() {
+        const raw = readJson(KEYS.progress, {});
+        return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    }
+
+    function toggleStudyItem(key) {
+        const k = String(key || '').trim();
+        if (!k) return false;
+        const progress = getProgress();
+        if (progress[k]) {
+            delete progress[k];
         } else {
-            dialog.setAttribute('open', '');
+            progress[k] = Date.now();
         }
+        writeJson(KEYS.progress, progress);
+        document.dispatchEvent(new CustomEvent('co:progress-change', { detail: { key: k, done: Boolean(progress[k]), progress } }));
+        return Boolean(progress[k]);
     }
 
-    async function closeDialog(dialog) {
-        if (!dialog || !dialog.open) return;
-        if (!supportsTopLayerExit()) {
-            dialog.setAttribute('data-closing', '');
-            const animations = typeof dialog.getAnimations === 'function' ? dialog.getAnimations({ subtree: true }) : [];
-            if (animations.length > 0) {
-                await Promise.race([
-                    Promise.allSettled(animations.map((a) => a.finished)),
-                    new Promise((r) => setTimeout(r, 450))
-                ]);
-            }
-            if (!dialog.hasAttribute('data-closing')) return;
-            dialog.removeAttribute('data-closing');
-        }
-        if (typeof dialog.close === 'function') dialog.close();
-        else dialog.removeAttribute('open');
-    }
-
-    function bindDialogAccessibility(dialog) {
-        if (!dialog || dialog.dataset.coDialogBound === '1') return;
-        dialog.dataset.coDialogBound = '1';
-
-        dialog.addEventListener('close', () => {
-            dialog.removeAttribute('data-closing');
-            dialog.returnValue = '';
-        });
-
-        dialog.addEventListener('cancel', (event) => {
-            if (!supportsTopLayerExit()) {
-                event.preventDefault();
-                closeDialog(dialog);
-            }
-        });
-
-        // Progressive fallback for closedby="any" (pointer bounds outside modal box)
-        if (!('closedBy' in HTMLDialogElement.prototype) && dialog.getAttribute('closedby') === 'any') {
-            const outside = (e) => {
-                const r = dialog.getBoundingClientRect();
-                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-            };
-            let pressedOutside = false;
-            dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
-            dialog.addEventListener('pointerup', (e) => {
-                if (pressedOutside && outside(e)) closeDialog(dialog);
-            });
-        }
-    }
-
-    // ─── Discipline & Data Helpers ───────────────────────────────────────────
-    function getDisciplineMeta(materias) {
-        const m = ((materias && materias[0]) || '').toLowerCase();
-        if (m.includes('matemát') || m.includes('lógica') || m.includes('financ')) return { slug: 'math', tag: 'MAT', colorVar: '--subj-math', inkVar: '--subj-math-ink', icon: 'i-sub-math', motif: 'i-motif-math' };
-        if (m.includes('astron')) return { slug: 'astro', tag: 'ASTRO', colorVar: '--subj-astro', inkVar: '--subj-astro-ink', icon: 'i-sub-astronomy', motif: 'i-motif-astro' };
-        if (m.includes('física')) return { slug: 'physics', tag: 'FÍS', colorVar: '--subj-physics', inkVar: '--subj-physics-ink', icon: 'i-sub-physics', motif: 'i-motif-physics' };
-        if (m.includes('quím')) return { slug: 'chem', tag: 'QUÍM', colorVar: '--subj-chem', inkVar: '--subj-chem-ink', icon: 'i-sub-chem', motif: 'i-motif-chem' };
-        if (m.includes('inform') || m.includes('program') || m.includes('robót') || m.includes('intelig') || m.includes('quânt')) return { slug: 'code', tag: 'TECH', colorVar: '--subj-code', inkVar: '--subj-code-ink', icon: 'i-sub-code', motif: 'i-motif-code' };
-        if (m.includes('sustent') || m.includes('meio ambiente') || m.includes('agro') || m.includes('geo')) return { slug: 'eco', tag: 'ECO', colorVar: '--subj-eco', inkVar: '--subj-eco-ink', icon: 'i-sub-eco', motif: 'i-motif-eco' };
-        if (m.includes('biolog') || m.includes('ciências')) return { slug: 'bio', tag: 'BIO', colorVar: '--subj-bio', inkVar: '--subj-bio-ink', icon: 'i-sub-bio', motif: 'i-motif-bio' };
-        if (m.includes('hist') || m.includes('filos') || m.includes('sociol') || m.includes('lingu') || m.includes('portug') || m.includes('liter')) return { slug: 'ling', tag: 'LING', colorVar: '--subj-ling', inkVar: '--subj-ling-ink', icon: 'i-sub-ling', motif: 'i-motif-ling' };
-        return { slug: 'multi', tag: 'MULTI', colorVar: '--subj-multi', inkVar: '--subj-multi-ink', icon: 'i-sub-multi', motif: 'i-motif-multi' };
-    }
-
+    // ─── Date & Status Helpers ───────────────────────────────────────────────
     function parseIsoDate(iso) {
-        if (!iso || typeof iso !== 'string') return null;
-        const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
         if (!m) return null;
         return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
     }
 
-    function todayLocal() {
-        const n = new Date();
-        return new Date(n.getFullYear(), n.getMonth(), n.getDate());
-    }
-
-    function formatDateBr(iso) {
+    function formatDateBR(iso) {
         const d = parseIsoDate(iso);
-        if (!d) return '';
-        return `${String(d.getDate()).padStart(2, '0')} ${MONTHS_PT[d.getMonth()]}`;
+        if (!d) return String(iso || '');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = MONTHS_PT[d.getMonth()];
+        const yyyy = d.getFullYear();
+        return `${dd} ${mm} ${yyyy}`;
     }
 
-    function formatRangeBr(ev) {
-        const s = ev['data-i'] || ev.data;
-        const e = ev['data-f'];
-        if (!s) return '';
-        if (e && e !== s) return `${formatDateBr(s)} – ${formatDateBr(e)}`;
-        return formatDateBr(s);
-    }
+    function getStatus(item) {
+        const events = Array.isArray(item?.eventos) ? item.eventos : [];
+        if (!events.length) {
+            return { code: 'prep', label: 'Planejamento 2027 · Ref. 2026', tone: 'cobalt' };
+        }
 
-    function getOlympiadStatus(o) {
-        const today = todayLocal();
-        const eventos = (o.eventos || []).slice().sort((a, b) => {
-            return (a['data-i'] || a.data || '').localeCompare(b['data-i'] || b.data || '');
-        });
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const msDay = 86400000;
 
-        let openReg = null;
-        let nextEv = null;
+        let anyFuture = false;
+        let openInscription = null;
+        let closingSoon = null;
 
-        for (const ev of eventos) {
+        events.forEach((ev) => {
             const start = parseIsoDate(ev['data-i'] || ev.data);
             const end = parseIsoDate(ev['data-f'] || ev['data-i'] || ev.data);
-            if (!start || !end) continue;
-            if (ev.tipo === 'Inscrição' && end >= today && !openReg) openReg = ev;
-            if (end >= today && !nextEv) nextEv = ev;
+            if (!start || !end) return;
+
+            if (end >= today) anyFuture = true;
+
+            const isInsc = normalize(ev.tipo).includes('inscricao');
+            if (isInsc && today >= start && today <= end) {
+                const daysLeft = Math.ceil((end - today) / msDay);
+                if (daysLeft <= 10) {
+                    closingSoon = daysLeft;
+                } else {
+                    openInscription = daysLeft;
+                }
+            }
+        });
+
+        if (closingSoon !== null) {
+            const label = closingSoon <= 0 ? 'Encerra hoje' : `Encerra em ${closingSoon} dia${closingSoon > 1 ? 's' : ''}`;
+            return { code: 'closing', label, tone: 'amber' };
         }
-
-        const primaryEv = openReg || nextEv;
-        if (openReg) {
-            const end = parseIsoDate(openReg['data-f'] || openReg['data-i'] || openReg.data);
-            const days = Math.round((end - today) / 86400000);
-            return {
-                state: 'open',
-                label: days <= 7 ? `Fecha em ${Math.max(0, days)}d` : 'Inscrições abertas',
-                nextEv: openReg,
-                dateLabel: formatRangeBr(openReg),
-                daysLeft: days,
-                hasUpcoming: true
-            };
+        if (openInscription !== null) {
+            return { code: 'open', label: 'Inscrições abertas', tone: 'emerald' };
         }
-
-        if (nextEv) {
-            const target = parseIsoDate(nextEv['data-i'] || nextEv.data);
-            const days = Math.round((target - today) / 86400000);
-            return {
-                state: days <= 21 ? 'soon' : 'active',
-                label: `${nextEv.tipo || 'Etapa'} · ${days >= 0 ? `em ${days}d` : 'em andamento'}`,
-                nextEv,
-                dateLabel: formatRangeBr(nextEv),
-                daysLeft: days,
-                hasUpcoming: true
-            };
+        if (!anyFuture) {
+            return { code: 'prep', label: 'Planejamento 2027 · Ref. 2026', tone: 'cobalt' };
         }
-
-        // Evergreen cycle summary when 2026 milestones are concluded
-        const firstEv = eventos[0];
-        const firstDate = firstEv ? parseIsoDate(firstEv['data-i'] || firstEv.data) : null;
-        const cycleMonth = firstDate ? MONTHS_FULL[firstDate.getMonth()] : '1º semestre';
-        return {
-            state: 'prep',
-            label: `Prep 2027 · abre em ${cycleMonth.toLowerCase()}`,
-            nextEv: eventos[eventos.length - 1] || null,
-            dateLabel: `Ciclo 2026 encerrado`,
-            daysLeft: null,
-            hasUpcoming: false
-        };
+        return { code: 'ended', label: 'Em andamento', tone: 'neutral' };
     }
 
-    function derivePerks(o) {
-        const blob = [
-            ...(o.premiacoes_resumo || []),
-            o.incentivo || '',
-            o.descricao || '',
-            JSON.stringify(o.premiacoes_fases || []),
-            JSON.stringify(o.como_funciona || {})
-        ].join(' ').toLowerCase();
-
-        return {
-            usp: /vaga\s*ol[íi]mpic|usp|unicamp|unesp|unifei|impa\s*tech|ingresso\s*direto/.test(blob),
-            cnpq: /cnpq|pic\s*jr|pibic|bolsa\s*(?:de\s*)?inicia|r\$\s*\d{3}/.test(blob),
-            intl: /internacional|seletiva|imo|ipho|icho|ioi|ibo|iao|ioaa|iol|iypt/.test(blob),
-            free: /gratuit|isento|sem\s*taxa|100%\s*gratuita/.test((o.como_funciona?.custo || '') + ' ' + blob)
-        };
+    // ─── Eligibility & School-Type Rules ─────────────────────────────────────
+    function isTeamCompetition(item) {
+        if (item?.equipe === true || item?.participacao === 'equipe') return true;
+        const txt = normalize(`${item?.sigla || ''} ${item?.como_funciona?.formato || ''} ${item?.descricao || ''}`);
+        if (['ONHB', 'OBR', 'IYPT', 'OBSMA', 'TBC', 'OBRAC'].includes(String(item?.sigla || '').toUpperCase())) return true;
+        return txt.includes('em equipe') || txt.includes('trios') || txt.includes('equipes de');
     }
 
-    // ─── Local Watchlist, Study Tracker & Student Profile ────────────────────
-    function getFavorites() {
-        try {
-            const raw = localStorage.getItem(FAVORITES_KEY);
-            const arr = raw ? JSON.parse(raw) : [];
-            return Array.isArray(arr) ? arr : [];
-        } catch (_) { return []; }
-    }
+    function getEligibility(item, gradeKey, schoolType) {
+        const sigla = String(item?.sigla || '').toUpperCase();
+        const grade = normalize(gradeKey);
+        const school = normalize(schoolType || 'publica');
+        const niveis = (item?.nivel_escolar || []).map((n) => normalize(n)).join(' ');
+        const custo = String(item?.como_funciona?.custo || item?.custo || '');
+        const incentivo = String(item?.incentivo || '');
 
-    function setFavorites(ids) {
-        const clean = [...new Set(ids)];
-        try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(clean)); } catch (_) {}
-        syncFavoriteBadges();
-        window.dispatchEvent(new CustomEvent('co:favorites-changed', { detail: { ids: clean } }));
-        return clean;
-    }
+        let ok = true;
+        let reason = 'Compatível com a série selecionada.';
+        let alternatives = [];
 
-    function toggleFavorite(id, sigla) {
-        const current = getFavorites();
-        const exists = current.includes(id);
-        const next = exists ? current.filter(x => x !== id) : [...current, id];
-        setFavorites(next);
-        if (window.CalendarioTelemetry) {
-            window.CalendarioTelemetry.trackCompetitionInteraction(
-                exists ? 'remove_saved_route' : 'add_saved_route',
-                id,
-                sigla || id
-            );
-        }
-        toast(exists
-            ? `${sigla || 'Olimpíada'} removida da Minha Rota.`
-            : `${sigla || 'Olimpíada'} salva na Minha Rota.`,
-            exists ? 'info' : 'success'
-        );
-        return !exists;
-    }
-
-    function getStudiedSet() {
-        try {
-            const raw = localStorage.getItem(STUDIED_KEY);
-            return new Set(raw ? JSON.parse(raw) : []);
-        } catch (_) { return new Set(); }
-    }
-
-    function toggleStudiedItem(key) {
-        const set = getStudiedSet();
-        const active = set.has(key);
-        if (active) set.delete(key);
-        else set.add(key);
-        try { localStorage.setItem(STUDIED_KEY, JSON.stringify([...set])); } catch (_) {}
-        window.dispatchEvent(new CustomEvent('co:studied-changed', { detail: { keys: [...set] } }));
-        return !active;
-    }
-
-    function getStudentProfile() {
-        try {
-            const raw = localStorage.getItem(PROFILE_KEY);
-            return raw ? JSON.parse(raw) : { nivel: 'Todas', interesse: 'Todas' };
-        } catch (_) { return { nivel: 'Todas', interesse: 'Todas' }; }
-    }
-
-    function saveStudentProfile(profile) {
-        try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (_) {}
-    }
-
-    // ─── ICS Calendar Exporter ───────────────────────────────────────────────
-    function escapeIcs(s) {
-        return String(s || '').replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
-    }
-
-    function toIcsDate(iso) {
-        return String(iso || '').replace(/-/g, '').slice(0, 8);
-    }
-
-    function nextIcsDay(iso) {
-        const d = parseIsoDate(iso);
-        if (!d) return toIcsDate(iso);
-        d.setDate(d.getDate() + 1);
-        return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function exportOlimpiadasIcs(olimpiadasList, filename = 'minha-rota-olimpica-2026.ics') {
-        const events = [];
-        for (const o of (olimpiadasList || [])) {
-            for (const ev of (o.eventos || [])) {
-                const start = ev['data-i'] || ev.data;
-                if (!start) continue;
-                const end = ev['data-f'] || start;
-                events.push([
-                    'BEGIN:VEVENT',
-                    `UID:${o.id}-${toIcsDate(start)}-${Math.random().toString(36).slice(2, 7)}@calendarioolimpico.com.br`,
-                    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
-                    `DTSTART;VALUE=DATE:${toIcsDate(start)}`,
-                    `DTEND;VALUE=DATE:${nextIcsDay(end)}`,
-                    `SUMMARY:${escapeIcs(`${o.sigla} · ${ev.tipo}: ${ev.descricao || o.nome}`)}`,
-                    `DESCRIPTION:${escapeIcs(`${o.nome}\n${ev.descricao || ''}\nSite: ${o.site_oficial || ''}`)}`,
-                    'END:VEVENT'
-                ].join('\r\n'));
+        if (grade.includes('fund1') || grade.includes('fundamental i') || grade.includes('fundamental 1') || grade === '1-5') {
+            const acceptsFund1 = niveis.includes('fundamental i') || niveis.includes('fundamental 1') || ['OBA', 'CANGURU', 'OBR', 'OBMEP MIRIM'].includes(sigla);
+            if (!acceptsFund1) {
+                ok = false;
+                if (sigla === 'OBMEP') {
+                    reason = 'A OBMEP regular aceita a partir do 6º ano (Fundamental II).';
+                    alternatives = ['OBMEP Mirim', 'OBA'];
+                } else {
+                    reason = 'Esta olimpíada é voltada para séries a partir do 6º ano ou Ensino Médio.';
+                    alternatives = ['OBA', 'CANGURU'];
+                }
+            }
+        } else if (grade.includes('fund2') || grade.includes('fundamental ii') || grade.includes('fundamental 2') || grade === '6-9') {
+            if (!niveis.includes('fundamental') && niveis.includes('medio')) {
+                ok = false;
+                reason = 'Esta edição costuma ser restrita ao Ensino Médio.';
+                alternatives = ['OBMEP', 'ONC', 'OBA'];
+            }
+        } else if (grade.includes('medio') || grade === 'em') {
+            if (niveis && !niveis.includes('medio') && niveis.includes('fundamental')) {
+                ok = false;
+                reason = 'Voltada principalmente para o Ensino Fundamental.';
+                alternatives = ['OBMEP', 'OBF', 'OBI'];
             }
         }
 
-        if (!events.length) {
-            toast('Nenhum evento válido encontrado para exportar.', 'warn');
-            return 0;
+        let feeNote = custo || 'Consulte o regulamento oficial sobre eventuais taxas.';
+        let stipendNote = '';
+
+        if (sigla === 'OBMEP') {
+            if (school.includes('particular') || school.includes('privada')) {
+                feeNote = 'Escola particular: há taxa simbólica por faixa de alunos pagos pela escola (isenta para bolsistas conforme edital).';
+                stipendNote = 'Atenção: a bolsa PIC Jr. (R$ 300/mês) do CNPq é apenas para estudantes de escola pública. Alunos de escola particular podem participar das aulas do PIC sem bolsa e concorrer às medalhas e vagas olímpicas.';
+            } else {
+                feeNote = '100% gratuita para estudantes de escolas públicas.';
+                stipendNote = 'Medalhistas nacionais de escola pública têm direito à bolsa PIC Jr. de R$ 300/mês (CNPq).';
+            }
+        } else if (school.includes('particular') || school.includes('privada')) {
+            if (normalize(custo).includes('taxa') || normalize(custo).includes('paga')) {
+                feeNote = `Escola particular: ${custo}`;
+            } else if (normalize(incentivo).includes('escola publica') || normalize(incentivo).includes('escolas publicas')) {
+                stipendNote = 'Verifique no edital se eventuais bolsas financeiras (como PIC Jr.) são restritas a escolas públicas.';
+            }
         }
 
-        const cal = [
+        return { ok, reason, feeNote, stipendNote, alternatives };
+    }
+
+    // ─── ICS Calendar Export (RFC 5545) ──────────────────────────────────────
+    function escapeIcs(text) {
+        return String(text ?? '')
+            .replace(/\\/g, '\\\\')
+            .replace(/;/g, '\\;')
+            .replace(/,/g, '\\,')
+            .replace(/\r?\n/g, '\\n');
+    }
+
+    function isoToIcsDate(iso) {
+        const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return null;
+        return `${m[1]}${m[2]}${m[3]}`;
+    }
+
+    function addOneDayIcs(iso) {
+        const d = parseIsoDate(iso);
+        if (!d) return null;
+        d.setDate(d.getDate() + 1);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}${m}${day}`;
+    }
+
+    function buildIcs(items) {
+        const list = Array.isArray(items) ? items : [];
+        const lines = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Calendario Olimpico//Minha Rota 2026//PT',
+            'PRODID:-//Calendario Olimpico//Minha Rota//PT-BR',
             'CALSCALE:GREGORIAN',
-            ...events,
-            'END:VCALENDAR'
-        ].join('\r\n');
+            'METHOD:PUBLISH',
+            'X-WR-CALNAME:Calendário Olímpico — Minha Rota'
+        ];
 
-        const blob = new Blob([cal], { type: 'text/calendar;charset=utf-8' });
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+
+        list.forEach((item) => {
+            if (!item) return;
+            const sigla = String(item.sigla || 'OLIMPIADA').trim();
+            const site = safeUrl(item.site_oficial);
+            const events = Array.isArray(item.eventos) ? item.eventos : [];
+            events.forEach((ev, idx) => {
+                const startIso = ev['data-i'] || ev.data;
+                const endIso = ev['data-f'] || startIso;
+                const dtStart = isoToIcsDate(startIso);
+                const dtEnd = addOneDayIcs(endIso);
+                if (!dtStart || !dtEnd) return;
+
+                const uidSlug = normalize(`${sigla}-${ev.tipo || 'ev'}-${idx}-${dtStart}`).replace(/[^a-z0-9-]+/g, '-');
+                const summary = `${sigla} — ${ev.tipo || 'Evento'}: ${ev.descricao || item.nome || ''}`.slice(0, 140);
+                const desc = [
+                    item.nome || sigla,
+                    ev.descricao || '',
+                    item.como_funciona?.custo ? `Custo: ${item.como_funciona.custo}` : '',
+                    site !== '#' ? `Site oficial: ${site}` : '',
+                    'Observação: confirme sempre as datas no edital oficial.'
+                ].filter(Boolean).join('\n');
+
+                lines.push(
+                    'BEGIN:VEVENT',
+                    `UID:${uidSlug}@calendarioolimpico.br`,
+                    `DTSTAMP:${stamp}`,
+                    `DTSTART;VALUE=DATE:${dtStart}`,
+                    `DTEND;VALUE=DATE:${dtEnd}`,
+                    `SUMMARY:${escapeIcs(summary)}`,
+                    `DESCRIPTION:${escapeIcs(desc)}`,
+                    site !== '#' ? `URL:${escapeIcs(site)}` : '',
+                    'END:VEVENT'
+                );
+            });
+        });
+
+        lines.push('END:VCALENDAR');
+        return lines.filter(Boolean).join('\r\n') + '\r\n';
+    }
+
+    function downloadIcs(items, filename) {
+        const list = (Array.isArray(items) && items.length ? items : getRota().map(findItem)).filter(Boolean);
+        if (!list.length) {
+            toast('Salve pelo menos uma olimpíada antes de baixar as datas.');
+            return;
+        }
+        const ics = buildIcs(list);
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = filename;
+        a.download = filename || 'calendario-olimpico-minha-rota.ics';
         document.body.appendChild(a);
         a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        toast(`${events.length} marcos exportados para ${filename}.`, 'success');
-        return events.length;
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast(`Arquivo de agenda baixado (${list.length} olimpíada${list.length > 1 ? 's' : ''}).`);
     }
 
-    // ─── Unified Toast System (Zero Emojis) ──────────────────────────────────
-    function ensureToastContainer() {
-        let el = document.getElementById('toast-container');
-        if (!el) {
-            el = document.createElement('div');
-            el.id = 'toast-container';
-            el.className = 'toasts';
-            el.setAttribute('aria-live', 'polite');
-            document.body.appendChild(el);
+    // ─── Chrome Renderer (Header, Mobile Tabbar, Footer) ─────────────────────
+    function renderChrome(activePage) {
+        injectSvgSprite();
+        const page = PAGE_ALIASES[normalize(activePage)] || detectActivePage();
+        const count = getRota().length;
+        const theme = getTheme();
+        const themeInfo = THEME_META[theme];
+
+        if (!document.querySelector('.skip-link')) {
+            const skip = document.createElement('a');
+            skip.className = 'skip-link';
+            skip.href = '#main-content';
+            skip.textContent = 'Pular para o conteúdo';
+            document.body.prepend(skip);
         }
-        return el;
-    }
 
-    function toast(message, tone = 'info') {
-        const container = ensureToastContainer();
-        const iconId = tone === 'success' ? 'i-check' : tone === 'warn' ? 'i-clock' : 'i-sparkle';
-        const pill = document.createElement('div');
-        pill.className = `toast toast--${tone}`;
-        pill.setAttribute('role', 'status');
-        pill.innerHTML = `<svg class="icon icon--sm" aria-hidden="true"><use href="#${iconId}"/></svg><span>${escapeHtml(message)}</span>`;
-        container.appendChild(pill);
-        setTimeout(() => {
-            pill.classList.add('is-leaving');
-            setTimeout(() => pill.remove(), 220);
-        }, 3200);
-    }
+        const headerHtml = `
+            <header id="navbar" class="site-header no-print">
+                <div class="container site-header__inner">
+                    <a class="brand" href="index.html" aria-label="Calendário Olímpico — Página inicial">
+                        <span class="brand__mark" aria-hidden="true">${icon('sparkles')}</span>
+                        <span class="brand__text">
+                            <span>Calendário Olímpico</span>
+                            <span class="brand__sub">Guia brasileiro gratuito</span>
+                        </span>
+                    </a>
 
-    // ─── Header Navigation Renderer (navbar guide compliant) ─────────────────
-    function mountHeader() {
-        const currentPage = getCurrentPageKey();
-        if (currentPage === 'admin') return;
+                    <nav class="desktop-nav" aria-label="Navegação principal">
+                        ${NAV_ITEMS.map((item) => `
+                            <a class="desktop-nav__link" href="${item.href}"${page === item.page ? ' aria-current="page"' : ''}>
+                                ${icon(item.icon, 'icon--sm')}
+                                <span>${item.label}</span>
+                            </a>
+                        `).join('')}
+                    </nav>
 
-        let header = document.getElementById('navbar') || document.querySelector('header.site-header, header.navbar');
-        if (!header) {
-            header = document.createElement('header');
-            document.body.prepend(header);
-        }
-        header.id = 'navbar';
-        header.className = 'site-header';
-
-        const navLinksHtml = NAV_ITEMS.map(item => {
-            const isCurrent = item.page === currentPage;
-            return `<li><a href="${item.href}"${isCurrent ? ' aria-current="page"' : ''}><span>${item.label}</span></a></li>`;
-        }).join('');
-
-        header.innerHTML = `
-            <div class="header-inner wrap">
-                <a class="brand" href="index.html" aria-label="Calendário Olímpico — Início">
-                    <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                    <span class="brand__text">
-                        <strong class="brand__name">Calendário Olímpico</strong>
-                        <span class="brand__tag">Atlas Científico</span>
-                    </span>
-                </a>
-
-                <nav class="site-nav" aria-label="Navegação Principal">
-                    <ul id="site-menu" class="site-menu" popover="auto">
-                        ${navLinksHtml}
-                    </ul>
-                </nav>
-
-                <div class="header-actions">
-                    <button type="button" id="btn-open-route-drawer" class="btn-utility btn-route" aria-haspopup="dialog">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-bookmark-fill"/></svg>
-                        <span class="btn-utility__label">Minha Rota</span>
-                        <span id="route-count-badge" class="count-badge">0</span>
-                    </button>
-
-                    <button type="button" id="btn-theme-toggle" class="btn-icon-toggle" aria-label="Alternar tema de cor" title="Alternar tema claro ou escuro">
-                        <svg class="icon icon--sm icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-                        <svg class="icon icon--sm icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-                        <span class="visually-hidden theme-sr-label">Alternar tema de cor</span>
-                    </button>
-
-                    <button type="button" id="btn-mobile-menu" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Abrir menu de páginas">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-menu"/></svg>
-                        <span>Menu</span>
-                    </button>
+                    <div class="header-actions">
+                        <button type="button" class="theme-btn" data-theme-toggle aria-label="Tema: ${escapeHtml(themeInfo.label)}. Clique para alternar.">
+                            ${icon(themeInfo.icon, 'icon--sm')}
+                            <span class="theme-btn__label">${escapeHtml(themeInfo.label)}</span>
+                        </button>
+                        <button type="button" class="rota-pill" data-open-rota aria-label="Abrir Minha Rota">
+                            ${icon('bookmark-filled', 'icon--sm')}
+                            <span class="rota-pill__label-full">Minha Rota</span>
+                            <span class="rota-pill__count" data-rota-count>${count}</span>
+                        </button>
+                    </div>
                 </div>
-            </div>
+            </header>
         `;
 
-        // Responsive navbar width observer (collapsed popover when narrow, inline when fits)
-        const inner = header.querySelector('.header-inner');
-        const siteMenu = document.getElementById('site-menu');
-        const menuBtn = document.getElementById('btn-mobile-menu');
-        let lastWidth = header.clientWidth;
-
-        function syncNavLayout() {
-            if (!inner || !siteMenu) return;
-            const wasOpen = siteMenu.matches(':popover-open') || siteMenu.classList.contains(':popover-open');
-            header.classList.add('is-measuring', 'is-wide');
-            siteMenu.removeAttribute('popover');
-            const fits = inner.scrollWidth <= inner.clientWidth + 1;
-            header.classList.toggle('is-wide', fits);
-            if (fits) {
-                siteMenu.removeAttribute('popover');
-                if (menuBtn) menuBtn.hidden = true;
-            } else {
-                siteMenu.setAttribute('popover', 'auto');
-                if (menuBtn) menuBtn.hidden = false;
-                if (wasOpen && typeof siteMenu.showPopover === 'function') {
-                    try { siteMenu.showPopover(); } catch (_) {}
-                }
-            }
-            requestAnimationFrame(() => header.classList.remove('is-measuring'));
+        const existingHeader = document.getElementById('navbar') || document.querySelector('header.site-header');
+        if (existingHeader) {
+            existingHeader.outerHTML = headerHtml;
+        } else {
+            const skip = document.querySelector('.skip-link');
+            if (skip) skip.insertAdjacentHTML('afterend', headerHtml);
+            else document.body.insertAdjacentHTML('afterbegin', headerHtml);
         }
 
-        if (typeof ResizeObserver !== 'undefined') {
-            const ro = new ResizeObserver(() => {
-                const w = header.clientWidth;
-                if (!header.classList.contains('is-wide') && w < lastWidth) {
-                    lastWidth = w;
-                    return;
-                }
-                lastWidth = w;
-                syncNavLayout();
-            });
-            ro.observe(header);
-            if (siteMenu) ro.observe(siteMenu);
+        const tabbarHtml = `
+            <nav class="mobile-tabbar no-print" aria-label="Navegação móvel">
+                ${NAV_ITEMS.map((item) => `
+                    <a class="mobile-tabbar__link" href="${item.href}"${page === item.page ? ' aria-current="page"' : ''}>
+                        <span class="mobile-tabbar__icon">${icon(item.icon, 'icon--sm')}</span>
+                        <span>${item.label}</span>
+                    </a>
+                `).join('')}
+            </nav>
+        `;
+
+        const existingTabbar = document.querySelector('.mobile-tabbar');
+        if (existingTabbar) {
+            existingTabbar.outerHTML = tabbarHtml;
+        } else {
+            document.body.insertAdjacentHTML('beforeend', tabbarHtml);
         }
 
-        if (document.fonts?.ready) {
-            document.fonts.ready.then(syncNavLayout).catch(() => {});
+        const footerHtml = `
+            <footer class="site-footer no-print">
+                <div class="container site-footer__inner">
+                    <p class="site-footer__meta">
+                        <strong>Calendário Olímpico</strong> · Software livre (GNU AGPLv3) · Sem anúncios
+                    </p>
+                    <div class="site-footer__links">
+                        <a class="site-footer__link" href="https://github.com/webglossdev/calendario-olimpico" target="_blank" rel="noopener noreferrer">
+                            ${icon('github', 'icon--sm')}
+                            <span>GitHub</span>
+                        </a>
+                        <a class="site-footer__link" href="glossario.html"${page === 'glossario' ? ' aria-current="page"' : ''}>
+                            ${icon('help', 'icon--sm')}
+                            <span>Glossário e Dúvidas</span>
+                        </a>
+                        <a class="site-footer__link" href="privacidade.html"${page === 'privacidade' ? ' aria-current="page"' : ''}>
+                            ${icon('shield', 'icon--sm')}
+                            <span>Privacidade</span>
+                        </a>
+                    </div>
+                </div>
+            </footer>
+        `;
+
+        const existingFooter = document.querySelector('footer.site-footer');
+        if (existingFooter) {
+            existingFooter.outerHTML = footerHtml;
+        } else {
+            const main = document.querySelector('main');
+            if (main) main.insertAdjacentHTML('afterend', footerHtml);
+            else document.body.insertAdjacentHTML('beforeend', footerHtml);
         }
-        syncNavLayout();
 
-        const themeBtn = document.getElementById('btn-theme-toggle');
-        if (themeBtn) themeBtn.addEventListener('click', toggleTwoStateTheme);
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+            btn.addEventListener('click', cycleTheme);
+        });
+        document.querySelectorAll('[data-open-rota]').forEach((btn) => {
+            btn.addEventListener('click', openRouteDrawer);
+        });
 
-        const routeBtn = document.getElementById('btn-open-route-drawer');
-        if (routeBtn) routeBtn.addEventListener('click', openRouteDrawer);
-
-        updateThemeControlsUI();
-        syncFavoriteBadges();
+        applyTheme(theme);
+        syncRotaBadges();
+        renderCompareTray();
     }
 
-    // ─── Unified Footer & License Modal ──────────────────────────────────────
-    function mountFooterAndLicense() {
-        const currentPage = getCurrentPageKey();
-        if (currentPage === 'admin') return;
-
-        // Clean legacy bottom mobile tabbars if present in static HTML
-        document.querySelectorAll('nav.tabbar').forEach(el => el.remove());
-
-        let footer = document.querySelector('footer.footer, footer.site-footer');
-        if (!footer) {
-            footer = document.createElement('footer');
-            document.body.appendChild(footer);
-        }
-        footer.className = 'site-footer wrap';
-        footer.innerHTML = `
-            <div class="site-footer__brand">
-                <p><strong>Calendário Olímpico</strong> — Central Nacional de Competições Científicas (2026/2027)</p>
-                <span class="site-footer__version">Software Livre GNU AGPLv3 · Edição 2026.2</span>
-            </div>
-            <ul class="site-footer__links">
-                ${NAV_ITEMS.map(item => `<li><a href="${item.href}"${item.page === currentPage ? ' aria-current="page"' : ''}>${item.label}</a></li>`).join('')}
-                <li><a href="https://github.com/webglossdev/calendario-olimpico" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                <li><button type="button" id="license-btn" class="btn-plain">Licença AGPLv3</button></li>
-                <li><a href="admin.html" class="site-footer__admin">Editorial / Admin</a></li>
-            </ul>
-        `;
-
-        // Remove legacy div.scrim#license-modal if present and mount clean native <dialog>
-        const legacyLicense = document.getElementById('license-modal');
-        if (legacyLicense && legacyLicense.tagName !== 'DIALOG') legacyLicense.remove();
-
-        let dialog = document.getElementById('license-modal');
+    // ─── Dialog Helper ───────────────────────────────────────────────────────
+    function ensureDialog(id, className) {
+        let dialog = document.getElementById(id);
         if (!dialog) {
             dialog = document.createElement('dialog');
-            dialog.id = 'license-modal';
-            dialog.className = 'co-dialog co-dialog--compact';
-            dialog.setAttribute('closedby', 'any');
-            dialog.setAttribute('aria-labelledby', 'license-title');
-            dialog.innerHTML = `
-                <div class="co-dialog__surface">
-                    <header class="co-dialog__header">
-                        <div>
-                            <span class="co-dialog__eyebrow">Código Aberto Cívico</span>
-                            <h2 id="license-title">Licença Livre GNU AGPLv3</h2>
-                        </div>
-                        <button type="button" class="btn-icon-close" data-dialog-close aria-label="Fechar licença">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-xmark"/></svg>
-                        </button>
-                    </header>
-                    <div class="co-dialog__body">
-                        <p>Este é um projeto de <strong>Software Livre</strong> sob a <strong>GNU Affero General Public License v3.0 (AGPLv3)</strong>.</p>
-                        <ol class="license-list">
-                            <li><strong>Uso livre:</strong> gratuito para qualquer estudante, professor, escola ou clube científico.</li>
-                            <li><strong>Auditável:</strong> dados e regras transparentes no repositório público.</li>
-                            <li><strong>Copyleft de rede (Seção 13):</strong> instâncias derivadas na web mantêm a mesma liberdade de código-fonte.</li>
-                        </ol>
-                    </div>
-                    <footer class="co-dialog__footer">
-                        <a class="btn btn--tinted" href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">Texto Oficial GNU</a>
-                        <button type="button" class="btn btn--prominent" data-dialog-close>Entendido</button>
-                    </footer>
-                </div>
-            `;
+            dialog.id = id;
+            dialog.className = className;
             document.body.appendChild(dialog);
+            dialog.addEventListener('click', (e) => {
+                if (e.target === dialog) dialog.close();
+            });
+        } else {
+            dialog.className = className;
         }
-
-        bindDialogAccessibility(dialog);
-        const licenseBtn = document.getElementById('license-btn');
-        if (licenseBtn) licenseBtn.addEventListener('click', () => openDialog(dialog));
-        dialog.querySelectorAll('[data-dialog-close]').forEach(btn => {
-            btn.addEventListener('click', () => closeDialog(dialog));
-        });
+        return dialog;
     }
 
-    // ─── Global "Minha Rota Olímpica" Slide-Over Drawer ──────────────────────
-    function ensureRouteDrawer() {
-        let drawer = document.getElementById('route-drawer');
-        if (drawer) return drawer;
+    // ─── Print Coordinator Letter (A4) ───────────────────────────────────────
+    function printCoordinatorLetter(siglas) {
+        const list = (Array.isArray(siglas) && siglas.length ? siglas : getRota())
+            .map(findItem)
+            .filter(Boolean);
 
-        drawer = document.createElement('dialog');
-        drawer.id = 'route-drawer';
-        drawer.className = 'route-drawer';
-        drawer.setAttribute('closedby', 'any');
-        drawer.setAttribute('aria-labelledby', 'route-drawer-title');
-        drawer.innerHTML = `
-            <div class="route-drawer__panel">
-                <header class="route-drawer__header">
-                    <div>
-                        <span class="co-dialog__eyebrow">Seu Plano Pessoal</span>
-                        <h2 id="route-drawer-title">Minha Rota Olímpica</h2>
-                    </div>
-                    <button type="button" class="btn-icon-close" data-drawer-close aria-label="Fechar Minha Rota">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-xmark"/></svg>
-                    </button>
-                </header>
-                <div id="route-drawer-body" class="route-drawer__body"></div>
-                <footer class="route-drawer__footer">
-                    <button type="button" id="btn-export-route-ics" class="btn btn--prominent">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg>
-                        <span>Exportar Minha Rota (.ics)</span>
-                    </button>
-                </footer>
-            </div>
-        `;
-        document.body.appendChild(drawer);
-        bindDialogAccessibility(drawer);
-
-        drawer.querySelectorAll('[data-drawer-close]').forEach(btn => {
-            btn.addEventListener('click', () => closeDialog(drawer));
-        });
-
-        const exportBtn = document.getElementById('btn-export-route-ics');
-        if (exportBtn) {
-            exportBtn.addEventListener('click', () => {
-                const favIds = getFavorites();
-                const data = window.OLIMPIADAS_DATA || [];
-                const savedList = data.filter(o => favIds.includes(o.id));
-                if (!savedList.length) {
-                    toast('Salve ao menos uma olimpíada antes de exportar.', 'warn');
-                    return;
-                }
-                exportOlimpiadasIcs(savedList, 'minha-rota-olimpica-2026.ics');
-            });
-        }
-
-        window.addEventListener('co:favorites-changed', renderRouteDrawerBody);
-        return drawer;
-    }
-
-    function renderRouteDrawerBody() {
-        const body = document.getElementById('route-drawer-body');
-        if (!body) return;
-
-        const data = window.OLIMPIADAS_DATA || [];
-        const favIds = getFavorites();
-        const saved = data.filter(o => favIds.includes(o.id));
-        const exportBtn = document.getElementById('btn-export-route-ics');
-        if (exportBtn) exportBtn.disabled = saved.length === 0;
-
-        if (!saved.length) {
-            const starters = ['obmep2026', 'oba2026', 'obi2026'].map(id => data.find(x => x.id === id)).filter(Boolean);
-            body.innerHTML = `
-                <div class="route-empty">
-                    <p class="route-empty__title">Sua rota ainda está vazia.</p>
-                    <p class="route-empty__desc">Salve suas competições-alvo para acompanhar prazos, acessar provas anteriores rapidamente e gerar um arquivo .ics exclusivo para sua agenda.</p>
-                    ${starters.length ? `
-                        <div class="route-starters">
-                            <span class="route-starters__label">Sugestões populares para começar:</span>
-                            ${starters.map(o => `
-                                <div class="route-starter-row">
-                                    <div>
-                                        <strong>${escapeHtml(o.sigla)}</strong>
-                                        <span>${escapeHtml(o.materias?.[0] || 'Científica')}</span>
-                                    </div>
-                                    <button type="button" class="btn btn--tinted btn--small" data-quick-save="${escapeHtml(o.id)}" data-sigla="${escapeHtml(o.sigla)}">
-                                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"/></svg>
-                                        Salvar
-                                    </button>
-                                </div>
-                            `).join('')}
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-            body.querySelectorAll('[data-quick-save]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    toggleFavorite(btn.dataset.quickSave, btn.dataset.sigla);
-                });
-            });
+        if (!list.length) {
+            toast('Salve pelo menos uma olimpíada na Minha Rota para imprimir.');
             return;
         }
 
-        const studied = getStudiedSet();
-        let routeTotalMats = 0;
-        let routeDoneMats = 0;
-        for (const o of saved) {
-            const mats = o.materiais_estudo || [];
-            routeTotalMats += mats.length;
-            routeDoneMats += mats.filter(m => studied.has(`${o.id}::${m.url}`)).length;
+        let area = document.getElementById('co-print-area');
+        if (!area) {
+            area = document.createElement('section');
+            area.id = 'co-print-area';
+            area.className = 'print-sheet';
+            document.body.appendChild(area);
         }
-        const routePct = routeTotalMats > 0 ? Math.round((routeDoneMats / routeTotalMats) * 100) : 0;
 
-        body.innerHTML = `
-            <div class="route-progress-card">
-                <div class="route-progress-card__top">
-                    <span><strong>${saved.length}</strong> ${saved.length === 1 ? 'competição na rota' : 'competições na rota'}</span>
-                    <span class="tabular route-progress-card__pct">${routeDoneMats}/${routeTotalMats} estudados</span>
-                </div>
-                <div class="progress-track" aria-hidden="true">
-                    <span class="progress-track__fill" style="width:${routePct}%"></span>
-                </div>
+        const rowsHtml = list.map((item) => {
+            const site = safeUrl(item.site_oficial);
+            const events = (item.eventos || []).slice(0, 3).map((ev) => {
+                const start = formatDateBR(ev['data-i'] || ev.data);
+                const end = ev['data-f'] ? ` a ${formatDateBR(ev['data-f'])}` : '';
+                return `<div><strong>${escapeHtml(ev.tipo)}:</strong> ${escapeHtml(start)}${escapeHtml(end)}</div>`;
+            }).join('') || '<div>Confirmar no site oficial</div>';
+
+            return `
+                <tr>
+                    <td><strong>${escapeHtml(item.sigla)}</strong><br><small>${escapeHtml(item.nome)}</small></td>
+                    <td>${events}</td>
+                    <td>${escapeHtml(item.como_funciona?.custo || 'Ver edital oficial')}</td>
+                    <td>${site !== '#' ? escapeHtml(site) : '—'}</td>
+                </tr>
+            `;
+        }).join('');
+
+        area.innerHTML = `
+            <div class="print-sheet__header">
+                <h1>Solicitação de Participação em Olimpíadas Científicas</h1>
+                <p style="font-size:12px;margin-top:4px;">Gerado pelo Calendário Olímpico (software livre · sem anúncios). Confirme sempre as datas finais nos sites oficiais.</p>
             </div>
-            <ul class="route-items">
-                ${saved.map(o => {
-                    const status = getOlympiadStatus(o);
-                    const meta = getDisciplineMeta(o.materias);
-                    const mats = o.materiais_estudo || [];
-                    const doneCount = mats.filter(m => studied.has(`${o.id}::${m.url}`)).length;
-                    return `
-                        <li class="route-item">
-                            <div class="route-item__top">
-                                <span class="subj-dot" style="--dot-color: var(${meta.colorVar})" aria-hidden="true"></span>
-                                <strong class="route-item__sigla">${escapeHtml(o.sigla)}</strong>
-                                <span class="status-pill status-pill--${status.state}">${escapeHtml(status.label)}</span>
-                                <button type="button" class="btn-icon-remove" data-remove-route="${escapeHtml(o.id)}" data-sigla="${escapeHtml(o.sigla)}" aria-label="Remover ${escapeHtml(o.sigla)} da Minha Rota" title="Remover">
-                                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-trash"/></svg>
-                                </button>
-                            </div>
-                            <p class="route-item__name">${escapeHtml(o.nome)}</p>
-                            <div class="route-item__meta">
-                                <span>${escapeHtml(status.dateLabel)}</span>
-                                ${mats.length ? `<span>${doneCount}/${mats.length} estudados</span>` : ''}
-                            </div>
-                            <div class="route-item__actions">
-                                <a class="route-action-link" href="provas.html?q=${encodeURIComponent(o.sigla)}">Provas e roteiros</a>
-                                <a class="route-action-link" href="index.html?open=${encodeURIComponent(o.id)}">Abrir dossiê</a>
-                            </div>
-                        </li>
-                    `;
-                }).join('')}
-            </ul>
+            <div class="print-sheet__fields">
+                <div class="print-sheet__line"><strong>Nome:</strong></div>
+                <div class="print-sheet__line"><strong>Turma:</strong></div>
+                <div class="print-sheet__line"><strong>Professor(a):</strong></div>
+            </div>
+            <p style="font-size:13px;margin:10px 0;">
+                Olá! Gostaria de verificar a possibilidade de nossa escola realizar a inscrição nas olimpíadas científicas abaixo.
+                Organizei as datas de referência e os links oficiais para facilitar a consulta da coordenação:
+            </p>
+            <table class="print-sheet__table">
+                <thead>
+                    <tr>
+                        <th>Olimpíada</th>
+                        <th>Datas de referência</th>
+                        <th>Regras de custo</th>
+                        <th>Site oficial</th>
+                    </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+            </table>
+            <p style="font-size:11px;margin-top:16px;">
+                Assinatura do(a) estudante / responsável: ___________________________________________ &nbsp;&nbsp; Data: ____ / ____ / ______
+            </p>
         `;
 
-        body.querySelectorAll('[data-remove-route]').forEach(btn => {
+        document.body.classList.add('is-printing-sheet');
+        const cleanup = () => {
+            document.body.classList.remove('is-printing-sheet');
+            window.removeEventListener('afterprint', cleanup);
+        };
+        window.addEventListener('afterprint', cleanup, { once: true });
+        window.print();
+    }
+
+    // ─── Route Drawer (<dialog id="route-drawer">) ───────────────────────────
+    function renderRouteDrawerContent() {
+        const dialog = ensureDialog('route-drawer', 'dialog-drawer');
+        const siglas = getRota();
+        const items = siglas.map((s) => findItem(s) || { sigla: s, nome: 'Olimpíada salva' });
+
+        const listHtml = items.length
+            ? items.map((item) => {
+                const status = getStatus(item);
+                const team = isTeamCompetition(item);
+                return `
+                    <div class="card" style="padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-2);">
+                        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-2);">
+                            <div>
+                                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                                    <strong style="font-family:var(--font-display);font-size:var(--text-lg);">${escapeHtml(item.sigla)}</strong>
+                                    <span class="badge badge--${escapeHtml(status.tone)}">${escapeHtml(status.label)}</span>
+                                </div>
+                                <p class="muted" style="font-size:var(--text-xs);margin-top:2px;">${escapeHtml(item.nome)}</p>
+                            </div>
+                            <button type="button" class="icon-btn" data-drawer-remove="${escapeHtml(item.sigla)}" aria-label="Remover ${escapeHtml(item.sigla)}">
+                                ${icon('trash', 'icon--sm')}
+                            </button>
+                        </div>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                            <span class="badge badge--neutral">${team ? `${icon('users', 'icon--sm')} Em equipe` : `${icon('user', 'icon--sm')} Individual`}</span>
+                            <button type="button" class="btn btn--ghost btn--sm" data-drawer-dossier="${escapeHtml(item.sigla)}">Ver detalhes ${icon('chevron-right', 'icon--sm')}</button>
+                        </div>
+                    </div>
+                `;
+            }).join('')
+            : `
+                <div class="empty-state">
+                    ${icon('bookmark', 'icon--lg')}
+                    <div class="empty-state__title">Sua rota ainda está vazia</div>
+                    <p class="empty-state__desc">Escolha olimpíadas para montar sua lista do ano, baixar as datas no celular e pedir inscrição na escola.</p>
+                    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);margin-top:var(--space-2);">
+                        ${['OBMEP', 'OBA', 'OBI'].map((sigla) => (
+                            `<button type="button" class="chip" data-drawer-quickadd="${sigla}">+ Começar com ${sigla}</button>`
+                        )).join('')}
+                    </div>
+                </div>
+            `;
+
+        dialog.innerHTML = `
+            <div class="dialog__header">
+                <div>
+                    <h2 style="font-size:var(--text-xl);">Minha Rota (${siglas.length} salva${siglas.length === 1 ? '' : 's'})</h2>
+                    <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Fica salva só no seu aparelho, sem cadastro.</p>
+                </div>
+                <button type="button" class="icon-btn" data-dialog-close aria-label="Fechar Minha Rota">${icon('close')}</button>
+            </div>
+            <div class="dialog__body">${listHtml}</div>
+            <div class="dialog__footer">
+                <button type="button" class="btn btn--primary btn--block" data-drawer-ics ${items.length ? '' : 'disabled'}>
+                    ${icon('download', 'icon--sm')} Baixar datas no celular (.ics)
+                </button>
+                <button type="button" class="btn btn--ghost btn--sm btn--block" data-drawer-ics-help>
+                    ${icon('help', 'icon--sm')} Como abrir no celular?
+                </button>
+                <button type="button" class="btn btn--secondary btn--block" data-drawer-print ${items.length ? '' : 'disabled'}>
+                    ${icon('print', 'icon--sm')} Imprimir folha A4 para a escola
+                </button>
+                <button type="button" class="btn btn--whatsapp btn--block" data-drawer-wa ${items.length ? '' : 'disabled'}>
+                    ${icon('whatsapp', 'icon--sm')} Mandar lista no WhatsApp
+                </button>
+            </div>
+        `;
+
+        dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
+        dialog.querySelectorAll('[data-drawer-remove]').forEach((btn) => {
             btn.addEventListener('click', () => {
-                toggleFavorite(btn.dataset.removeRoute, btn.dataset.sigla);
+                removeRota(btn.dataset.drawerRemove);
+                renderRouteDrawerContent();
             });
         });
+        dialog.querySelectorAll('[data-drawer-quickadd]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                addRota(btn.dataset.drawerQuickadd);
+                renderRouteDrawerContent();
+            });
+        });
+        dialog.querySelectorAll('[data-drawer-dossier]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                dialog.close();
+                openDossier(btn.dataset.drawerDossier);
+            });
+        });
+        dialog.querySelector('[data-drawer-ics]')?.addEventListener('click', () => downloadIcs(items));
+        dialog.querySelector('[data-drawer-ics-help]')?.addEventListener('click', openIcsHelper);
+        dialog.querySelector('[data-drawer-print]')?.addEventListener('click', () => printCoordinatorLetter(siglas));
+        dialog.querySelector('[data-drawer-wa]')?.addEventListener('click', () => openWhatsAppModal(siglas));
     }
 
     function openRouteDrawer() {
-        const drawer = ensureRouteDrawer();
-        renderRouteDrawerBody();
-        openDialog(drawer);
+        renderRouteDrawerContent();
+        const dialog = document.getElementById('route-drawer');
+        if (dialog && !dialog.open) dialog.showModal();
     }
 
-    function syncFavoriteBadges() {
-        const count = getFavorites().length;
-        const badge = document.getElementById('route-count-badge');
-        if (badge) {
-            badge.textContent = String(count);
-            badge.classList.toggle('has-items', count > 0);
+    // ─── Dossier Modal (<dialog id="dossier-modal">, 4 ARIA Tabs) ────────────
+    function openDossier(sigla) {
+        const item = findItem(sigla);
+        if (!item) {
+            toast('Não encontramos os detalhes desta olimpíada.');
+            return;
         }
-    }
 
-    // ─── Horizontal Scroller Fade Mask Polyfill Fallback (tabs guide) ───────
-    function initScrollFadeObservers() {
-        if (window.CSS?.supports?.('animation-timeline', 'scroll()')) return;
-        document.querySelectorAll('.scroll-fade-x').forEach(scroller => {
-            if (scroller.dataset.fadeBound === '1') return;
-            scroller.dataset.fadeBound = '1';
-            const first = scroller.firstElementChild;
-            const last = scroller.lastElementChild;
-            if (!first || !last) return;
-            const io = new IntersectionObserver(entries => {
-                for (const entry of entries) {
-                    if (entry.target === first) scroller.classList.toggle('more-start', entry.intersectionRatio < 1);
-                    if (entry.target === last) scroller.classList.toggle('more-end', entry.intersectionRatio < 1);
-                }
-            }, { root: scroller, threshold: 0.99 });
-            io.observe(first);
-            io.observe(last);
-        });
-    }
+        const dialog = ensureDialog('dossier-modal', 'dialog-modal');
+        const status = getStatus(item);
+        const saved = isSaved(item.sigla);
+        const team = isTeamCompetition(item);
+        const eligPub = getEligibility(item, 'fund2', 'publica');
+        const eligPriv = getEligibility(item, 'fund2', 'particular');
+        const siteUrl = safeUrl(item.site_oficial);
 
-    // ─── Keyboard Shortcuts (/ focus search, Ctrl+Shift+A editorial panel) ──
-    function bindGlobalShortcuts() {
-        window.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-                e.preventDefault();
-                window.location.href = 'admin.html';
-                return;
-            }
-            if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-                const active = document.activeElement;
-                if (active && (/INPUT|TEXTAREA|SELECT/.test(active.tagName) || active.isContentEditable)) return;
-                const searchInput = document.querySelector('#search-bar, #timeline-search, #provas-search, #programas-search');
-                if (searchInput) {
+        const eventsHtml = (item.eventos || []).length
+            ? (item.eventos || []).map((ev) => {
+                const start = formatDateBR(ev['data-i'] || ev.data);
+                const end = ev['data-f'] ? ` até ${formatDateBR(ev['data-f'])}` : '';
+                return `
+                    <div class="info-cell" style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3);flex-wrap:wrap;">
+                        <div>
+                            <span class="badge badge--cobalt">${escapeHtml(ev.tipo || 'Evento')}</span>
+                            <div style="font-weight:700;margin-top:6px;">${escapeHtml(ev.descricao || item.nome)}</div>
+                        </div>
+                        <div class="tabular-nums" style="font-size:var(--text-sm);font-weight:700;color:var(--primary);">${escapeHtml(start)}${escapeHtml(end)}</div>
+                    </div>
+                `;
+            }).join('')
+            : '<p class="muted">Datas ainda não publicadas. Consulte o site oficial.</p>';
+
+        const premiosHtml = (item.premiacoes_fases || []).length
+            ? (item.premiacoes_fases || []).map((fase) => `
+                <div class="card" style="padding:var(--space-4);">
+                    <div class="muted" style="font-size:var(--text-xs);font-weight:700;">${escapeHtml(fase.etapa || '')}</div>
+                    <h3 style="font-size:var(--text-base);margin:4px 0 8px;">${escapeHtml(fase.titulo || '')}</h3>
+                    <ul style="padding-left:18px;font-size:var(--text-sm);display:flex;flex-direction:column;gap:4px;">
+                        ${(fase.premios || []).map((p) => `<li>${escapeHtml(p)}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('')
+            : (item.premiacoes_resumo || []).map((p) => `<div class="info-cell">${escapeHtml(p)}</div>`).join('');
+
+        const materialsHtml = (item.materiais_estudo || []).map((m) => {
+            const href = safeUrl(m.url);
+            return `
+                <a class="link-row" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+                    <span>${escapeHtml(m.titulo || m.url)}</span>
+                    ${icon('external', 'icon--sm')}
+                </a>
+            `;
+        }).join('') || '<p class="muted">Nenhum material cadastrado ainda.</p>';
+
+        dialog.innerHTML = `
+            <div class="dialog__header">
+                <div>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
+                        <h2 style="font-size:var(--text-2xl);">${escapeHtml(item.sigla)}</h2>
+                        <span class="badge badge--${escapeHtml(status.tone)}">${escapeHtml(status.label)}</span>
+                        <span class="badge badge--neutral">${team ? `${icon('users', 'icon--sm')} Em equipe` : `${icon('user', 'icon--sm')} Individual`}</span>
+                    </div>
+                    <p class="muted" style="font-size:var(--text-sm);">${escapeHtml(item.nome)}</p>
+                </div>
+                <button type="button" class="icon-btn" data-dialog-close aria-label="Fechar detalhes">${icon('close')}</button>
+            </div>
+            <div class="dialog__body">
+                <div class="tabs" role="tablist" aria-label="Seções de ${escapeHtml(item.sigla)}">
+                    <button type="button" class="tab" role="tab" id="tab-visao" aria-selected="true" aria-controls="panel-visao" tabindex="0">Visão Geral</button>
+                    <button type="button" class="tab" role="tab" id="tab-datas" aria-selected="false" aria-controls="panel-datas" tabindex="-1">Datas e Fases</button>
+                    <button type="button" class="tab" role="tab" id="tab-premios" aria-selected="false" aria-controls="panel-premios" tabindex="-1">Prêmios e Bolsas</button>
+                    <button type="button" class="tab" role="tab" id="tab-provas" aria-selected="false" aria-controls="panel-provas" tabindex="-1">Provas Anteriores</button>
+                </div>
+
+                <div class="tabpanel" role="tabpanel" id="panel-visao" aria-labelledby="tab-visao" style="display:flex;flex-direction:column;gap:var(--space-4);">
+                    <p style="font-size:var(--text-sm);line-height:1.6;">${escapeHtml(item.descricao || '')}</p>
+                    <div class="info-grid">
+                        <div class="info-cell">
+                            <div class="info-cell__label">Modalidade</div>
+                            <div class="info-cell__value">${escapeHtml(item.modalidade || 'Consulte edital')}</div>
+                        </div>
+                        <div class="info-cell">
+                            <div class="info-cell__label">Níveis escolares</div>
+                            <div class="info-cell__value">${escapeHtml((item.nivel_escolar || []).join(' · ') || 'Consulte edital')}</div>
+                        </div>
+                        <div class="info-cell">
+                            <div class="info-cell__label">Inscrição</div>
+                            <div class="info-cell__value">${escapeHtml(item.como_funciona?.inscricao || 'Consulte o site oficial')}</div>
+                        </div>
+                        <div class="info-cell">
+                            <div class="info-cell__label">Formato</div>
+                            <div class="info-cell__value">${escapeHtml(item.como_funciona?.formato || 'Consulte o site oficial')}</div>
+                        </div>
+                    </div>
+                    <div class="alert-box alert-box--amber">
+                        ${icon('alert')}
+                        <div>
+                            <strong>Escola pública vs. particular:</strong><br>
+                            <span><strong>Pública:</strong> ${escapeHtml(eligPub.feeNote)}</span><br>
+                            <span><strong>Particular:</strong> ${escapeHtml(eligPriv.feeNote)}</span>
+                            ${eligPriv.stipendNote ? `<br><span style="display:inline-block;margin-top:4px;">${escapeHtml(eligPriv.stipendNote)}</span>` : ''}
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom:var(--space-2);">Como pedir à minha escola</h3>
+                        <ol class="steps-list">
+                            <li class="steps-list__item"><span class="steps-list__num">1</span><span>Salve a ${escapeHtml(item.sigla)} na sua <strong>Minha Rota</strong> para juntar datas e link oficial.</span></li>
+                            <li class="steps-list__item"><span class="steps-list__num">2</span><span>Mostre a folha A4 ou envie a mensagem pronta no WhatsApp para o(a) professor(a) da matéria ou coordenação.</span></li>
+                            <li class="steps-list__item"><span class="steps-list__num">3</span><span>A escola confere o prazo oficial e confirma a inscrição (ou avisa se você pode se inscrever por conta própria).</span></li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="tabpanel" role="tabpanel" id="panel-datas" aria-labelledby="tab-datas" hidden style="display:flex;flex-direction:column;gap:var(--space-3);">
+                    <div class="alert-box alert-box--cobalt">
+                        ${icon('info')}
+                        <span>As datas de 2026 servem como referência para planejamento. Confirme sempre o edital atualizado no site oficial.</span>
+                    </div>
+                    ${eventsHtml}
+                </div>
+
+                <div class="tabpanel" role="tabpanel" id="panel-premios" aria-labelledby="tab-premios" hidden style="display:flex;flex-direction:column;gap:var(--space-3);">
+                    ${item.incentivo ? `<div class="alert-box alert-box--emerald">${icon('trophy')}<span>${escapeHtml(item.incentivo)}</span></div>` : ''}
+                    ${premiosHtml}
+                </div>
+
+                <div class="tabpanel" role="tabpanel" id="panel-provas" aria-labelledby="tab-provas" hidden style="display:flex;flex-direction:column;gap:var(--space-2);">
+                    <p class="muted" style="font-size:var(--text-sm);">Links oficiais e materiais gratuitos para estudar:</p>
+                    ${materialsHtml}
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);padding-top:var(--space-3);border-top:1px solid var(--border);">
+                    <button type="button" class="btn ${saved ? 'btn--secondary' : 'btn--primary'}" data-dossier-save>
+                        ${icon(saved ? 'bookmark-filled' : 'bookmark', 'icon--sm')}
+                        <span>${saved ? 'Salva na Minha Rota' : 'Salvar na Minha Rota'}</span>
+                    </button>
+                    <button type="button" class="btn btn--secondary" data-dossier-ics>
+                        ${icon('download', 'icon--sm')} Baixar datas (.ics)
+                    </button>
+                    <button type="button" class="btn btn--whatsapp" data-dossier-wa>
+                        ${icon('whatsapp', 'icon--sm')} Mandar para professor
+                    </button>
+                    ${siteUrl !== '#' ? `
+                        <a class="btn btn--ghost" href="${escapeHtml(siteUrl)}" target="_blank" rel="noopener noreferrer">
+                            Site oficial ${icon('external', 'icon--sm')}
+                        </a>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+
+        // ARIA Tabs wiring + ArrowLeft/ArrowRight
+        const tabs = Array.from(dialog.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(dialog.querySelectorAll('[role="tabpanel"]'));
+        const activateTab = (targetTab) => {
+            tabs.forEach((tab, idx) => {
+                const selected = tab === targetTab;
+                tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+                tab.tabIndex = selected ? 0 : -1;
+                if (panels[idx]) panels[idx].hidden = !selected;
+            });
+            targetTab.focus();
+        };
+        tabs.forEach((tab, idx) => {
+            tab.addEventListener('click', () => activateTab(tab));
+            tab.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
                     e.preventDefault();
-                    searchInput.focus();
+                    activateTab(tabs[(idx + 1) % tabs.length]);
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    activateTab(tabs[(idx - 1 + tabs.length) % tabs.length]);
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    activateTab(tabs[0]);
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    activateTab(tabs[tabs.length - 1]);
                 }
-            }
+            });
         });
+
+        dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
+        dialog.querySelector('[data-dossier-save]')?.addEventListener('click', (e) => {
+            const nowSaved = toggleRota(item.sigla);
+            const btn = e.currentTarget;
+            btn.className = `btn ${nowSaved ? 'btn--secondary' : 'btn--primary'}`;
+            btn.innerHTML = `${icon(nowSaved ? 'bookmark-filled' : 'bookmark', 'icon--sm')}<span>${nowSaved ? 'Salva na Minha Rota' : 'Salvar na Minha Rota'}</span>`;
+        });
+        dialog.querySelector('[data-dossier-ics]')?.addEventListener('click', () => downloadIcs([item], `${normalize(item.sigla)}-datas.ics`));
+        dialog.querySelector('[data-dossier-wa]')?.addEventListener('click', () => openWhatsAppModal([item.sigla]));
+
+        if (!dialog.open) dialog.showModal();
     }
 
-    function boot() {
-        injectSvgSprite();
-        loadProgressivePolyfills();
-        applyColorSchemeMeta(getStoredTheme() || 'light dark');
-        mountHeader();
-        mountFooterAndLicense();
-        ensureRouteDrawer();
-        initScrollFadeObservers();
-        bindGlobalShortcuts();
+    // ─── WhatsApp Message Builder Modal ──────────────────────────────────────
+    function buildWhatsAppText(items, audience) {
+        const list = items.filter(Boolean);
+        const bulletLines = list.map((item) => {
+            const site = safeUrl(item.site_oficial);
+            const link = site !== '#' ? ` (${site})` : '';
+            return `• ${item.sigla} — ${item.nome}${link}`;
+        }).join('\n');
+
+        if (audience === 'familia') {
+            return `Oi, mãe/pai! Quero participar destas olimpíadas científicas neste ano:\n\n${bulletLines}\n\nOrganizei as datas no Calendário Olímpico (gratuito e sem anúncios). Podemos ver juntos com a escola?`;
+        }
+        if (audience === 'turma') {
+            return `Pessoal, bora montar nossa lista de olimpíadas científicas deste ano?\n\n${bulletLines}\n\nDá para salvar as datas no celular e acompanhar tudo pelo Calendário Olímpico.`;
+        }
+        return `Olá, professor(a)! Gostaria de pedir ajuda para verificar a inscrição da nossa escola nestas olimpíadas científicas:\n\n${bulletLines}\n\nPosso levar uma folha A4 com as datas de referência e os links oficiais. Muito obrigado(a)!`;
     }
 
-    window.CalendarioShell = {
+    function openWhatsAppModal(siglas) {
+        const items = (Array.isArray(siglas) && siglas.length ? siglas : getRota())
+            .map(findItem)
+            .filter(Boolean);
+        const dialog = ensureDialog('wa-modal', 'dialog-modal dialog-modal--sm');
+        let audience = 'professor';
+
+        const render = () => {
+            const text = items.length
+                ? buildWhatsAppText(items, audience)
+                : 'Olá, professor(a)! Gostaria de conversar sobre a participação da nossa escola em olimpíadas científicas neste ano.';
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+            dialog.innerHTML = `
+                <div class="dialog__header">
+                    <div>
+                        <h2 style="font-size:var(--text-xl);">Mandar no WhatsApp</h2>
+                        <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Edite o texto como preferir antes de enviar.</p>
+                    </div>
+                    <button type="button" class="icon-btn" data-dialog-close aria-label="Fechar">${icon('close')}</button>
+                </div>
+                <div class="dialog__body">
+                    <div class="segmented" role="group" aria-label="Escolher destinatário" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);">
+                        <button type="button" class="segmented__btn" data-wa-aud="professor" aria-pressed="${audience === 'professor'}">Professor(a)</button>
+                        <button type="button" class="segmented__btn" data-wa-aud="familia" aria-pressed="${audience === 'familia'}">Mãe/Pai</button>
+                        <button type="button" class="segmented__btn" data-wa-aud="turma" aria-pressed="${audience === 'turma'}">Grupo da turma</button>
+                    </div>
+                    <label class="sr-only" for="wa-textarea">Mensagem pronta para WhatsApp</label>
+                    <textarea id="wa-textarea" class="textarea-field">${escapeHtml(text)}</textarea>
+                    <div id="wa-feedback" class="muted" style="font-size:var(--text-xs);" aria-live="polite"></div>
+                    <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+                        <a id="wa-send-link" class="btn btn--whatsapp btn--block" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">
+                            ${icon('whatsapp', 'icon--sm')} Abrir no WhatsApp
+                        </a>
+                        <button type="button" class="btn btn--secondary btn--block" data-wa-copy>
+                            ${icon('check', 'icon--sm')} Copiar texto
+                        </button>
+                        <button type="button" class="btn btn--ghost btn--sm btn--block" data-wa-ics-help>
+                            ${icon('help', 'icon--sm')} Como abrir as datas (.ics) no celular?
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const textarea = dialog.querySelector('#wa-textarea');
+            const sendLink = dialog.querySelector('#wa-send-link');
+            const feedback = dialog.querySelector('#wa-feedback');
+
+            textarea?.addEventListener('input', () => {
+                if (sendLink) sendLink.href = `https://wa.me/?text=${encodeURIComponent(textarea.value)}`;
+            });
+
+            dialog.querySelectorAll('[data-wa-aud]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    audience = btn.dataset.waAud;
+                    render();
+                    dialog.querySelector(`[data-wa-aud="${audience}"]`)?.focus();
+                });
+            });
+
+            dialog.querySelector('[data-wa-copy]')?.addEventListener('click', async () => {
+                const value = textarea ? textarea.value : text;
+                try {
+                    await navigator.clipboard.writeText(value);
+                    if (feedback) feedback.textContent = 'Texto copiado! Agora é só colar no WhatsApp.';
+                    toast('Texto copiado!');
+                } catch (_err) {
+                    if (textarea) {
+                        textarea.select();
+                        document.execCommand('copy');
+                    }
+                    if (feedback) feedback.textContent = 'Texto selecionado. Copie e cole no WhatsApp.';
+                }
+            });
+
+            dialog.querySelector('[data-wa-ics-help]')?.addEventListener('click', openIcsHelper);
+            dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
+        };
+
+        render();
+        if (!dialog.open) dialog.showModal();
+    }
+
+    // ─── ICS Helper Modal ────────────────────────────────────────────────────
+    function openIcsHelper() {
+        const dialog = ensureDialog('ics-help-modal', 'dialog-modal dialog-modal--sm');
+        dialog.innerHTML = `
+            <div class="dialog__header">
+                <div>
+                    <h2 style="font-size:var(--text-xl);">Como abrir as datas (.ics) no celular</h2>
+                    <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">É rápido e funciona na maioria dos aparelhos.</p>
+                </div>
+                <button type="button" class="icon-btn" data-dialog-close aria-label="Fechar">${icon('close')}</button>
+            </div>
+            <div class="dialog__body">
+                <ol class="steps-list">
+                    <li class="steps-list__item"><span class="steps-list__num">1</span><div><strong>Android:</strong> baixe o arquivo, toque na notificação do download e escolha <em>Google Agenda</em>. Depois toque em <strong>Adicionar tudo</strong>.</div></li>
+                    <li class="steps-list__item"><span class="steps-list__num">2</span><div><strong>iPhone (iOS):</strong> toque no arquivo baixado em <em>Arquivos</em> ou no Safari e confirme em <strong>Adicionar ao Calendário</strong>.</div></li>
+                    <li class="steps-list__item"><span class="steps-list__num">3</span><div><strong>Computador:</strong> no <em>Google Agenda</em>, clique na engrenagem → <strong>Configurações → Importar e exportar</strong> e selecione o arquivo <code>.ics</code>.</div></li>
+                </ol>
+                <div class="alert-box alert-box--cobalt">
+                    ${icon('info')}
+                    <span>Dica: sempre confira o edital oficial perto da data, pois as organizações podem ajustar prazos.</span>
+                </div>
+                <button type="button" class="btn btn--primary btn--block" data-dialog-close>Entendi</button>
+            </div>
+        `;
+        dialog.querySelectorAll('[data-dialog-close]').forEach((btn) => btn.addEventListener('click', () => dialog.close()));
+        if (!dialog.open) dialog.showModal();
+    }
+
+    // ─── Compare Modal (up to 3 items) ───────────────────────────────────────
+    function openCompareModal() {
+        const list = getCompare().map(findItem).filter(Boolean);
+        if (!list.length) {
+            toast('Selecione até 3 olimpíadas para comparar.');
+            return;
+        }
+        const dialog = ensureDialog('compare-modal', 'dialog-modal');
+
+        const rows = [
+            { label: 'Ano / Situação', fn: (it) => getStatus(it).label },
+            { label: 'Tipo / Matéria', fn: (it) => (it.materias || []).join(', ') || 'Geral' },
+            { label: 'Individual ou Equipe', fn: (it) => (isTeamCompetition(it) ? 'Em equipe' : 'Individual') },
+            { label: 'Custo (pública / particular)', fn: (it) => it.como_funciona?.custo || 'Consulte edital oficial' },
+            { label: 'Como se inscrever', fn: (it) => it.como_funciona?.inscricao || 'Consulte site oficial' },
+            { label: 'Bolsa / Vaga', fn: (it) => (it.premiacoes_resumo || []).slice(0, 2).join(' · ') || 'Medalhas e certificados' }
+        ];
+
+        dialog.innerHTML = `
+            <div class="dialog__header">
+                <div>
+                    <h2 style="font-size:var(--text-xl);">Comparar olimpíadas (${list.length})</h2>
+                    <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Veja lado a lado para escolher sua rota.</p>
+                </div>
+                <button type="button" class="icon-btn" data-dialog-close aria-label="Fechar comparação">${icon('close')}</button>
+            </div>
+            <div class="dialog__body">
+                <div class="table-scroll">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Critério</th>
+                                ${list.map((it) => `<th>${escapeHtml(it.sigla)}</th>`).join('')}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rows.map((r) => `
+                                <tr>
+                                    <th>${escapeHtml(r.label)}</th>
+                                    ${list.map((it) => `<td>${escapeHtml(r.fn(it))}</td>`).join('')}
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-2);">
+                    <button type="button" class="btn btn--secondary" data-compare-clear-modal>Limpar seleção</button>
+                    <button type="button" class="btn btn--primary" data-dialog-close>Fechar</button>
+                </div>
+            </div>
+        `;
+
+        dialog.querySelectorAll('[data-dialog-close]').forEach((btn) => btn.addEventListener('click', () => dialog.close()));
+        dialog.querySelector('[data-compare-clear-modal]')?.addEventListener('click', () => {
+            clearCompare();
+            dialog.close();
+        });
+        if (!dialog.open) dialog.showModal();
+    }
+
+    function wipeAll() {
+        Object.values(KEYS).forEach((k) => {
+            try { window.localStorage.removeItem(k); } catch (_err) { /* ignore */ }
+        });
+        applyTheme('system');
+        updateRotaBadges();
+        renderCompareTray();
+        if (document.getElementById('route-drawer')?.open) {
+            renderRouteDrawerContent();
+        }
+        document.dispatchEvent(new CustomEvent('co:rota-change', { detail: { rota: [], count: 0 } }));
+        document.dispatchEvent(new CustomEvent('co:compare-change', { detail: { compare: [] } }));
+        document.dispatchEvent(new CustomEvent('co:progress-change', { detail: { key: '', done: false, progress: {} } }));
+    }
+
+    // ─── Public API ──────────────────────────────────────────────────────────
+    window.Shell = {
+        icon,
         escapeHtml,
-        getDisciplineMeta,
-        parseIsoDate,
-        todayLocal,
-        formatDateBr,
-        formatRangeBr,
-        getOlympiadStatus,
-        derivePerks,
-        MONTHS_PT,
-        MONTHS_FULL,
-        getFavorites,
-        setFavorites,
-        toggleFavorite,
-        getStudiedSet,
-        toggleStudiedItem,
-        getStudentProfile,
-        saveStudentProfile,
-        exportOlimpiadasIcs,
+        safeUrl,
+        normalize,
+        getData,
+        getPrograms,
+        findItem,
+        getTheme,
+        setTheme,
+        getRota,
+        toggleRota,
+        removeRota,
+        isSaved,
+        getCompare,
+        toggleCompare,
+        clearCompare,
+        wipeAll,
+        getProgress,
+        toggleStudyItem,
+        getStatus,
+        getEligibility,
+        isTeamCompetition,
+        formatDateBR,
+        buildIcs,
+        downloadIcs,
+        renderChrome,
         openRouteDrawer,
-        openDialog,
-        closeDialog,
-        bindDialogAccessibility,
-        toast,
-        setThemePreference,
-        getThemePreference: () => getStoredTheme() || 'system',
-        getResolvedScheme,
-        initScrollFadeObservers
+        openDossier,
+        openWhatsAppModal,
+        openIcsHelper,
+        openCompareModal,
+        printCoordinatorLetter,
+        toast
     };
 
+    // Apply theme immediately to reduce flash
+    applyTheme(getTheme());
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot);
+        document.addEventListener('DOMContentLoaded', () => {
+            renderChrome(detectActivePage());
+        });
     } else {
-        boot();
+        renderChrome(detectActivePage());
     }
 })();

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
+    <title>Página não encontrada — Calendário Olímpico</title>
+    <meta name="description" content="Não encontramos essa página ou prova. Busque uma olimpíada ou volte para Explorar, Datas 2027 ou Provas anteriores.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .recovery-wrap {
+            max-width: 720px;
+            margin: var(--space-6) auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-5);
+        }
+        .recovery-search {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            margin-top: var(--space-3);
+        }
+        .recovery-search .search-field {
+            flex: 1 1 260px;
+        }
+        .recovery-links {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--space-3);
+        }
+        @media (max-width: 680px) {
+            .recovery-links {
+                grid-template-columns: 1fr;
+            }
+        }
+        .recovery-btn {
+            min-height: 60px;
+            white-space: normal;
+            text-align: center;
+        }
+    </style>
+</head>
+<body data-page="404">
+    <header id="navbar"></header>
+
+    <main id="main-content" tabindex="-1">
+        <div class="container">
+            <div class="recovery-wrap">
+                <section class="hero-bento hero-bento--single" style="margin-bottom:0;" aria-labelledby="not-found-title">
+                    <div>
+                        <div class="hero-bento__eyebrow">
+                            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+                            <span>Erro 404 · Caminho não encontrado</span>
+                        </div>
+                        <h1 id="not-found-title" class="hero-bento__title">Ops! Não encontramos essa página ou prova</h1>
+                        <p class="hero-bento__desc">
+                            O link pode ter mudado de endereço ou sido digitado errado. Busque uma olimpíada pelo nome ou escolha um dos atalhos abaixo.
+                        </p>
+
+                        <form class="recovery-search" action="index.html" method="get" role="search">
+                            <div class="search-field">
+                                <svg class="icon search-field__icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+                                <label for="not-found-q" class="sr-only">Buscar olimpíada</label>
+                                <input type="search" id="not-found-q" name="q" class="search-field__input" placeholder="Buscar prova (ex: OBMEP, OBI, OBA)..." autocomplete="off">
+                            </div>
+                            <button type="submit" class="btn btn--primary">Buscar prova</button>
+                        </form>
+                    </div>
+                </section>
+
+                <nav class="recovery-links" aria-label="Atalhos para continuar navegando">
+                    <a href="index.html" class="btn btn--primary recovery-btn">
+                        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+                        <span>Voltar para Explorar</span>
+                    </a>
+                    <a href="calendario.html" class="btn btn--secondary recovery-btn">
+                        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg>
+                        <span>Ver Datas 2027</span>
+                    </a>
+                    <a href="provas.html" class="btn btn--secondary recovery-btn">
+                        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg>
+                        <span>Provas anteriores</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+
+    <script src="dados.js" defer></script>
+    <script src="shared-shell.js" defer></script>
+</body>
+</html>

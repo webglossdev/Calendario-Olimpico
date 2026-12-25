@@ -1,237 +1,262 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description"
-        content="Privacidade, LGPD e Controles do Estudante no Calendário Olímpico — Exportação, opt-out de telemetria e limpeza de dados locais.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;document.documentElement.dataset.theme=t;document.documentElement.dataset.themeResolved=t;document.documentElement.style.colorScheme=t;}}catch(_){}</script>
-    <title>Privacidade &amp; Controles LGPD — Calendário Olímpico</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315212C'/%3E%3Crect x='7' y='7' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='18' y='7' width='7' height='7' rx='2' fill='%23C0391D'/%3E%3Crect x='7' y='18' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='18' y='18' width='7' height='7' rx='2' fill='%23fff'/%3E%3C/svg%3E">
-    <link rel="canonical" href="https://calendarioolimpico.com.br/privacidade.html">
+    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
+    <title>Privacidade e Aparência — Calendário Olímpico</title>
+    <meta name="description" content="Zero anúncios, zero rastreamento. Escolha o tema claro ou escuro e gerencie os dados salvos apenas no seu aparelho.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .privacy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        @media (max-width: 767px) {
+            .privacy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .privacy-card {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+        .privacy-card__icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: var(--primary-soft);
+            color: var(--on-primary-soft);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--space-3);
+            margin-top: var(--space-3);
+        }
+        @media (max-width: 600px) {
+            .theme-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        .theme-option {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            min-height: 56px;
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-low);
+            color: var(--text);
+            font-family: var(--font-display);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            text-align: left;
+            transition: border-color var(--transition-fast), background-color var(--transition-fast);
+        }
+        .theme-option:hover {
+            border-color: var(--border-strong);
+        }
+        .theme-option[aria-pressed="true"] {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            color: var(--on-primary-soft);
+        }
+        .theme-option__sub {
+            display: block;
+            font-family: var(--font-body);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+        .data-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+            margin-top: var(--space-4);
+        }
+    </style>
 </head>
-
 <body data-page="privacidade">
-    <a class="skip-link" href="#main-content">Pular para os controles de privacidade</a>
-
     <header id="navbar"></header>
 
-    <section class="page-header" aria-labelledby="privacy-title">
-        <div class="wrap">
-            <p class="hero-eyebrow">
-                <span class="live-dot" aria-hidden="true"></span>
-                <span>Lei Geral de Proteção de Dados · Lei nº 13.709/2018</span>
-            </p>
-            <h1 id="privacy-title" class="page-header__title">Privacidade por padrão para quem estuda.</h1>
-            <p class="page-header__lede">
-                Gerencie suas preferências locais, desative ou exporte métricas deste navegador a qualquer instante e consulte nossa documentação técnica em Visual Law.
-            </p>
-        </div>
-    </section>
-
-    <main id="main-content" class="wrap privacy-layout" tabindex="-1">
-        <aside class="privacy-toc" aria-label="Índice do documento">
-            <strong style="font-size:var(--text-micro);letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-subtle);">Sumário</strong>
-            <a href="#trust-controls-title">01 · Seus Controles Locais</a>
-            <a href="#visual-law-title">02 · Resumo Visual (Visual Law)</a>
-            <a href="#pipeline-title">03 · Pipeline na Borda (&lt;2ms)</a>
-            <a href="#legal-notice-title">04 · Nota Técnica e Base Legal</a>
-        </aside>
-
-        <div>
-            <!-- Live Self-Service Student Trust Controls -->
-            <div class="bezel-outer trust-bezel">
-                <section class="bezel-inner trust-controls-card" aria-labelledby="trust-controls-title">
-                    <div>
-                        <h2 id="trust-controls-title" style="font-size:var(--text-h2);">Central de Controle e Transparência</h2>
-                        <p class="muted-copy">Ajustes salvos diretamente no seu navegador sem cadastro nem servidor.</p>
+    <main id="main-content" tabindex="-1">
+        <div class="container">
+            <!-- Calm White Hero Bento -->
+            <section class="hero-bento hero-bento--single" aria-labelledby="privacidade-title">
+                <div>
+                    <div class="hero-bento__eyebrow">
+                        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>
+                        <span>Transparência e segurança</span>
                     </div>
-
-                <!-- 3-State Color Scheme Radio -->
-                <div class="control-row">
-                    <div>
-                        <strong>Aparência e Tema de Cores</strong>
-                        <p class="muted-copy">Escolha o padrão do sistema operacional ou force modo claro/escuro.</p>
-                    </div>
-                    <div class="radio-pills" role="radiogroup" aria-label="Preferência de tema de cor">
-                        <label class="radio-pill">
-                            <input type="radio" name="co-theme-choice" value="system">
-                            <span>Sistema</span>
-                        </label>
-                        <label class="radio-pill">
-                            <input type="radio" name="co-theme-choice" value="light">
-                            <span>Claro</span>
-                        </label>
-                        <label class="radio-pill">
-                            <input type="radio" name="co-theme-choice" value="dark">
-                            <span>Escuro</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Telemetry Opt-Out Control -->
-                <div class="control-row">
-                    <div>
-                        <strong>Telemetria Educacional Anonimizada</strong>
-                        <p class="muted-copy">Estatísticas anônimas (k &ge; 30) sobre tempo de leitura e classe de dispositivo.</p>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:var(--space-3);">
-                        <span id="telemetry-status-badge" class="badge-pill badge-pill--live">Ativa</span>
-                        <label class="radio-pill">
-                            <input type="checkbox" id="toggle-telemetry-optout">
-                            <span>Desativar telemetria neste navegador</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Local Data Export & Wipe -->
-                <div class="control-row">
-                    <div>
-                        <strong>Meus Dados Salvos Neste Dispositivo</strong>
-                        <p class="muted-copy" id="local-data-summary">Calculando dados salvos (Minha Rota, roteiros concluídos e perfil)…</p>
-                    </div>
-                    <div class="trust-actions">
-                        <button type="button" id="btn-export-user-data" class="btn btn--tinted btn--small">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg>
-                            <span>Exportar Meus Dados (.json)</span>
-                        </button>
-                        <button type="button" id="btn-open-wipe-dialog" class="btn btn--tinted btn--small btn--urgent-text">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-trash"/></svg>
-                            <span>Limpar Dados Locais</span>
-                        </button>
-                    </div>
-                </div>
-                </section>
-            </div>
-
-            <!-- Section 02: Visual Law -->
-            <section aria-labelledby="visual-law-title" style="margin-block-end:var(--space-6);">
-                <h2 id="visual-law-title" style="font-size:var(--text-h2);">02. Compromisso em Linguagem Simples (Visual Law)</h2>
-                <p class="muted-copy">O que o código do Calendário Olímpico recusa coletar por definição arquitetural:</p>
-
-                <div class="visual-law-grid">
-                    <article class="law-card stack-sm">
-                        <span class="badge-pill badge-pill--gold">Coleta Proibida</span>
-                        <h3>Zero Dados Civis</h3>
-                        <p class="muted-copy">Sem cadastro, nome, CPF, e-mail ou escola individual. Tudo funciona livremente sem login.</p>
-                    </article>
-
-                    <article class="law-card stack-sm">
-                        <span class="badge-pill badge-pill--gold">Descarte na Borda</span>
-                        <h3>IP Nunca Gravado</h3>
-                        <p class="muted-copy">O IP é lido apenas em memória volátil na borda (&lt;2ms) e descartado imediatamente antes de qualquer log.</p>
-                    </article>
-
-                    <article class="law-card stack-sm">
-                        <span class="badge-pill badge-pill--live">Ciência Aberta</span>
-                        <h3>Inclusão Digital</h3>
-                        <p class="muted-copy">Indicadores agregados de memória RAM e conexão ajudam a otimizar PDFs e desempenho para aparelhos simples.</p>
-                    </article>
-
-                    <article class="law-card stack-sm">
-                        <span class="badge-pill badge-pill--live">Proteção Territorial</span>
-                        <h3>Foco no Brasil &amp; Fronteiras</h3>
-                        <p class="muted-copy">A infraestrutura protege acesso nacional contra bots mantendo Passe de Fronteira gratuito por 7 dias.</p>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Section 03: Edge Architecture Pipeline -->
-            <section aria-labelledby="pipeline-title" class="stack-sm" style="margin-block-end:var(--space-6);">
-                <h2 id="pipeline-title" style="font-size:var(--text-h2);">03. Pipeline de Anonimização na Borda</h2>
-                <div class="visual-law-grid">
-                    <div class="pipeline-step stack-sm">
-                        <span class="badge-pill">ETAPA 01 · &lt; 2ms</span>
-                        <strong>Leitura Volátil de Região</strong>
-                        <p class="muted-copy">A Edge Function lê apenas UF/ASN em RAM e descarta o endereço IP original instantaneamente.</p>
-                    </div>
-                    <div class="pipeline-step stack-sm">
-                        <span class="badge-pill">ETAPA 02 · SHA-256</span>
-                        <strong>Pseudônimo Sem Vínculo Civil</strong>
-                        <p class="muted-copy">Gera um token local (ex: <code>estudante_a8f2c3</code>) impossível de reverter para sua identidade real.</p>
-                    </div>
-                    <div class="pipeline-step stack-sm">
-                        <span class="badge-pill">ETAPA 03 · K &ge; 30</span>
-                        <strong>Trava de k-Anonimato</strong>
-                        <p class="muted-copy">Recortes regionais só aparecem no painel estatístico quando somam 30 ou mais sessões distintas.</p>
+                    <h1 id="privacidade-title" class="hero-bento__title">Privacidade e Aparência</h1>
+                    <p class="hero-bento__desc" style="margin-bottom:var(--space-4);">
+                        O Calendário Olímpico foi feito para estudantes, professores e famílias usarem sem medo, sem pop-ups e sem precisar criar conta.
+                    </p>
+                    <div class="alert-box alert-box--emerald" role="note">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>
+                        <strong>Zero anúncios · Zero rastreamento · Sua lista fica só no seu aparelho.</strong>
                     </div>
                 </div>
             </section>
 
-            <!-- Section 04: Technical Legal Notice -->
-            <section class="legal-section" aria-labelledby="legal-notice-title">
-                <h2 id="legal-notice-title" style="font-size:var(--text-h2);">04. Nota Técnica e Jurídica de Conformidade LGPD</h2>
-                <p class="muted-copy">
-                    Em atenção especial ao Art. 14 da LGPD (proteção integral de crianças e adolescentes), o Calendário Olímpico opera sob privacidade por padrão, sem perfis comerciais e sem anúncios.
+            <!-- Theme Selector Card -->
+            <section class="card" aria-labelledby="theme-section-title" style="margin-bottom:var(--space-6);">
+                <h2 id="theme-section-title">Aparência do site</h2>
+                <p class="muted" style="font-size:var(--text-sm);margin-top:4px;">
+                    Por padrão, o site segue o modo claro ou escuro configurado no seu celular ou computador. Você pode escolher outro modo quando quiser.
+                </p>
+                <div class="theme-options" role="group" aria-label="Escolher tema visual">
+                    <button type="button" class="theme-option" data-theme-choice="system" aria-pressed="true">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-monitor"></use></svg>
+                        <span>
+                            Sistema (padrão)
+                            <span class="theme-option__sub">Segue o aparelho</span>
+                        </span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme-choice="light" aria-pressed="false">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>
+                        <span>
+                            Claro
+                            <span class="theme-option__sub">Fundo claro e nítido</span>
+                        </span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme-choice="dark" aria-pressed="false">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>
+                        <span>
+                            Escuro
+                            <span class="theme-option__sub">Mais conforto à noite</span>
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Visual Law 4-Card Grid -->
+            <section aria-labelledby="law-title">
+                <h2 id="law-title" style="margin-bottom:var(--space-4);">Como cuidamos da sua privacidade</h2>
+                <div class="privacy-grid">
+                    <article class="card privacy-card">
+                        <div class="privacy-card__icon">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bookmark"></use></svg>
+                        </div>
+                        <h3>1. O que fica salvo no seu aparelho</h3>
+                        <p class="muted" style="font-size:var(--text-sm);line-height:1.55;">
+                            Guardamos apenas três preferências no armazenamento local do seu navegador: sua lista <strong>Minha Rota</strong>, as provas marcadas como concluídas e a escolha de tema (claro, escuro ou sistema). Nada disso é enviado para um servidor.
+                        </p>
+                    </article>
+
+                    <article class="card privacy-card">
+                        <div class="privacy-card__icon">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"></use></svg>
+                        </div>
+                        <h3>2. Por que não pedimos cadastro</h3>
+                        <p class="muted" style="font-size:var(--text-sm);line-height:1.55;">
+                            Não pedimos e-mail, senha, CPF, telefone nem nome da sua escola. Você pode explorar olimpíadas, baixar datas no formato <code>.ics</code> e compartilhar roteiros no WhatsApp imediatamente.
+                        </p>
+                    </article>
+
+                    <article class="card privacy-card">
+                        <div class="privacy-card__icon">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>
+                        </div>
+                        <h3>3. Segurança para menores de 14 anos (LGPD)</h3>
+                        <p class="muted" style="font-size:var(--text-sm);line-height:1.55;">
+                            Como o site é usado por crianças e adolescentes, não coletamos dados pessoais, não usamos cookies de publicidade e não exibimos anúncios. Ao abrir links oficiais externos ou o WhatsApp, valem as regras daquele serviço.
+                        </p>
+                    </article>
+
+                    <article class="card privacy-card">
+                        <div class="privacy-card__icon">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>
+                        </div>
+                        <h3>4. Código aberto (GNU AGPLv3)</h3>
+                        <p class="muted" style="font-size:var(--text-sm);line-height:1.55;">
+                            Este projeto é livre e aberto sob a licença <strong>GNU AGPLv3</strong>. O antigo painel <code>admin.html</code> foi aposentado por segurança: hoje, qualquer atualização de datas ou correção acontece por <em>Pull Requests</em> públicos no GitHub.
+                        </p>
+                        <div style="margin-top:auto;">
+                            <a class="link-row" href="https://github.com/webglossdev/calendario-olimpico" target="_blank" rel="noopener noreferrer">
+                                <span>Ver código e contribuir no GitHub</span>
+                                <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Local Data Controls -->
+            <section class="card" aria-labelledby="local-data-title">
+                <h2 id="local-data-title">Controles dos seus dados locais</h2>
+                <p class="muted" style="font-size:var(--text-sm);margin-top:4px;">
+                    Você tem controle total sobre o que está salvo neste navegador. Baixe uma cópia para guardar ou apague tudo quando quiser.
                 </p>
 
-                <div class="table-wrapper table-wrapper--responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th scope="col">Camada</th>
-                                <th scope="col">Indicadores</th>
-                                <th scope="col">Base Legal (LGPD)</th>
-                                <th scope="col">Visibilidade</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Segurança &amp; Fronteira</th>
-                                <td data-label="Indicadores">ASN da operadora, UF agregada, status de VPN e Passe de Fronteira</td>
-                                <td data-label="Base Legal">Art. 7º, IX e Art. 11, II, 'g' (Prevenção à fraude e proteção da infraestrutura)</td>
-                                <td data-label="Visibilidade">Restrito à auditoria; totais apenas agregados</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Pesquisa Educacional</th>
-                                <td data-label="Indicadores">Competições consultadas, tempo de leitura e classe de RAM/rede</td>
-                                <td data-label="Base Legal">Art. 7º, IV c/c Art. 12 (Pesquisa com dados anonimizados)</td>
-                                <td data-label="Visibilidade">Aberto sob trava matemática de k-anonimato (N &ge; 30)</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="info-grid" style="margin-top:var(--space-4);">
+                    <div class="info-cell">
+                        <div class="info-cell__label">Provas na Minha Rota</div>
+                        <div class="info-cell__value tabular-nums" id="data-rota-count">0 salvas</div>
+                    </div>
+                    <div class="info-cell">
+                        <div class="info-cell__label">Materiais marcados como feitos</div>
+                        <div class="info-cell__value tabular-nums" id="data-progress-count">0 concluídos</div>
+                    </div>
+                </div>
+
+                <div class="data-actions">
+                    <button type="button" class="btn btn--secondary" id="export-data-btn">
+                        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+                        <span>Baixar minha lista (.json)</span>
+                    </button>
+                    <button type="button" class="btn btn--danger" id="wipe-data-btn">
+                        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-trash"></use></svg>
+                        <span>Apagar meus dados salvos</span>
+                    </button>
                 </div>
             </section>
         </div>
     </main>
 
-    <footer class="site-footer"></footer>
-
-    <dialog id="clear-data-dialog" class="co-dialog co-dialog--compact" closedby="any" aria-labelledby="wipe-dialog-title">
-        <div class="co-dialog__surface">
-            <header class="co-dialog__header">
-                <div class="co-dialog__title-wrap">
-                    <span class="badge-pill badge-pill--gold">Ação Local Irreversível</span>
-                    <h2 id="wipe-dialog-title" class="co-dialog__title">Limpar dados salvos neste navegador?</h2>
-                </div>
-                <button type="button" class="btn-icon-close" data-close-wipe aria-label="Cancelar limpeza">
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-xmark"/></svg>
-                </button>
-            </header>
-            <div class="co-dialog__body">
-                <p class="muted-copy">
-                    Isso removerá sua <strong>Minha Rota Olímpica</strong>, o progresso marcado no acervo de provas, seu perfil de série/área e os registros locais de telemetria deste dispositivo. Você pode baixar uma cópia JSON antes de confirmar.
-                </p>
+    <!-- Native Confirmation Dialog -->
+    <dialog id="wipe-confirm-dialog" class="dialog-modal dialog-modal--sm" aria-labelledby="wipe-dialog-title">
+        <div class="dialog__header">
+            <div>
+                <h2 id="wipe-dialog-title" style="font-size:var(--text-xl);">Apagar dados salvos neste aparelho?</h2>
+                <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Essa ação não pode ser desfeita.</p>
             </div>
-            <footer class="co-dialog__footer">
-                <button type="button" class="btn btn--tinted" data-close-wipe>Cancelar</button>
-                <button type="button" id="btn-confirm-wipe-data" class="btn btn--urgent">Sim, limpar tudo agora</button>
-            </footer>
+            <button type="button" class="icon-btn" data-close-wipe aria-label="Fechar confirmação">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <div class="dialog__body">
+            <p style="font-size:var(--text-sm);line-height:1.55;">
+                Vamos remover sua <strong>Minha Rota</strong>, os <strong>materiais de estudo marcados</strong>, itens de comparação e sua preferência de tema salvos neste navegador.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-2);">
+                <button type="button" class="btn btn--secondary" data-close-wipe>Cancelar</button>
+                <button type="button" class="btn btn--danger" id="confirm-wipe-btn">
+                    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-trash"></use></svg>
+                    <span>Sim, apagar tudo</span>
+                </button>
+            </div>
         </div>
     </dialog>
 
-    <script src="dados.js"></script>
-    <script src="telemetry.js"></script>
-    <script src="security.js"></script>
-    <script src="shared-shell.js"></script>
-    <script src="privacidade.js"></script>
-</body>
+    <footer class="site-footer"></footer>
 
+    <script src="dados.js" defer></script>
+    <script src="shared-shell.js" defer></script>
+    <script src="privacidade.js" defer></script>
+</body>
 </html>

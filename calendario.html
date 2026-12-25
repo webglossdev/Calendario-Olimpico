@@ -1,110 +1,353 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description"
-        content="Agenda Nacional 2026/2027 — Cronograma mês a mês de inscrições, provas e premiações olímpicas com exportação .ics.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendário do Ano 2027 — Calendário Olímpico</title>
+    <meta name="description" content="Visualize mês a mês as datas de inscrição, provas e premiações das 46 olimpíadas científicas, feiras e maratonas brasileiras.">
     <meta name="color-scheme" content="light dark">
-    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.querySelector('meta[name="color-scheme"]').content=t;document.documentElement.dataset.theme=t;document.documentElement.dataset.themeResolved=t;document.documentElement.style.colorScheme=t;}}catch(_){}</script>
-    <title>Agenda Nacional 2026 — Calendário Olímpico</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315212C'/%3E%3Crect x='7' y='7' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='18' y='7' width='7' height='7' rx='2' fill='%23C0391D'/%3E%3Crect x='7' y='18' width='7' height='7' rx='2' fill='%23fff'/%3E%3Crect x='18' y='18' width='7' height='7' rx='2' fill='%23fff'/%3E%3C/svg%3E">
-    <link rel="canonical" href="https://calendarioolimpico.com.br/calendario.html">
+    <script>try{var t=localStorage.getItem('co-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .export-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-4);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-4);
+        }
+
+        .results-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-2) var(--space-4);
+            margin-bottom: var(--space-3);
+        }
+
+        .results-count {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .timeline-desktop__row {
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+        }
+
+        .timeline-desktop__row:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+
+        .timeline-desktop__label-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-2);
+            width: 100%;
+            min-height: var(--tap-min);
+            text-align: left;
+            color: var(--text);
+            font-family: var(--font-display);
+            font-size: var(--text-sm);
+            font-weight: 700;
+        }
+
+        .timeline-desktop__sigla {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .timeline-desktop__sub {
+            font-family: var(--font-body);
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 120px;
+        }
+
+        .timeline-bar-wrap {
+            position: relative;
+            width: 100%;
+            height: 10px;
+            display: block;
+        }
+
+        .timeline-bar-wrap .timeline-bar {
+            position: absolute;
+            top: 0;
+            height: 10px;
+            min-width: 6px;
+        }
+
+        .timeline-event-btn {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: var(--space-3);
+            width: 100%;
+            min-height: var(--tap-min);
+            text-align: left;
+            padding: var(--space-3) 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .timeline-event-btn:first-of-type {
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .timeline-event-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .timeline-event-sigla {
+            font-family: var(--font-display);
+            font-size: var(--text-sm);
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .timeline-event-desc {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .timeline-event-date {
+            font-size: var(--text-xs);
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .history-details {
+            margin-top: var(--space-6);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+        }
+
+        .history-details summary {
+            cursor: pointer;
+            font-family: var(--font-display);
+            font-size: var(--text-base);
+            font-weight: 700;
+            color: var(--text);
+            min-height: var(--tap-min);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            list-style: none;
+        }
+
+        .history-details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .history-details__body {
+            padding-top: var(--space-3);
+            border-top: 1px solid var(--border);
+            margin-top: var(--space-2);
+            color: var(--text-muted);
+            font-size: var(--text-sm);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .filter-selects {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--space-2);
+            width: 100%;
+        }
+
+        @media (max-width: 720px) {
+            .filter-selects {
+                grid-template-columns: 1fr;
+            }
+            .export-strip .btn {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
-
-<body data-page="calendario">
-    <a class="skip-link" href="#main-content">Pular para o cronograma</a>
-
+<body data-page="calendario" class="print-landscape">
     <header id="navbar"></header>
 
     <main id="main-content" tabindex="-1">
-        <section class="page-header" aria-labelledby="page-title">
-            <div class="wrap page-header__grid">
+        <div class="container">
+            <section class="hero-bento hero-bento--single" aria-labelledby="cal-title">
                 <div>
-                    <p class="hero-eyebrow">
-                        <span class="live-dot" aria-hidden="true"></span>
-                        <span>Cronograma Oficial Verificado</span>
+                    <p class="hero-bento__eyebrow">
+                        Ano letivo 2027 · Planejamento aberto
                     </p>
-                    <h1 id="page-title" class="page-header__title">Agenda Nacional de Prazos e Provas</h1>
-                    <p class="page-header__lede">
-                        Visualize os marcos ativos da reta final de 2026 e consulte o histórico completo por mês, com exportação iCalendar (.ics) para sua agenda.
+                    <h1 id="cal-title" class="hero-bento__title">
+                        Calendário do Ano 2027
+                    </h1>
+                    <p class="hero-bento__desc">
+                        Temporada 2027 · Planejamento aberto · Datas de 2026 como referência — confirme sempre no edital 2027.
                     </p>
                 </div>
+            </section>
 
-                <div class="page-header__actions">
-                    <button type="button" id="btn-export-route-header" class="btn btn--prominent">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-bookmark-fill"/></svg>
-                        <span>Exportar Minha Rota (.ics)</span>
-                    </button>
-                    <button type="button" id="btn-export-ics" class="btn btn--tinted">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg>
-                        <span>Exportar Filtrados (.ics)</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section class="season-radar" aria-label="Salto rápido por mês">
-            <div class="wrap">
-                <div class="month-bars scroll-fade-x" id="month-jump-bars"></div>
-            </div>
-        </section>
-
-        <section class="catalog-shell wrap">
-            <form class="command-bar" role="search" onsubmit="event.preventDefault();">
-                <div class="command-bar__row">
+            <section aria-label="Filtros do calendário" class="no-print">
+                <div class="filter-bar">
                     <div class="search-field">
-                        <label for="timeline-search" class="visually-hidden">Buscar na agenda</label>
-                        <svg class="icon icon--sm search-field__icon" aria-hidden="true"><use href="#i-search"/></svg>
-                        <input id="timeline-search" type="search" autocomplete="off" placeholder="Filtrar por olimpíada, fase ou matéria (OBR, ONIA, 2ª Fase…)">
-                        <kbd class="search-field__kbd">/</kbd>
+                        <span class="search-field__icon" id="cal-search-icon" aria-hidden="true"></span>
+                        <label for="cal-search" class="sr-only">Buscar competição no calendário</label>
+                        <input
+                            id="cal-search"
+                            class="search-field__input"
+                            type="search"
+                            autocomplete="off"
+                            placeholder="Buscar por nome, sigla ou área..."
+                        >
                     </div>
 
-                    <select id="timeline-type-select" class="control-select" aria-label="Tipo de evento">
-                        <option value="Todos">Todos os marcos</option>
-                        <option value="Inscrição">Inscrições</option>
-                        <option value="Prova">Provas</option>
-                        <option value="Premiação">Premiações</option>
-                    </select>
+                    <button type="button" class="chip" id="cal-only-free" aria-pressed="false">
+                        Só gratuitas
+                    </button>
 
-                    <select id="timeline-level-select" class="control-select" aria-label="Etapa escolar">
-                        <option value="Todas">Todas as etapas</option>
-                        <option value="Ensino Fundamental I">Fundamental I</option>
-                        <option value="Ensino Fundamental II">Fundamental II</option>
-                        <option value="Ensino Médio">Ensino Médio</option>
-                        <option value="Livre">Superior &amp; Livre</option>
-                    </select>
+                    <button type="button" class="chip" id="cal-only-rota" aria-pressed="false">
+                        <span id="cal-only-rota-label">Apenas Minha Rota (0)</span>
+                    </button>
                 </div>
 
-                <div class="results-meta-bar">
-                    <span id="timeline-summary" aria-live="polite">Sincronizando eventos…</span>
+                <div class="filter-bar">
+                    <div class="filter-selects">
+                        <label class="sr-only" for="cal-level">Filtrar por nível escolar</label>
+                        <select id="cal-level" class="select-field">
+                            <option value="todos">Nível: Todos</option>
+                            <option value="Ensino Fundamental I">Ensino Fundamental I</option>
+                            <option value="Ensino Fundamental II">Ensino Fundamental II</option>
+                            <option value="Ensino Médio">Ensino Médio</option>
+                            <option value="Livre">Livre</option>
+                        </select>
 
-                    <div class="quick-perks">
-                        <button type="button" id="btn-filter-saved-only" class="choice-chip" aria-pressed="false">Apenas Minha Rota</button>
-                        <button type="button" id="btn-reset-timeline" class="btn-plain" hidden>Limpar filtros</button>
+                        <label class="sr-only" for="cal-area">Filtrar por área</label>
+                        <select id="cal-area" class="select-field">
+                            <option value="todas">Área: Todas</option>
+                            <option value="Matemática">Matemática</option>
+                            <option value="Física">Física</option>
+                            <option value="Astronomia">Astronomia</option>
+                            <option value="Química">Química</option>
+                            <option value="Biologia">Biologia</option>
+                            <option value="Informática & IA">Informática &amp; IA</option>
+                            <option value="Robótica">Robótica</option>
+                            <option value="Humanas & Finanças">Humanas &amp; Finanças</option>
+                        </select>
+
+                        <label class="sr-only" for="cal-type">Filtrar por tipo</label>
+                        <select id="cal-type" class="select-field">
+                            <option value="todos">Tipo: Todos</option>
+                            <option value="olimpiada">Olimpíadas</option>
+                            <option value="feira">Feiras Científicas</option>
+                            <option value="maratona">Maratonas</option>
+                        </select>
                     </div>
                 </div>
-            </form>
+            </section>
 
-            <div id="timeline-content" class="timeline-layout"></div>
-        </section>
+            <section class="export-strip no-print" aria-label="Exportar e imprimir datas">
+                <button type="button" class="btn btn--primary" id="btn-google-cal">
+                    <span id="icon-google-cal" aria-hidden="true"></span>
+                    Adicionar ao Google Agenda
+                </button>
+                <button type="button" class="btn btn--secondary" id="btn-download-ics">
+                    <span id="icon-download-ics" aria-hidden="true"></span>
+                    Baixar .ics (filtradas)
+                </button>
+                <button type="button" class="btn btn--secondary" id="btn-print-cal">
+                    <span id="icon-print-cal" aria-hidden="true"></span>
+                    Imprimir A4
+                </button>
+                <button type="button" class="btn btn--ghost" id="btn-ics-help">
+                    Como abrir .ics?
+                </button>
+            </section>
+
+            <div class="timeline-legend" aria-label="Legenda das fases">
+                <span class="timeline-legend__item">
+                    <span class="legend-swatch legend-swatch--inscricao" aria-hidden="true"></span>
+                    Inscrição
+                </span>
+                <span class="timeline-legend__item">
+                    <span class="legend-swatch legend-swatch--prova" aria-hidden="true"></span>
+                    1ª / 2ª / 3ª Fase (Prova)
+                </span>
+                <span class="timeline-legend__item">
+                    <span class="legend-swatch legend-swatch--resultado" aria-hidden="true"></span>
+                    Resultado / Premiação
+                </span>
+            </div>
+
+            <div class="results-toolbar">
+                <p class="results-count" id="cal-results-count" aria-live="polite">
+                    Mostrando 46 de 46 competições e feiras
+                </p>
+                <button type="button" class="btn btn--ghost btn--sm no-print" id="cal-clear-filters" hidden>
+                    Limpar filtros
+                </button>
+            </div>
+
+            <div id="timeline-desktop" class="timeline-desktop" role="table" aria-label="Visão mensal do calendário 2027"></div>
+
+            <div id="timeline-mobile" class="timeline-mobile" aria-label="Visão mês a mês para celular"></div>
+
+            <div class="empty-state" id="cal-empty" hidden>
+                <h2 class="empty-state__title">Nenhuma data encontrada para esses filtros</h2>
+                <p class="empty-state__desc">
+                    Ajuste a busca, nível, área ou desative "Apenas Minha Rota" para visualizar todas as competições do ano.
+                </p>
+                <button type="button" class="btn btn--primary" id="cal-empty-clear">Limpar filtros</button>
+            </div>
+
+            <details class="history-details no-print">
+                <summary>
+                    <span>Histórico 2026 · Ciclo 2026 concluído</span>
+                    <span class="muted" aria-hidden="true">+</span>
+                </summary>
+                <div class="history-details__body">
+                    <p>
+                        O ciclo de provas de 2026 foi encerrado. As datas exibidas acima usam 2026 como referência de planejamento para a temporada 2027 enquanto os editais oficiais são publicados.
+                    </p>
+                    <p>
+                        Para estudar com edições anteriores, gabaritos e guias gratuitos, acesse a página de provas.
+                    </p>
+                    <div>
+                        <a class="btn btn--secondary" href="provas.html">Ir para Provas &amp; Guias</a>
+                    </div>
+                </div>
+            </details>
+        </div>
     </main>
 
     <footer class="site-footer"></footer>
 
-    <dialog id="event-modal" class="co-dialog co-dialog--compact" closedby="any" aria-labelledby="event-modal-title"></dialog>
-
     <script src="dados.js"></script>
-    <script src="telemetry.js"></script>
-    <script src="security.js"></script>
     <script src="shared-shell.js"></script>
     <script src="calendario.js"></script>
 </body>
-
 </html>

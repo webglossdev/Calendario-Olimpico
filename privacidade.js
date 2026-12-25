@@ -1,128 +1,131 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Calendário Olímpico — privacidade.js (Student Trust Controls & LGPD Hub)
-   Connects 3-state appearance radios, telemetry opt-out switch, JSON export,
-   and local storage wipe confirmation <dialog>.
+   Calendário Olímpico — Privacidade e Aparência
+   Vanilla JS · Zero Dependencies · Strict XSS Hygiene · GNU AGPLv3
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
     'use strict';
 
-    const Shell = window.CalendarioShell;
-    const Telemetry = window.CalendarioTelemetry;
+    const STORAGE_KEYS = ['co-rota', 'co-study-progress', 'co-theme', 'co-compare'];
 
-    function syncThemeRadios() {
-        const pref = Shell ? Shell.getThemePreference() : 'system';
-        document.querySelectorAll('input[name="co-theme-choice"]').forEach(radio => {
-            radio.checked = radio.value === pref;
+    function syncThemeButtons() {
+        const current = Shell.getTheme();
+        document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', btn.dataset.themeChoice === current ? 'true' : 'false');
         });
     }
 
-    function syncTelemetryControls() {
-        const cb = document.getElementById('toggle-telemetry-optout');
-        const badge = document.getElementById('telemetry-status-badge');
-        const optedOut = Telemetry && typeof Telemetry.isOptedOut === 'function'
-            ? Telemetry.isOptedOut()
-            : false;
+    function syncDataCounts() {
+        const rota = Shell.getRota();
+        const progress = Shell.getProgress();
+        const doneCount = Object.keys(progress || {}).length;
 
-        if (cb) cb.checked = optedOut;
-        if (badge) {
-            badge.textContent = optedOut ? 'Desativada neste navegador' : 'Ativa (Anonimizada)';
-            badge.className = optedOut ? 'badge-pill badge-pill--gold' : 'badge-pill badge-pill--live';
+        const rotaEl = document.getElementById('data-rota-count');
+        const progEl = document.getElementById('data-progress-count');
+        if (rotaEl) {
+            rotaEl.textContent = rota.length === 1 ? '1 salva' : `${rota.length} salvas`;
+        }
+        if (progEl) {
+            progEl.textContent = doneCount === 1 ? '1 concluído' : `${doneCount} concluídos`;
         }
     }
 
-    function updateLocalDataSummary() {
-        const el = document.getElementById('local-data-summary');
-        if (!el || !Shell) return;
+    function exportLocalData() {
+        const payload = {
+            exportado_em: new Date().toISOString(),
+            projeto: 'Calendário Olímpico',
+            'co-rota': Shell.getRota(),
+            'co-study-progress': Shell.getProgress(),
+            'co-theme': Shell.getTheme()
+        };
 
-        const favCount = Shell.getFavorites().length;
-        const studiedCount = Shell.getStudiedSet().size;
-        const eventCount = Telemetry ? Telemetry.getAllEvents().length : 0;
-        el.textContent = `${favCount} competição(ões) na Minha Rota · ${studiedCount} materiais estudados · ${eventCount} eventos locais`;
+        const json = JSON.stringify(payload, null, 2);
+        const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'calendario-olimpico-meus-dados.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        Shell.toast('Arquivo .json baixado com sua lista e progresso.');
     }
 
-    function wipeAllLocalStudentData() {
-        try {
-            const toDelete = [];
-            for (let i = 0; i < localStorage.length; i++) {
-                const key = localStorage.key(i);
-                if (key && (key.startsWith('calolimpico_') || key.startsWith('co_'))) {
-                    toDelete.push(key);
-                }
+    function wipeLocalData() {
+        if (typeof Shell.wipeAll === 'function') {
+            Shell.wipeAll();
+        } else {
+            try {
+                STORAGE_KEYS.forEach((key) => window.localStorage.removeItem(key));
+            } catch (_err) {
+                /* storage unavailable */
             }
-            toDelete.forEach(k => localStorage.removeItem(k));
-        } catch (_) {}
-
-        if (Shell) {
-            Shell.setFavorites([]);
-            Shell.saveStudentProfile({ nivel: 'Todas', interesse: 'Todas' });
-            Shell.toast('Dados locais apagados com sucesso.', 'success');
+            Shell.setTheme('system');
+            if (typeof Shell.clearCompare === 'function') {
+                Shell.clearCompare();
+            }
+            document.dispatchEvent(new CustomEvent('co:rota-change', { detail: { rota: [], count: 0 } }));
+            document.dispatchEvent(new CustomEvent('co:progress-change', { detail: { key: '', done: false, progress: {} } }));
         }
-        window.dispatchEvent(new CustomEvent('co:studied-changed', { detail: { keys: [] } }));
-        syncTelemetryControls();
-        updateLocalDataSummary();
+        syncThemeButtons();
+        syncDataCounts();
+
+        document.querySelectorAll('[data-rota-count]').forEach((el) => {
+            el.textContent = '0';
+        });
+        document.querySelectorAll('[data-rota-badge-text]').forEach((el) => {
+            el.textContent = 'Minha Rota (0)';
+        });
+
+        Shell.toast('Todos os dados salvos neste aparelho foram apagados.');
     }
 
-    function bindEvents() {
-        document.querySelectorAll('input[name="co-theme-choice"]').forEach(radio => {
-            radio.addEventListener('change', () => {
-                if (radio.checked && Shell) {
-                    Shell.setThemePreference(radio.value);
-                    Shell.toast(`Tema atualizado para ${radio.value === 'system' ? 'Sistema' : radio.value === 'dark' ? 'Escuro' : 'Claro'}.`, 'info');
-                }
+    function init() {
+        if (!window.Shell) return;
+
+        syncThemeButtons();
+        syncDataCounts();
+
+        document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const mode = btn.dataset.themeChoice || 'system';
+                Shell.setTheme(mode);
+                syncThemeButtons();
+                const labels = { system: 'Sistema (padrão)', light: 'Claro', dark: 'Escuro' };
+                Shell.toast(`Tema alterado para: ${labels[mode] || mode}.`);
             });
         });
 
-        window.addEventListener('co:theme-changed', syncThemeRadios);
+        document.getElementById('export-data-btn')?.addEventListener('click', exportLocalData);
 
-        const optOutCb = document.getElementById('toggle-telemetry-optout');
-        if (optOutCb) {
-            optOutCb.addEventListener('change', () => {
-                if (Telemetry && typeof Telemetry.setOptOut === 'function') {
-                    const next = Telemetry.setOptOut(optOutCb.checked);
-                    syncTelemetryControls();
-                    if (Shell) {
-                        Shell.toast(
-                            next ? 'Telemetria pausada neste navegador.' : 'Telemetria anonimizada reativada.',
-                            'info'
-                        );
-                    }
-                }
-            });
-        }
-
-        document.getElementById('btn-export-user-data')?.addEventListener('click', () => {
-            if (Telemetry && typeof Telemetry.exportStudentWorkspaceJson === 'function') {
-                Telemetry.exportStudentWorkspaceJson();
-                if (Shell) Shell.toast('Arquivo JSON com seus dados locais exportado.', 'success');
+        const dialog = document.getElementById('wipe-confirm-dialog');
+        document.getElementById('wipe-data-btn')?.addEventListener('click', () => {
+            if (dialog && typeof dialog.showModal === 'function') {
+                dialog.showModal();
             }
         });
 
-        const wipeDialog = document.getElementById('clear-data-dialog');
-        if (wipeDialog && Shell) {
-            Shell.bindDialogAccessibility(wipeDialog);
-            document.getElementById('btn-open-wipe-dialog')?.addEventListener('click', () => Shell.openDialog(wipeDialog));
-            wipeDialog.querySelectorAll('[data-close-wipe]').forEach(btn => {
-                btn.addEventListener('click', () => Shell.closeDialog(wipeDialog));
-            });
-            document.getElementById('btn-confirm-wipe-data')?.addEventListener('click', () => {
-                wipeAllLocalStudentData();
-                Shell.closeDialog(wipeDialog);
-            });
-        }
+        dialog?.querySelectorAll('[data-close-wipe]').forEach((btn) => {
+            btn.addEventListener('click', () => dialog.close());
+        });
 
-        window.addEventListener('co:favorites-changed', updateLocalDataSummary);
-    }
+        dialog?.addEventListener('click', (e) => {
+            if (e.target === dialog) dialog.close();
+        });
 
-    function bootPrivacidade() {
-        syncThemeRadios();
-        syncTelemetryControls();
-        updateLocalDataSummary();
-        bindEvents();
+        document.getElementById('confirm-wipe-btn')?.addEventListener('click', () => {
+            wipeLocalData();
+            dialog?.close();
+        });
+
+        document.addEventListener('co:theme-change', syncThemeButtons);
+        document.addEventListener('co:rota-change', syncDataCounts);
+        document.addEventListener('co:progress-change', syncDataCounts);
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', bootPrivacidade);
+        document.addEventListener('DOMContentLoaded', init);
     } else {
-        bootPrivacidade();
+        init();
     }
 })();

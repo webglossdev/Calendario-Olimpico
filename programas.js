@@ -1,213 +1,247 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Calendário Olímpico — programas.js (Eligibility Simulator & Programs Atlas)
-   Powers the 16 scientific incentives, scholarships, and olympic admissions.
+   Calendário Olímpico — Bolsas, Vagas e Programas Científicos
+   Vanilla JS · Zero Dependencies · Strict XSS Hygiene · GNU AGPLv3
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
     'use strict';
 
-    const Shell = window.CalendarioShell;
-    const rawPrograms = Array.isArray(window.PROGRAMAS_CIENTIFICOS_DATA)
-        ? window.PROGRAMAS_CIENTIFICOS_DATA
-        : [];
-
     const state = {
-        cat: 'Todas',
-        search: '',
-        simLevel: 'Todas',
-        simRede: 'Todas'
+        grade: 'todos',
+        school: 'publica'
     };
 
-    function matchesSimulator(p) {
-        const blob = `${p.publico || ''} ${p.categoria || ''} ${p.beneficio_destaque || ''} ${p.como_entrar || ''} ${p.o_que_faz || ''}`.toLowerCase();
-
-        let levelOk = true;
-        if (state.simLevel === 'fundamental') {
-            levelOk = /fundamental|6º|7º|8º|9º|poti|pic\b|educação básica|todos/.test(blob);
-        } else if (state.simLevel === 'medio') {
-            levelOk = /médio|2ª|3ª|ensino médio|técnico|educação básica/.test(blob);
-        } else if (state.simLevel === 'graduacao') {
-            levelOk = /concluint|graduação|vestibular|impa tech|ilum|picme|universit|vagas olímpicas/.test(blob);
+    const GROUPS = [
+        {
+            key: 'bolsas',
+            title: 'Bolsas em dinheiro',
+            desc: 'Programas que pagam bolsa mensal, apoio financeiro para estudar ou mentoria com suporte.'
+        },
+        {
+            key: 'vagas',
+            title: 'Vagas em universidades públicas',
+            desc: 'Caminhos para usar suas medalhas em faculdades gratuitas sem depender só do vestibular tradicional.'
+        },
+        {
+            key: 'cursos',
+            title: 'Cursos e preparação gratuita',
+            desc: 'Aulas, apostilas, semanas de imersão e guias feitos por professores e ex-medalhistas.'
+        },
+        {
+            key: 'feiras',
+            title: 'Feiras e seletivas',
+            desc: 'Feiras nacionais de projetos e torneios voltados para ampliar oportunidades e equidade na ciência.'
         }
+    ];
 
-        let redeOk = true;
-        if (state.simRede === 'publica') {
-            redeOk = /pública|baixa renda|equidade|qualquer rede|todos|universal|gratuit/.test(blob);
-        } else if (state.simRede === 'geral') {
-            redeOk = !/exclusivo.*baixa renda/.test(blob);
+    const RELATED_SEARCH = {
+        'pic-jr-obmep': 'OBMEP',
+        'pibic-em-cnpq': 'ONC',
+        'picme-impa': 'OBMEP',
+        'impa-tech': 'OBMEP',
+        'vagas-olimpicas-universidades': 'OBMEP',
+        'ilum-cnpem': 'OBF',
+        'poti-impa': 'OBMEP',
+        'hotel-de-hilbert-semanas': 'OBI',
+        'portal-matematica-clubes': 'OBMEP',
+        'noic-olimpiadas': 'OBMEP',
+        'fundacao-behring': 'OBI',
+        'instituto-ismart': 'OBMEP',
+        'instituto-ponte': 'OBMEP',
+        'lideres-estudar': 'OBMEP',
+        'febrace-mostratec': 'OBR',
+        'tm2-cf-obi-meninas': 'OBI'
+    };
+
+    function matchesGrade(program, grade) {
+        if (grade === 'todos') return true;
+        const id = String(program.id || '');
+        const text = Shell.normalize(`${program.publico || ''} ${program.o_que_faz || ''}`);
+
+        if (grade === 'fund1') {
+            return ['noic-olimpiadas'].includes(id) || text.includes('qualquer serie') || text.includes('fundamental i');
         }
-
-        return levelOk && redeOk;
+        if (grade === 'fund2') {
+            return [
+                'pic-jr-obmep', 'poti-impa', 'portal-matematica-clubes', 'noic-olimpiadas',
+                'instituto-ismart', 'instituto-ponte', 'febrace-mostratec', 'tm2-cf-obi-meninas',
+                'hotel-de-hilbert-semanas', 'fundacao-behring'
+            ].includes(id);
+        }
+        if (grade === 'medio') {
+            return id !== 'picme-impa';
+        }
+        if (grade === 'superior') {
+            return ['picme-impa', 'lideres-estudar', 'fundacao-behring', 'noic-olimpiadas'].includes(id);
+        }
+        return true;
     }
 
-    function renderPrograms() {
-        const host = document.getElementById('lista-programas');
-        const countEl = document.getElementById('contagem-programas');
-        const simSummary = document.getElementById('sim-summary');
-        const resetBtn = document.getElementById('btn-reset-programas');
-        const esc = Shell.escapeHtml;
+    function renderCard(program) {
+        const isPublicOnly = program.escola_publica_apenas === true;
+        const isRestrictedForSchool = state.school === 'particular' && isPublicOnly;
+        const mainUrl = Shell.safeUrl(program.site_oficial || (program.links && program.links[0] && program.links[0].url) || '#');
+        const relatedQuery = RELATED_SEARCH[program.id] || '';
+        const relatedHref = relatedQuery ? `index.html?q=${encodeURIComponent(relatedQuery)}` : 'index.html';
 
-        const q = state.search.toLowerCase();
-        const filtered = rawPrograms.filter(p => {
-            if (state.cat !== 'Todas' && p.categoria !== state.cat) return false;
-            if (q) {
-                const hay = [
-                    p.sigla,
-                    p.nome,
-                    p.instituicao,
-                    p.categoria,
-                    p.beneficio_destaque,
-                    p.o_que_faz,
-                    p.publico
-                ].join(' ').toLowerCase();
-                if (!hay.includes(q)) return false;
+        const steps = Array.isArray(program.como_entrar)
+            ? program.como_entrar
+            : (program.como_entrar ? [String(program.como_entrar)] : []);
+
+        const stepsHtml = steps.length
+            ? `<ul class="prog-card__steps">${steps.map((s) => `<li>${Shell.escapeHtml(s)}</li>`).join('')}</ul>`
+            : '';
+
+        const extraBadges = [];
+        if (isPublicOnly) {
+            extraBadges.push('<span class="badge badge--amber">Apenas escola pública</span>');
+        }
+        if (Shell.normalize(program.custo).includes('gratuito')) {
+            extraBadges.push('<span class="badge badge--emerald">Gratuito</span>');
+        }
+
+        const noteHtml = (isRestrictedForSchool && program.nota_elegibilidade)
+            ? `<div class="alert-box alert-box--amber" style="padding:var(--space-3);font-size:var(--text-xs);">${Shell.icon('alert', 'icon--sm')}<span>${Shell.escapeHtml(program.nota_elegibilidade)}</span></div>`
+            : '';
+
+        return `
+            <article class="card prog-card ${isRestrictedForSchool ? 'prog-card--muted' : ''}" data-program-id="${Shell.escapeHtml(program.id || '')}">
+                <div class="prog-card__badges">
+                    <span class="badge badge--cobalt">${Shell.escapeHtml(program.sigla || 'Programa')}</span>
+                    ${extraBadges.join('')}
+                </div>
+
+                <div>
+                    <h3 style="font-size:var(--text-lg);">${Shell.escapeHtml(program.nome || program.sigla)}</h3>
+                    <p class="muted" style="font-size:var(--text-xs);margin-top:4px;font-weight:600;">${Shell.escapeHtml(program.instituicao || '')}</p>
+                </div>
+
+                <div class="prog-card__benefit">${Shell.escapeHtml(program.beneficio_destaque || '')}</div>
+
+                <p class="muted" style="font-size:var(--text-sm);line-height:1.5;">${Shell.escapeHtml(program.o_que_faz || '')}</p>
+
+                ${noteHtml}
+
+                ${stepsHtml ? `
+                    <div>
+                        <div style="font-family:var(--font-display);font-size:var(--text-xs);font-weight:700;color:var(--text);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Como participar</div>
+                        ${stepsHtml}
+                    </div>
+                ` : ''}
+
+                <div class="prog-card__actions">
+                    <a class="btn btn--primary" href="${Shell.escapeHtml(mainUrl)}" target="_blank" rel="noopener noreferrer">
+                        <span>Site oficial</span>
+                        ${Shell.icon('external', 'icon--sm')}
+                    </a>
+                    <a class="btn btn--secondary" href="${Shell.escapeHtml(relatedHref)}">
+                        <span>Ver provas relacionadas</span>
+                    </a>
+                </div>
+            </article>
+        `;
+    }
+
+    function render() {
+        const container = document.getElementById('programas-groups');
+        const warning = document.getElementById('particular-warning');
+        const countBadge = document.getElementById('checker-count');
+        if (!container) return;
+
+        const allPrograms = Shell.getPrograms();
+        const statTotal = document.getElementById('stat-prog-total');
+        const statPublica = document.getElementById('stat-prog-publica');
+        if (statTotal) statTotal.textContent = String(allPrograms.length);
+        if (statPublica) statPublica.textContent = String(allPrograms.filter((p) => p.escola_publica_apenas === true).length);
+
+        if (warning) {
+            warning.hidden = state.school !== 'particular';
+        }
+
+        const matchedPrograms = allPrograms.filter((p) => matchesGrade(p, state.grade));
+        const availableCount = matchedPrograms.filter((p) => !(state.school === 'particular' && p.escola_publica_apenas === true)).length;
+
+        if (countBadge) {
+            if (state.grade === 'todos' && state.school === 'publica') {
+                countBadge.textContent = `Mostrando todos os ${allPrograms.length} programas`;
+            } else {
+                countBadge.textContent = `${availableCount} de ${matchedPrograms.length} disponíveis para seu perfil`;
             }
-            return true;
-        });
-
-        const simActive = state.simLevel !== 'Todas' || state.simRede !== 'Todas';
-        const simMatchCount = filtered.filter(matchesSimulator).length;
-
-        if (simSummary) {
-            simSummary.textContent = simActive
-                ? `${simMatchCount} de ${filtered.length} programas compatíveis com sua seleção`
-                : `${rawPrograms.length} programas mapeados no país`;
         }
 
-        const hasFilter = state.cat !== 'Todas' || state.search !== '' || simActive;
-        if (resetBtn) resetBtn.hidden = !hasFilter;
+        const groupsHtml = GROUPS.map((group) => {
+            const items = matchedPrograms.filter((p) => (p.grupo || 'cursos') === group.key);
+            if (!items.length) return '';
 
-        if (countEl) {
-            countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'programa exibido' : 'programas exibidos'}`;
-        }
+            return `
+                <section class="prog-group" aria-labelledby="group-${Shell.escapeHtml(group.key)}">
+                    <div class="prog-group__head">
+                        <div>
+                            <h2 id="group-${Shell.escapeHtml(group.key)}">${Shell.escapeHtml(group.title)}</h2>
+                            <p class="prog-group__desc">${Shell.escapeHtml(group.desc)}</p>
+                        </div>
+                        <span class="badge badge--neutral tabular-nums">${items.length} ${items.length === 1 ? 'programa' : 'programas'}</span>
+                    </div>
+                    <div class="cards-grid">
+                        ${items.map(renderCard).join('')}
+                    </div>
+                </section>
+            `;
+        }).filter(Boolean).join('');
 
-        if (!host) return;
-        if (!filtered.length) {
-            host.innerHTML = `
-                <div class="empty-state" style="grid-column: 1 / -1;">
-                    <h3>Nenhum programa encontrado</h3>
-                    <p class="muted-copy">Limpe os filtros para visualizar todas as bolsas e vagas olímpicas.</p>
-                    <button type="button" id="btn-empty-prog-reset" class="btn btn--prominent btn--small">Mostrar todos</button>
+        if (!groupsHtml) {
+            container.innerHTML = `
+                <div class="empty-state" style="margin-bottom:var(--space-6);">
+                    <h2 class="empty-state__title">Nenhum programa para esse filtro</h2>
+                    <p class="empty-state__desc">Escolha "Todos" no ano escolar para ver a lista completa de bolsas, vagas e cursos gratuitos.</p>
+                    <button type="button" class="btn btn--secondary" id="prog-reset-btn">Ver todos os programas</button>
                 </div>
             `;
-            document.getElementById('btn-empty-prog-reset')?.addEventListener('click', resetFilters);
+            document.getElementById('prog-reset-btn')?.addEventListener('click', () => {
+                state.grade = 'todos';
+                syncButtons();
+                render();
+            });
             return;
         }
 
-        function getProgramTone(cat) {
-            const c = (cat || '').toLowerCase();
-            if (c.includes('bolsa') || c.includes('pesquisa')) return { bg: '--subj-bio', ink: '--subj-bio-ink' };
-            if (c.includes('gradua')) return { bg: '--subj-math', ink: '--subj-math-ink' };
-            if (c.includes('trein') || c.includes('forma')) return { bg: '--subj-physics', ink: '--subj-physics-ink' };
-            if (c.includes('feira') || c.includes('intern')) return { bg: '--subj-astro', ink: '--subj-astro-ink' };
-            return { bg: '--subj-eco', ink: '--subj-eco-ink' };
-        }
-
-        host.innerHTML = filtered.map((p, idx) => {
-            const isSimMatch = simActive && matchesSimulator(p);
-            const cardClass = simActive
-                ? (isSimMatch ? 'programa-card is-match' : 'programa-card is-dimmed')
-                : 'programa-card';
-            const links = p.links || [];
-            const tone = getProgramTone(p.categoria);
-            const serial = String(idx + 1).padStart(2, '0');
-
-            return `
-                <article class="${cardClass}" id="prog-${esc(p.id)}" style="--prog-color: var(${tone.bg}); --prog-ink: var(${tone.ink});">
-                    <div class="programa-card__band">
-                        <span class="programa-card__serial">#${serial} // ${esc((p.categoria || 'INCENTIVO').toUpperCase())}</span>
-                        <span class="programa-card__status-tag${isSimMatch ? ' is-volt' : ''}">
-                            ${isSimMatch ? 'COMPATÍVEL' : esc((p.custo || 'GRATUITO').toUpperCase())}
-                        </span>
-                    </div>
-                    <div class="programa-card__body">
-                        <div class="stack-sm">
-                            <div>
-                                <h3 style="font-size:1.3rem;">${esc(p.sigla)}</h3>
-                                <p style="font-size:var(--text-foot);color:var(--ink-muted);font-weight:600;">${esc(p.nome)} · ${esc(p.instituicao || '')}</p>
-                            </div>
-
-                            <div class="incentive-callout">
-                                <strong>${esc(p.beneficio_destaque || 'Oportunidade Científica')}</strong>
-                                <p style="font-size:var(--text-foot);color:var(--ink);">${esc(p.o_que_faz || '')}</p>
-                            </div>
-
-                            <p class="muted-copy"><strong>Público:</strong> ${esc(p.publico || '')}</p>
-                            <p class="muted-copy"><strong>Como ingressar:</strong> ${esc(p.como_entrar || '')}</p>
-                        </div>
-
-                        ${links.length ? `
-                            <footer style="display:flex;flex-wrap:wrap;gap:var(--space-2);padding-block-start:var(--space-3);border-block-start:2px solid var(--border-hard);">
-                                ${links.map(l => `
-                                    <a class="btn btn--tinted btn--small" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
-                                        <span>${esc(l.titulo || 'Site oficial')}</span>
-                                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                                    </a>
-                                `).join('')}
-                            </footer>
-                        ` : ''}
-                    </div>
-                </article>
-            `;
-        }).join('');
+        container.innerHTML = groupsHtml;
     }
 
-    function resetFilters() {
-        state.cat = 'Todas';
-        state.search = '';
-        state.simLevel = 'Todas';
-        state.simRede = 'Todas';
-
-        const searchEl = document.getElementById('programas-search');
-        const simLevelEl = document.getElementById('sim-level-select');
-        const simRedeEl = document.getElementById('sim-rede-select');
-        if (searchEl) searchEl.value = '';
-        if (simLevelEl) simLevelEl.value = 'Todas';
-        if (simRedeEl) simRedeEl.value = 'Todas';
-
-        document.querySelectorAll('#prog-cat-chips [data-prog-cat]').forEach(b => {
-            b.setAttribute('aria-pressed', b.dataset.progCat === 'Todas' ? 'true' : 'false');
+    function syncButtons() {
+        document.querySelectorAll('[data-grade]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', btn.dataset.grade === state.grade ? 'true' : 'false');
         });
-        renderPrograms();
+        document.querySelectorAll('[data-school]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', btn.dataset.school === state.school ? 'true' : 'false');
+        });
     }
 
-    function bindEvents() {
-        document.getElementById('prog-cat-chips')?.addEventListener('click', (e) => {
-            const btn = e.target.closest('[data-prog-cat]');
-            if (!btn) return;
-            state.cat = btn.dataset.progCat;
-            document.querySelectorAll('#prog-cat-chips [data-prog-cat]').forEach(b => {
-                b.setAttribute('aria-pressed', b.dataset.progCat === state.cat ? 'true' : 'false');
+    function init() {
+        if (!window.Shell) return;
+
+        document.querySelectorAll('[data-grade]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                state.grade = btn.dataset.grade || 'todos';
+                syncButtons();
+                render();
             });
-            renderPrograms();
         });
 
-        document.getElementById('programas-search')?.addEventListener('input', (e) => {
-            state.search = e.target.value.trim();
-            renderPrograms();
+        document.querySelectorAll('[data-school]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                state.school = btn.dataset.school || 'publica';
+                syncButtons();
+                render();
+            });
         });
 
-        document.getElementById('sim-level-select')?.addEventListener('change', (e) => {
-            state.simLevel = e.target.value;
-            renderPrograms();
-        });
-
-        document.getElementById('sim-rede-select')?.addEventListener('change', (e) => {
-            state.simRede = e.target.value;
-            renderPrograms();
-        });
-
-        document.getElementById('btn-reset-programas')?.addEventListener('click', resetFilters);
-    }
-
-    function bootProgramas() {
-        if (!Shell) return;
-        bindEvents();
-        renderPrograms();
+        syncButtons();
+        render();
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', bootProgramas);
+        document.addEventListener('DOMContentLoaded', init);
     } else {
-        bootProgramas();
+        init();
     }
 })();

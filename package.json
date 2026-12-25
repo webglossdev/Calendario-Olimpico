@@ -1,0 +1,10 @@
+{
+  "name": "calendario-olimpico",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "sync:data": "node scripts/sync-data.mjs",
+    "validate:data": "node scripts/validate-data.mjs"
+  }
+}

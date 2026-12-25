@@ -1,443 +1,582 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Calendário Olímpico — provas.js (Study Workbench & Local Progress Tracker)
-   Supports deep-linking via ?q=SIGLA and ?id=ID, starter quick-jumps,
-   interactive checkboxes synced to localStorage, and structured phase guides.
+   Calendário Olímpico — Provas Anteriores e Guias Gratuitos
+   Vanilla JS · Zero Dependencies · Strict XSS Hygiene · GNU AGPLv3
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
     'use strict';
 
-    const Shell = window.CalendarioShell;
-    const rawData = Array.isArray(window.OLIMPIADAS_DATA) ? window.OLIMPIADAS_DATA : [];
-
     const state = {
-        search: '',
-        subject: 'Todas',
-        level: 'Todas',
-        savedOnly: false,
-        autoExpandFirst: false,
-        targetOpenId: null
+        query: '',
+        nivel: '',
+        area: '',
+        onlyRota: false,
+        selectedSigla: null,
+        activeTab: 'tab-provas'
     };
 
-    const STARTERS = [
-        { sigla: 'OBMEP', sub: '18M participantes · PIC CNPq' },
-        { sigla: 'OBA', sub: 'Astronomia & Foguetes · Nacional' },
-        { sigla: 'OBI', sub: 'Programação & Unicamp' },
-        { sigla: 'ONHB', sub: 'História do Brasil em equipes' }
+    const STUDY_TRACKS = [
+        {
+            badge: 'Matemática · Iniciante',
+            badgeTone: 'cobalt',
+            title: 'Trilha OBMEP e OBM (do zero à 2ª Fase)',
+            desc: 'Roteiro feito por medalhistas explicando aritmética, geometria e combinatória sem decoreba, com listas comentadas por nível.',
+            links: [
+                { titulo: 'Guia de Estudos OBMEP (NOIC)', url: 'https://noic.com.br/olimpiadas/matematica/guia-obmep/' },
+                { titulo: 'Portal da Matemática da OBMEP', url: 'https://portaldaobmep.impa.br/' },
+                { titulo: 'Apostilas e Aulas do POTI', url: 'https://poti.impa.br/index.php/site/material' }
+            ]
+        },
+        {
+            badge: 'Programação · Lógica',
+            badgeTone: 'emerald',
+            title: 'Trilha OBI (Lógica e Programação)',
+            desc: 'Comece pela modalidade Iniciação (sem precisar saber programar) e avance para C++, Python e estruturas de dados clássicas.',
+            links: [
+                { titulo: 'Portal Oficial da OBI (IC-Unicamp)', url: 'https://olimpiada.ic.unicamp.br/' },
+                { titulo: 'Guia de Informática e Algoritmos (NOIC)', url: 'https://noic.com.br/olimpiadas/informatica/' }
+            ]
+        },
+        {
+            badge: 'Física · Química · Ciências',
+            badgeTone: 'amber',
+            title: 'Trilha de Ciências da Natureza (OBF, OBQ e ONC)',
+            desc: 'Dicas de como resolver problemas discursivos, organizar unidades de medida e estudar com provas anteriores passo a passo.',
+            links: [
+                { titulo: 'Guia de Física (NOIC)', url: 'https://noic.com.br/olimpiadas/fisica/' },
+                { titulo: 'Guia de Química (NOIC)', url: 'https://noic.com.br/olimpiadas/quimica/' }
+            ]
+        },
+        {
+            badge: 'Astronomia · Linguística · Outras',
+            badgeTone: 'cobalt',
+            title: 'Trilha Exploradora (OBA, OBL e Humanas)',
+            desc: 'Ótima porta de entrada para quem está no Fundamental ou gosta de desafios criativos fora das contas tradicionais.',
+            links: [
+                { titulo: 'Portal de Guias do NOIC', url: 'https://noic.com.br/' },
+                { titulo: 'Guia de Astronomia (NOIC)', url: 'https://noic.com.br/olimpiadas/astronomia/' }
+            ]
+        }
     ];
 
-    function updateStudyProgressBanner() {
-        const el = document.getElementById('study-progress-summary');
-        const ringEl = document.getElementById('study-mastery-ring');
-        const pctEl = document.getElementById('study-mastery-pct');
-        const rankEl = document.getElementById('study-rank-badge');
+    const SITES_SIMULADOS = [
+        {
+            sigla: 'Neps Academy',
+            tag: 'Programação',
+            tone: 'emerald',
+            desc: 'Plataforma brasileira com aulas curtas, exercícios de lógica e correção automática de código para treinar para a OBI.',
+            url: 'https://neps.academy/',
+            cta: 'Abrir Neps Academy'
+        },
+        {
+            sigla: 'POTI',
+            tag: 'Matemática',
+            tone: 'cobalt',
+            desc: 'Polos Olímpicos de Treinamento Intensivo do IMPA com aulas semanais e apostilas gratuitas para OBMEP e OBM.',
+            url: 'https://poti.impa.br/',
+            cta: 'Abrir POTI'
+        },
+        {
+            sigla: 'Portal da OBMEP',
+            tag: 'Matemática',
+            tone: 'cobalt',
+            desc: 'Videoaulas curtas, cadernos de exercícios e banco de provas anteriores com soluções comentadas em vídeo.',
+            url: 'https://portaldaobmep.impa.br/',
+            cta: 'Abrir Portal da OBMEP'
+        },
+        {
+            sigla: 'NOIC',
+            tag: 'Multidisciplinar',
+            tone: 'amber',
+            desc: 'Núcleo Olímpico feito por ex-medalhistas com guias gratuitos para mais de 15 olimpíadas científicas brasileiras.',
+            url: 'https://noic.com.br/',
+            cta: 'Abrir NOIC'
+        },
+        {
+            sigla: 'Khan Academy Brasil',
+            tag: 'Base Escolar',
+            tone: 'emerald',
+            desc: 'Exercícios interativos gratuitos de Matemática, Ciências e Computação para reforçar a base antes dos simulados.',
+            url: 'https://pt.khanacademy.org/',
+            cta: 'Abrir Khan Academy'
+        },
+        {
+            sigla: 'OBA Simulados',
+            tag: 'Astronomia',
+            tone: 'cobalt',
+            desc: 'Provas anteriores oficiais, gabaritos e aplicativo de simulados da Olimpíada Brasileira de Astronomia e Astronáutica.',
+            url: 'https://www.oba.org.br/',
+            cta: 'Abrir site da OBA'
+        }
+    ];
 
-        const studied = Shell.getStudiedSet();
-        let totalMats = 0;
-        let doneMats = 0;
+    function buildStudyItems(item) {
+        const sigla = String(item.sigla || item.id || 'OLY').toUpperCase();
+        const items = [];
+        const seen = new Set();
 
-        for (const o of rawData) {
-            for (const m of (o.materiais_estudo || [])) {
-                totalMats += 1;
-                if (studied.has(`${o.id}::${m.url}`)) doneMats += 1;
+        const materiais = Array.isArray(item.materiais_estudo) ? item.materiais_estudo : [];
+        materiais.forEach((mat, idx) => {
+            const url = Shell.safeUrl(mat.url);
+            if (url === '#' || seen.has(url)) return;
+            seen.add(url);
+            items.push({
+                key: `${sigla}:mat:${idx}`,
+                title: mat.titulo || `Material ${idx + 1}`,
+                url
+            });
+        });
+
+        const site = Shell.safeUrl(item.site_oficial);
+        if (site !== '#' && !seen.has(site)) {
+            items.unshift({
+                key: `${sigla}:site`,
+                title: `Site oficial (${sigla})`,
+                url: site
+            });
+        }
+
+        return items;
+    }
+
+    function getItemProgress(item, progressMap) {
+        const studyItems = buildStudyItems(item);
+        const total = studyItems.length;
+        const done = studyItems.filter((it) => Boolean(progressMap[it.key])).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        return { studyItems, done, total, pct };
+    }
+
+    function getAllStudyData() {
+        return Shell.getData().filter((item) => buildStudyItems(item).length > 0);
+    }
+
+    function matchesNivel(item, nivelFilter) {
+        if (!nivelFilter) return true;
+        const normTarget = Shell.normalize(nivelFilter);
+        const niveis = (item.nivel_escolar || []).map((n) => Shell.normalize(n));
+        if (normTarget === 'livre') {
+            return niveis.some((n) => n.includes('livre') || n.includes('todos') || n.includes('superior') || n.includes('graduacao'));
+        }
+        return niveis.some((n) => n === normTarget || n.includes(normTarget));
+    }
+
+    function getFilteredItems() {
+        const rotaSet = new Set(Shell.getRota().map((s) => s.toUpperCase()));
+        const q = Shell.normalize(state.query);
+        const area = Shell.normalize(state.area);
+
+        return getAllStudyData().filter((item) => {
+            if (state.onlyRota && !rotaSet.has(String(item.sigla || '').toUpperCase())) {
+                return false;
             }
-        }
-
-        const pct = totalMats > 0 ? Math.round((doneMats / totalMats) * 100) : 0;
-        if (ringEl) {
-            ringEl.value = pct;
-            ringEl.style.setProperty('--p', `${pct}%`);
-            ringEl.setAttribute('aria-valuetext', `${doneMats} de ${totalMats} cadernos concluídos (${pct}%)`);
-        }
-        if (pctEl) pctEl.textContent = `${pct}%`;
-        if (el) el.textContent = `${doneMats} / ${totalMats} cadernos concluídos`;
-
-        if (rankEl) {
-            let tier = 'Nível: Iniciante';
-            if (doneMats >= 15) tier = `Nível: Medalhista (${doneMats})`;
-            else if (doneMats >= 5) tier = `Nível: Competidor (${doneMats})`;
-            else if (doneMats >= 1) tier = `Nível: Explorador (${doneMats})`;
-            rankEl.textContent = tier;
-        }
-    }
-
-    function renderStarterStrip() {
-        const host = document.getElementById('starter-guides');
-        if (!host) return;
-        const esc = Shell.escapeHtml;
-
-        host.innerHTML = STARTERS.map(s => {
-            const match = rawData.find(o => o.sigla === s.sigla);
-            const meta = match ? Shell.getDisciplineMeta(match.materias) : { colorVar: '--subj-multi', inkVar: '--subj-multi-ink', tag: 'GUIA' };
-            return `
-                <button type="button" class="starter-card" data-starter-sigla="${esc(s.sigla)}" style="--card-subj: var(${meta.colorVar}); --card-ink: var(${meta.inkVar || '--volt-ink'});">
-                    <div>
-                        <div style="display:flex;align-items:center;gap:var(--space-2);">
-                            <span class="subj-tag-chip">${esc(meta.tag || 'GUIA')}</span>
-                            <strong style="font-family:var(--font-display);font-size:1.05rem;">${esc(s.sigla)}</strong>
-                        </div>
-                        <span style="font-size:var(--text-micro);color:var(--ink-muted);">${esc(s.sub)}</span>
-                    </div>
-                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"/></svg>
-                </button>
-            `;
-        }).join('');
-    }
-
-    function matchesSubject(o, subj) {
-        if (!subj || subj === 'Todas') return true;
-        const blob = (o.materias || []).join(' ').toLowerCase() + ' ' + (o.nome || '').toLowerCase();
-        if (subj === 'Matemática') return blob.includes('matem') || blob.includes('lógic') || blob.includes('financ');
-        if (subj === 'Física') return blob.includes('física');
-        if (subj === 'Astronomia') return blob.includes('astron') || blob.includes('foguet');
-        if (subj === 'Informática') return blob.includes('inform') || blob.includes('robót') || blob.includes('intelig') || blob.includes('quânt');
-        if (subj === 'Química') return blob.includes('quím');
-        if (subj === 'Biologia') return blob.includes('biolog') || blob.includes('ciênc') || blob.includes('saúde');
-        if (subj === 'Humanas') return blob.includes('lingu') || blob.includes('hist') || blob.includes('filos') || blob.includes('geog') || blob.includes('sustent') || blob.includes('econom');
-        return blob.includes(subj.toLowerCase());
-    }
-
-    function getFilteredOlympiads() {
-        const favSet = new Set(Shell.getFavorites());
-        const q = state.search.toLowerCase();
-
-        return rawData.filter(o => {
-            if (state.savedOnly && !favSet.has(o.id)) return false;
-            if (!matchesSubject(o, state.subject)) return false;
-            if (state.level !== 'Todas' && !(o.nivel_escolar || []).some(n => n.toLowerCase() === state.level.toLowerCase())) return false;
-
+            if (!matchesNivel(item, state.nivel)) {
+                return false;
+            }
+            if (area) {
+                const mats = (item.materias || []).map((m) => Shell.normalize(m));
+                if (!mats.some((m) => m === area || m.includes(area))) return false;
+            }
             if (q) {
-                const hay = [
-                    o.id,
-                    o.sigla,
-                    o.nome,
-                    o.descricao,
-                    ...(o.materias || []),
-                    ...(o.materiais_estudo || []).map(m => m.titulo)
-                ].join(' ').toLowerCase();
+                const hay = Shell.normalize([
+                    item.sigla,
+                    item.nome,
+                    (item.materias || []).join(' '),
+                    (item.nivel_escolar || []).join(' '),
+                    (item.materiais_estudo || []).map((m) => m.titulo).join(' ')
+                ].join(' '));
                 if (!hay.includes(q)) return false;
             }
             return true;
         });
     }
 
-    function renderCatalog() {
-        const host = document.getElementById('provas-catalog');
-        const countEl = document.getElementById('provas-count-label');
-        const resetBtn = document.getElementById('btn-provas-reset');
-        const esc = Shell.escapeHtml;
+    function populateAreas() {
+        const select = document.getElementById('provas-area');
+        if (!select) return;
+        const areas = new Set();
+        getAllStudyData().forEach((item) => {
+            (item.materias || []).forEach((m) => {
+                if (m && String(m).trim()) areas.add(String(m).trim());
+            });
+        });
+        const sorted = Array.from(areas).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        sorted.forEach((area) => {
+            const opt = document.createElement('option');
+            opt.value = area;
+            opt.textContent = area;
+            select.appendChild(opt);
+        });
+    }
 
-        updateStudyProgressBanner();
+    function updateStats() {
+        const allItems = getAllStudyData();
+        const progress = Shell.getProgress();
+        let totalLinks = 0;
+        let doneLinks = 0;
 
-        const list = getFilteredOlympiads();
-        const hasFilter = state.search !== '' || state.subject !== 'Todas' || state.level !== 'Todas' || state.savedOnly;
-        if (resetBtn) resetBtn.hidden = !hasFilter;
-        if (countEl) countEl.textContent = `${list.length} acervos exibidos de ${rawData.length}`;
+        allItems.forEach((item) => {
+            const info = getItemProgress(item, progress);
+            totalLinks += info.total;
+            doneLinks += info.done;
+        });
 
-        if (!host) return;
-        if (!list.length) {
-            host.innerHTML = `
-                <div class="empty-state">
-                    <h3>Nenhum acervo encontrado</h3>
-                    <p class="muted-copy">Ajuste o filtro de pesquisa ou explore as portas de entrada recomendadas acima.</p>
-                    <button type="button" id="btn-empty-provas-reset" class="btn btn--prominent btn--small">Ver todos os 31 acervos</button>
-                </div>
-            `;
-            document.getElementById('btn-empty-provas-reset')?.addEventListener('click', resetFilters);
+        const elProvas = document.getElementById('stat-provas-total');
+        const elMateriais = document.getElementById('stat-materiais-total');
+        const elDone = document.getElementById('stat-concluidos-total');
+        if (elProvas) elProvas.textContent = String(allItems.length);
+        if (elMateriais) elMateriais.textContent = String(totalLinks);
+        if (elDone) elDone.textContent = String(doneLinks);
+
+        const rotaCount = Shell.getRota().length;
+        const rotaLabel = document.getElementById('provas-rota-label');
+        if (rotaLabel) rotaLabel.textContent = `Apenas Minha Rota (${rotaCount})`;
+    }
+
+    function renderList(filtered) {
+        const listEl = document.getElementById('provas-list');
+        const splitEl = document.getElementById('study-split');
+        const emptyEl = document.getElementById('provas-empty');
+        const countEl = document.getElementById('provas-count');
+        if (!listEl || !splitEl || !emptyEl || !countEl) return;
+
+        countEl.textContent = filtered.length === 1
+            ? '1 olimpíada encontrada'
+            : `${filtered.length} olimpíadas encontradas`;
+
+        if (!filtered.length) {
+            splitEl.hidden = true;
+            emptyEl.hidden = false;
             return;
         }
 
-        const favSet = new Set(Shell.getFavorites());
-        const studied = Shell.getStudiedSet();
+        splitEl.hidden = false;
+        emptyEl.hidden = true;
 
-        host.innerHTML = list.map((o, idx) => {
-            const meta = Shell.getDisciplineMeta(o.materias);
-            const mats = o.materiais_estudo || [];
-            const doneCount = mats.filter(m => studied.has(`${o.id}::${m.url}`)).length;
-            const isSaved = favSet.has(o.id);
-            const shouldOpen = state.targetOpenId === o.id || (state.autoExpandFirst && idx === 0);
-            const como = o.como_funciona || {};
-            const premiacoesFases = o.premiacoes_fases || [];
-            const fontes = o.fontes_oficiais || [];
+        const stillExists = filtered.some((it) => String(it.sigla).toUpperCase() === String(state.selectedSigla || '').toUpperCase());
+        if (!stillExists) {
+            state.selectedSigla = String(filtered[0].sigla).toUpperCase();
+        }
+
+        const progress = Shell.getProgress();
+        const rotaSet = new Set(Shell.getRota().map((s) => s.toUpperCase()));
+
+        listEl.innerHTML = filtered.map((item) => {
+            const sigla = String(item.sigla || '').toUpperCase();
+            const isSelected = sigla === state.selectedSigla;
+            const saved = rotaSet.has(sigla);
+            const prog = getItemProgress(item, progress);
+            const materias = (item.materias || []).slice(0, 2);
 
             return `
-                <details class="provas-card" id="provas-${esc(o.id)}" style="--card-subj: var(${meta.colorVar}); --card-ink: var(${meta.inkVar});"${shouldOpen ? ' open' : ''}>
-                    <summary>
-                        <div class="provas-card__head-meta">
-                            <span class="subj-tag-chip">${esc(meta.tag || 'PROVA')}</span>
-                            <strong style="font-family:var(--font-display);font-size:1.15rem;">${esc(o.sigla)}</strong>
-                            <span style="color:var(--ink-muted);font-size:var(--text-sub);">${esc(o.nome)}</span>
+                <button type="button"
+                    role="listitem"
+                    class="card card--interactive study-card ${isSelected ? 'card--selected' : ''}"
+                    data-select-sigla="${Shell.escapeHtml(sigla)}"
+                    aria-pressed="${isSelected ? 'true' : 'false'}">
+                    <div class="study-card__top">
+                        <div style="min-width:0;">
+                            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                <span class="study-card__sigla">${Shell.escapeHtml(item.sigla)}</span>
+                                ${saved ? '<span class="badge badge--cobalt">Na Minha Rota</span>' : ''}
+                            </div>
+                            <p class="study-card__name">${Shell.escapeHtml(item.nome)}</p>
                         </div>
-
-                        <div class="provas-card__head-meta">
-                            <span class="badge-pill tabular${doneCount > 0 ? ' badge-pill--live' : ''}">
-                                ${doneCount}/${mats.length} estudados
-                            </span>
-                            <button type="button"
-                                class="btn-bookmark"
-                                data-provas-bookmark="${esc(o.id)}"
-                                data-sigla="${esc(o.sigla)}"
-                                aria-pressed="${isSaved ? 'true' : 'false'}"
-                                aria-label="${isSaved ? `Remover ${esc(o.sigla)} da Minha Rota` : `Salvar ${esc(o.sigla)} na Minha Rota`}">
-                                <svg class="icon icon--sm" aria-hidden="true"><use href="#${isSaved ? 'i-bookmark-fill' : 'i-bookmark'}"/></svg>
-                            </button>
+                        <span class="badge badge--neutral tabular-nums">${prog.pct}%</span>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                        ${materias.map((m) => `<span class="badge badge--emerald">${Shell.escapeHtml(m)}</span>`).join('')}
+                        <span class="badge badge--neutral">${prog.total} ${prog.total === 1 ? 'material' : 'materiais'}</span>
+                    </div>
+                    <div class="study-card__progress">
+                        <div class="study-card__progress-meta">
+                            <span>Progresso de estudo</span>
+                            <span class="tabular-nums">${prog.done}/${prog.total}</span>
                         </div>
-                    </summary>
-
-                    <div class="provas-card__body">
-                        <div class="guide-grid">
-                            <div class="fact-cell">
-                                <span>Etapas elegíveis</span>
-                                <strong>${esc((o.nivel_escolar || []).join(', '))}</strong>
-                            </div>
-                            <div class="fact-cell">
-                                <span>Estrutura</span>
-                                <strong>${esc(como.formato || o.modalidade || 'Fases oficiais')}</strong>
-                            </div>
-                            <div class="fact-cell">
-                                <span>Participação / Taxa</span>
-                                <strong>${esc(como.custo || 'Ver edital oficial')}</strong>
-                            </div>
-                        </div>
-
-                        <div class="stack-sm">
-                            <span class="matcher-group__label">Bancos de Provas, Editais e Apostilas</span>
-                            ${mats.length ? `
-                                <div class="study-checklist">
-                                    ${mats.map(m => {
-                                        const key = `${o.id}::${m.url}`;
-                                        const isDone = studied.has(key);
-                                        return `
-                                            <div class="study-item${isDone ? ' is-done' : ''}">
-                                                <label class="study-check-label">
-                                                    <input type="checkbox"
-                                                        data-study-key="${esc(key)}"
-                                                        data-sigla="${esc(o.sigla)}"
-                                                        data-comp-id="${esc(o.id)}"
-                                                        ${isDone ? 'checked' : ''}>
-                                                    <span>${esc(m.titulo)}</span>
-                                                </label>
-                                                <a class="btn btn--tinted btn--small"
-                                                    href="${esc(m.url)}"
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    data-material-link="${esc(o.id)}"
-                                                    data-sigla="${esc(o.sigla)}">
-                                                    Abrir material
-                                                    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                                                </a>
-                                            </div>
-                                        `;
-                                    }).join('')}
-                                </div>
-                            ` : '<p class="muted-copy">Nenhum material direto cadastrado.</p>'}
-                        </div>
-
-                        ${premiacoesFases.length ? `
-                            <div class="stack-sm">
-                                <span class="matcher-group__label">Escada de Premiações</span>
-                                <div class="prize-ladder">
-                                    ${premiacoesFases.map(pf => {
-                                        const stepItems = pf.premios || pf.itens || [];
-                                        return `
-                                        <article class="prize-step">
-                                            <span class="prize-step__icon" aria-hidden="true">
-                                                <svg class="icon icon--sm"><use href="#i-trophy"/></svg>
-                                            </span>
-                                            <div>
-                                                <span class="prize-step__phase">${esc(pf.etapa || pf.fase || 'Etapa')}</span>
-                                                <strong class="prize-step__title">${esc(pf.titulo || 'Premiação')}</strong>
-                                                ${Array.isArray(stepItems) && stepItems.length ? `
-                                                    <ul class="prize-step__list">
-                                                        ${stepItems.map(it => `<li>${esc(it)}</li>`).join('')}
-                                                    </ul>
-                                                ` : ''}
-                                            </div>
-                                        </article>`;
-                                    }).join('')}
-                                </div>
-                            </div>
-                        ` : ''}
-
-                        <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;justify-content:space-between;">
-                            <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);">
-                                ${fontes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" style="font-size:var(--text-foot);">${esc(f.titulo)} &rarr;</a>`).join('')}
-                            </div>
-                            <button type="button" class="btn btn--tinted btn--small" data-provas-ics="${esc(o.id)}">
-                                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg>
-                                <span>Baixar .ics da ${esc(o.sigla)}</span>
-                            </button>
+                        <div class="progressbar" role="progressbar" aria-label="Progresso em ${Shell.escapeHtml(item.sigla)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prog.pct}">
+                            <div class="progressbar__fill" style="width:${prog.pct}%;"></div>
                         </div>
                     </div>
-                </details>
+                </button>
             `;
         }).join('');
 
-        if (state.targetOpenId) {
-            const targetEl = document.getElementById(`provas-${state.targetOpenId}`);
-            if (targetEl) {
-                requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }));
-            }
+        listEl.querySelectorAll('[data-select-sigla]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                state.selectedSigla = btn.dataset.selectSigla;
+                renderList(filtered);
+                renderStudyPanel(filtered);
+                if (window.innerWidth <= 960) {
+                    document.getElementById('study-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            });
+        });
+    }
+
+    function renderStudyPanel(filtered) {
+        const panelEl = document.getElementById('study-panel');
+        if (!panelEl) return;
+
+        const item = filtered.find((it) => String(it.sigla).toUpperCase() === String(state.selectedSigla || '').toUpperCase());
+        if (!item) {
+            panelEl.innerHTML = `
+                <div class="empty-state" style="border-style:solid;padding:var(--space-6) var(--space-4);">
+                    <p class="empty-state__title">Escolha uma olimpíada</p>
+                    <p class="empty-state__desc">Selecione um cartão ao lado para abrir provas, marcar tarefas concluídas e mandar seu roteiro no WhatsApp.</p>
+                </div>
+            `;
+            return;
         }
+
+        const sigla = String(item.sigla || '').toUpperCase();
+        const saved = Shell.isSaved(sigla);
+        const progress = Shell.getProgress();
+        const prog = getItemProgress(item, progress);
+        const niveis = (item.nivel_escolar || []).join(' · ') || 'Consulte o edital';
+
+        const checklistHtml = prog.studyItems.map((studyItem) => {
+            const checked = Boolean(progress[studyItem.key]);
+            const inputId = `chk-${studyItem.key.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+            return `
+                <li class="checklist-item ${checked ? 'checklist-item--done' : ''}">
+                    <label class="checklist-item__label" for="${Shell.escapeHtml(inputId)}">
+                        <input type="checkbox"
+                            id="${Shell.escapeHtml(inputId)}"
+                            class="checklist-item__check"
+                            data-study-key="${Shell.escapeHtml(studyItem.key)}"
+                            ${checked ? 'checked' : ''}>
+                        <span class="checklist-item__text">${Shell.escapeHtml(studyItem.title)}</span>
+                    </label>
+                    <a href="${Shell.escapeHtml(studyItem.url)}"
+                        class="checklist-item__open"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Abrir ${Shell.escapeHtml(studyItem.title)} em nova aba"
+                        title="Abrir link oficial">
+                        ${Shell.icon('external', 'icon--sm')}
+                    </a>
+                </li>
+            `;
+        }).join('');
+
+        panelEl.innerHTML = `
+            <div class="action-panel__head">
+                <div style="min-width:0;">
+                    <h2 style="font-size:var(--text-xl);">${Shell.escapeHtml(item.sigla)}</h2>
+                    <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">${Shell.escapeHtml(item.nome)}</p>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm" data-panel-save="${Shell.escapeHtml(sigla)}" aria-pressed="${saved ? 'true' : 'false'}">
+                    ${Shell.icon(saved ? 'bookmark-filled' : 'bookmark', 'icon--sm')}
+                    <span>${saved ? 'Salva' : 'Salvar'}</span>
+                </button>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-cell">
+                    <div class="info-cell__label">Níveis aceitos</div>
+                    <div class="info-cell__value">${Shell.escapeHtml(niveis)}</div>
+                </div>
+                <div class="info-cell">
+                    <div class="info-cell__label">Seu progresso</div>
+                    <div class="info-cell__value tabular-nums">${prog.done} de ${prog.total} concluídos (${prog.pct}%)</div>
+                </div>
+            </div>
+
+            <div class="progressbar" role="progressbar" aria-label="Progresso total em ${Shell.escapeHtml(item.sigla)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prog.pct}">
+                <div class="progressbar__fill" style="width:${prog.pct}%;"></div>
+            </div>
+
+            <div>
+                <h3 style="font-size:var(--text-sm);margin-bottom:var(--space-2);">Checklist de provas e materiais</h3>
+                <p class="muted" style="font-size:var(--text-xs);margin-bottom:var(--space-3);">
+                    Marque a caixinha ao terminar cada material ou toque no ícone ao lado para abrir o site oficial.
+                </p>
+                <ul class="checklist-list">
+                    ${checklistHtml}
+                </ul>
+            </div>
+
+            <div class="action-panel__actions">
+                <button type="button" class="btn btn--whatsapp btn--block" data-panel-whatsapp="${Shell.escapeHtml(sigla)}">
+                    ${Shell.icon('whatsapp', 'icon--sm')}
+                    <span>Mandar roteiro no WhatsApp</span>
+                </button>
+                <button type="button" class="btn btn--ghost btn--sm btn--block" data-panel-dossier="${Shell.escapeHtml(sigla)}">
+                    ${Shell.icon('info', 'icon--sm')}
+                    <span>Ver detalhes completos da prova</span>
+                </button>
+            </div>
+        `;
+
+        panelEl.querySelectorAll('[data-study-key]').forEach((input) => {
+            input.addEventListener('change', () => {
+                Shell.toggleStudyItem(input.dataset.studyKey);
+            });
+        });
+
+        panelEl.querySelector('[data-panel-save]')?.addEventListener('click', () => {
+            Shell.toggleRota(sigla);
+        });
+
+        panelEl.querySelector('[data-panel-whatsapp]')?.addEventListener('click', () => {
+            Shell.openWhatsAppModal([sigla]);
+        });
+
+        panelEl.querySelector('[data-panel-dossier]')?.addEventListener('click', () => {
+            Shell.openDossier(sigla);
+        });
+    }
+
+    function renderTracks() {
+        const grid = document.getElementById('guias-grid');
+        if (!grid) return;
+
+        grid.innerHTML = STUDY_TRACKS.map((track) => `
+            <article class="card track-card">
+                <div>
+                    <span class="badge badge--${Shell.escapeHtml(track.badgeTone)}">${Shell.escapeHtml(track.badge)}</span>
+                </div>
+                <h2 style="font-size:var(--text-lg);">${Shell.escapeHtml(track.title)}</h2>
+                <p class="muted" style="font-size:var(--text-sm);line-height:1.55;">${Shell.escapeHtml(track.desc)}</p>
+                <div style="display:flex;flex-direction:column;gap:var(--space-2);margin-top:auto;">
+                    ${track.links.map((lk) => `
+                        <a class="link-row" href="${Shell.escapeHtml(Shell.safeUrl(lk.url))}" target="_blank" rel="noopener noreferrer">
+                            <span>${Shell.escapeHtml(lk.titulo)}</span>
+                            ${Shell.icon('external', 'icon--sm')}
+                        </a>
+                    `).join('')}
+                </div>
+            </article>
+        `).join('');
+    }
+
+    function renderSites() {
+        const grid = document.getElementById('sites-grid');
+        if (!grid) return;
+
+        grid.innerHTML = SITES_SIMULADOS.map((site) => `
+            <article class="card track-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <h2 style="font-size:var(--text-lg);">${Shell.escapeHtml(site.sigla)}</h2>
+                    <span class="badge badge--${Shell.escapeHtml(site.tone)}">${Shell.escapeHtml(site.tag)}</span>
+                </div>
+                <p class="muted" style="font-size:var(--text-sm);line-height:1.55;">${Shell.escapeHtml(site.desc)}</p>
+                <div class="track-card__footer">
+                    <a class="btn btn--secondary btn--block" href="${Shell.escapeHtml(Shell.safeUrl(site.url))}" target="_blank" rel="noopener noreferrer">
+                        <span>${Shell.escapeHtml(site.cta)}</span>
+                        ${Shell.icon('external', 'icon--sm')}
+                    </a>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    function renderAll() {
+        updateStats();
+        const filtered = getFilteredItems();
+        renderList(filtered);
+        renderStudyPanel(filtered);
     }
 
     function resetFilters() {
-        state.search = '';
-        state.subject = 'Todas';
-        state.level = 'Todas';
-        state.savedOnly = false;
-        state.autoExpandFirst = false;
-        state.targetOpenId = null;
+        state.query = '';
+        state.nivel = '';
+        state.area = '';
+        state.onlyRota = false;
 
         const searchEl = document.getElementById('provas-search');
-        const subEl = document.getElementById('provas-subject-select');
-        const lvlEl = document.getElementById('provas-level-select');
-        const savedEl = document.getElementById('btn-provas-saved');
+        const nivelEl = document.getElementById('provas-nivel');
+        const areaEl = document.getElementById('provas-area');
+        const rotaBtn = document.getElementById('provas-rota-toggle');
         if (searchEl) searchEl.value = '';
-        if (subEl) subEl.value = 'Todas';
-        if (lvlEl) lvlEl.value = 'Todas';
-        if (savedEl) savedEl.setAttribute('aria-pressed', 'false');
+        if (nivelEl) nivelEl.value = '';
+        if (areaEl) areaEl.value = '';
+        if (rotaBtn) rotaBtn.setAttribute('aria-pressed', 'false');
 
-        renderCatalog();
+        renderAll();
     }
 
-    function applyUrlDeepLink() {
-        try {
-            const params = new URLSearchParams(window.location.search);
-            const qParam = params.get('q');
-            const idParam = params.get('id');
+    function setupTabs() {
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        const activateTab = (tab, moveFocus) => {
+            tabs.forEach((t) => {
+                const isActive = t === tab;
+                t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                t.setAttribute('tabindex', isActive ? '0' : '-1');
+                const panel = document.getElementById(t.getAttribute('aria-controls'));
+                if (panel) panel.hidden = !isActive;
+            });
+            state.activeTab = tab.id;
+            if (moveFocus) tab.focus();
+        };
 
-            if (idParam) {
-                const match = rawData.find(o => o.id === idParam);
-                if (match) {
-                    state.search = match.sigla;
-                    state.targetOpenId = match.id;
-                }
-            } else if (qParam) {
-                state.search = qParam.trim();
-                state.autoExpandFirst = true;
-            }
-
-            const searchEl = document.getElementById('provas-search');
-            if (searchEl && state.search) searchEl.value = state.search;
-        } catch (_) {}
-    }
-
-    function bindEvents() {
-        document.getElementById('provas-search')?.addEventListener('input', (e) => {
-            state.search = e.target.value.trim();
-            state.targetOpenId = null;
-            state.autoExpandFirst = state.search.length >= 2;
-            renderCatalog();
-        });
-
-        document.getElementById('provas-subject-select')?.addEventListener('change', (e) => {
-            state.subject = e.target.value;
-            renderCatalog();
-        });
-
-        document.getElementById('provas-level-select')?.addEventListener('change', (e) => {
-            state.level = e.target.value;
-            renderCatalog();
-        });
-
-        document.getElementById('btn-provas-saved')?.addEventListener('click', (e) => {
-            state.savedOnly = !state.savedOnly;
-            e.currentTarget.setAttribute('aria-pressed', state.savedOnly ? 'true' : 'false');
-            renderCatalog();
-        });
-
-        document.getElementById('btn-provas-reset')?.addEventListener('click', resetFilters);
-        document.getElementById('btn-open-route-provas')?.addEventListener('click', () => Shell.openRouteDrawer());
-
-        document.getElementById('btn-provas-expand-all')?.addEventListener('click', () => {
-            const cards = [...document.querySelectorAll('#provas-catalog details.provas-card')];
-            const anyClosed = cards.some(d => !d.open);
-            cards.forEach(d => { d.open = anyClosed; });
-        });
-
-        document.getElementById('starter-guides')?.addEventListener('click', (e) => {
-            const card = e.target.closest('[data-starter-sigla]');
-            if (!card) return;
-            const sigla = card.dataset.starterSigla;
-            state.search = sigla;
-            state.subject = 'Todas';
-            state.level = 'Todas';
-            state.savedOnly = false;
-            state.autoExpandFirst = true;
-
-            const searchEl = document.getElementById('provas-search');
-            if (searchEl) searchEl.value = sigla;
-            renderCatalog();
-            const matched = rawData.find(o => o.sigla === sigla);
-            if (matched) {
-                document.getElementById(`provas-${matched.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
-
-        const catalogEl = document.getElementById('provas-catalog');
-        if (catalogEl) {
-            catalogEl.addEventListener('click', (e) => {
-                const bookmarkBtn = e.target.closest('[data-provas-bookmark]');
-                if (bookmarkBtn) {
+        tabs.forEach((tab, idx) => {
+            tab.addEventListener('click', () => activateTab(tab, false));
+            tab.addEventListener('keydown', (e) => {
+                let nextIdx = -1;
+                if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+                if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+                if (e.key === 'Home') nextIdx = 0;
+                if (e.key === 'End') nextIdx = tabs.length - 1;
+                if (nextIdx >= 0) {
                     e.preventDefault();
-                    e.stopPropagation();
-                    Shell.toggleFavorite(bookmarkBtn.dataset.provasBookmark, bookmarkBtn.dataset.sigla);
-                    return;
-                }
-
-                const icsBtn = e.target.closest('[data-provas-ics]');
-                if (icsBtn) {
-                    const o = rawData.find(x => x.id === icsBtn.dataset.provasIcs);
-                    if (o) Shell.exportOlimpiadasIcs([o], `${o.id}-cronograma.ics`);
-                    return;
-                }
-
-                const matLink = e.target.closest('[data-material-link]');
-                if (matLink && window.CalendarioTelemetry) {
-                    window.CalendarioTelemetry.trackCompetitionInteraction(
-                        'click_material',
-                        matLink.dataset.materialLink,
-                        matLink.dataset.sigla
-                    );
+                    activateTab(tabs[nextIdx], true);
                 }
             });
+        });
+    }
 
-            catalogEl.addEventListener('change', (e) => {
-                const cb = e.target.closest('input[data-study-key]');
-                if (!cb) return;
-                const key = cb.dataset.studyKey;
-                const done = Shell.toggleStudiedItem(key);
-                const row = cb.closest('.study-item');
-                if (row) row.classList.toggle('is-done', done);
+    function init() {
+        if (!window.Shell) return;
 
-                const details = cb.closest('details.provas-card');
-                if (details) {
-                    const checkedCount = details.querySelectorAll('input[data-study-key]:checked').length;
-                    const totalCount = details.querySelectorAll('input[data-study-key]').length;
-                    const badge = details.querySelector('summary .badge-pill');
-                    if (badge) {
-                        badge.textContent = `${checkedCount}/${totalCount} estudados`;
-                        badge.classList.toggle('badge-pill--live', checkedCount > 0);
-                    }
-                }
-                updateStudyProgressBanner();
-            });
+        populateAreas();
+        renderTracks();
+        renderSites();
+        setupTabs();
+
+        const params = new URLSearchParams(window.location.search);
+        const initialQ = params.get('q') || '';
+        const searchEl = document.getElementById('provas-search');
+        if (initialQ) {
+            state.query = initialQ;
+            if (searchEl) searchEl.value = initialQ;
+            const exact = getAllStudyData().find((it) => Shell.normalize(it.sigla) === Shell.normalize(initialQ));
+            if (exact) state.selectedSigla = String(exact.sigla).toUpperCase();
         }
 
-        window.addEventListener('co:favorites-changed', renderCatalog);
-    }
+        searchEl?.addEventListener('input', (e) => {
+            state.query = e.target.value;
+            renderAll();
+        });
 
-    function bootProvas() {
-        if (!Shell) return;
-        applyUrlDeepLink();
-        renderStarterStrip();
-        bindEvents();
-        renderCatalog();
+        document.getElementById('provas-nivel')?.addEventListener('change', (e) => {
+            state.nivel = e.target.value;
+            renderAll();
+        });
+
+        document.getElementById('provas-area')?.addEventListener('change', (e) => {
+            state.area = e.target.value;
+            renderAll();
+        });
+
+        const rotaBtn = document.getElementById('provas-rota-toggle');
+        rotaBtn?.addEventListener('click', () => {
+            state.onlyRota = !state.onlyRota;
+            rotaBtn.setAttribute('aria-pressed', state.onlyRota ? 'true' : 'false');
+            renderAll();
+        });
+
+        document.getElementById('provas-clear-btn')?.addEventListener('click', resetFilters);
+        document.getElementById('provas-empty-reset')?.addEventListener('click', resetFilters);
+
+        document.addEventListener('co:rota-change', renderAll);
+        document.addEventListener('co:progress-change', renderAll);
+
+        renderAll();
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', bootProvas);
+        document.addEventListener('DOMContentLoaded', init);
     } else {
-        bootProvas();
+        init();
     }
 })();
