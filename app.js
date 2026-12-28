@@ -131,7 +131,7 @@
             return { label: 'Gratuita', cls: 'badge--emerald' };
         }
         if (item.escola_publica_gratuita) {
-            return { label: 'Grátis pública / taxa privada', cls: 'badge--amber' };
+            return { label: 'Grátis pública · taxa particular', cls: 'badge--amber' };
         }
         return { label: 'Com taxa', cls: 'badge--neutral' };
     }
@@ -195,8 +195,11 @@
 
         container.querySelectorAll('[data-goal]').forEach((btn) => {
             btn.addEventListener('click', () => {
-                state.goal = btn.dataset.goal || 'todas';
+                const goalId = btn.dataset.goal || 'todas';
+                state.goal = goalId;
                 renderAll();
+                const nextBtn = Array.from(container.querySelectorAll('[data-goal]')).find((b) => b.dataset.goal === goalId);
+                nextBtn?.focus();
             });
         });
     }
@@ -263,6 +266,7 @@
                             class="btn btn--primary btn--block"
                             data-action="select"
                             data-sigla="${Shell.escapeHtml(sigla)}"
+                            aria-label="Como participar: ${Shell.escapeHtml(sigla)}"
                         >
                             Como participar
                         </button>
@@ -273,6 +277,7 @@
                                 data-action="save"
                                 data-sigla="${Shell.escapeHtml(sigla)}"
                                 aria-pressed="${saved ? 'true' : 'false'}"
+                                aria-label="${saved ? 'Salva' : 'Salvar'}: ${Shell.escapeHtml(sigla)} na Minha Rota"
                             >
                                 ${Shell.icon(saved ? 'bookmark-filled' : 'bookmark', 'icon--sm')}
                                 <span>${saved ? 'Salva' : 'Salvar'}</span>
@@ -283,6 +288,7 @@
                                 data-action="compare"
                                 data-sigla="${Shell.escapeHtml(sigla)}"
                                 aria-pressed="${compared ? 'true' : 'false'}"
+                                aria-label="${compared ? 'Comparando' : 'Comparar'}: ${Shell.escapeHtml(sigla)}"
                             >
                                 ${Shell.icon('compare', 'icon--sm')}
                                 <span>${compared ? 'Comparando' : 'Comparar'}</span>
@@ -357,7 +363,7 @@
                 <div class="alert-box alert-box--emerald">
                     ${Shell.icon('check', 'icon--sm')}
                     <div>
-                        <strong>Você pode participar!</strong>
+                        <strong>Sua série pode participar</strong>
                         <p>${Shell.escapeHtml(elig.reason)}</p>
                     </div>
                 </div>
@@ -420,12 +426,12 @@
                 </button>
                 <button type="button" class="btn btn--whatsapp btn--block" id="panel-btn-whatsapp">
                     ${Shell.icon('whatsapp', 'icon--sm')}
-                    Avisar professor no WhatsApp
+                    Avisar no WhatsApp
                 </button>
                 ${siteUrl !== '#' ? `
                     <a class="btn btn--secondary btn--block" href="${Shell.escapeHtml(siteUrl)}" target="_blank" rel="noopener noreferrer">
                         ${Shell.icon('external', 'icon--sm')}
-                        Abrir site oficial
+                        Abrir site oficial<span class="sr-only"> (abre em nova aba)</span>
                     </a>
                 ` : ''}
                 <a class="btn btn--ghost btn--block" href="${Shell.escapeHtml(provasHref)}">
@@ -547,15 +553,44 @@
         document.getElementById('btn-clear-filters')?.addEventListener('click', clearFilters);
         document.getElementById('btn-empty-clear')?.addEventListener('click', clearFilters);
 
+        function captureInteractiveFocus() {
+            const active = document.activeElement;
+            if (!active) return null;
+            if (active.id === 'panel-btn-save' || active.id === 'panel-btn-dossier' || active.id === 'panel-btn-whatsapp') {
+                return { kind: 'id', value: active.id };
+            }
+            if (active.dataset && active.dataset.action && active.dataset.sigla) {
+                return { kind: 'card-action', action: active.dataset.action, sigla: active.dataset.sigla };
+            }
+            return null;
+        }
+
+        function restoreInteractiveFocus(snapshot) {
+            if (!snapshot) return;
+            if (snapshot.kind === 'id') {
+                document.getElementById(snapshot.value)?.focus();
+                return;
+            }
+            if (snapshot.kind === 'card-action') {
+                const match = Array.from(document.querySelectorAll('#cards-container [data-action][data-sigla]'))
+                    .find((el) => el.dataset.action === snapshot.action && el.dataset.sigla === snapshot.sigla);
+                match?.focus();
+            }
+        }
+
         document.addEventListener('co:rota-change', () => {
+            const focusSnapshot = captureInteractiveFocus();
             const filtered = getFilteredItems(false);
             renderCards(filtered);
             renderActionPanel();
+            restoreInteractiveFocus(focusSnapshot);
         });
 
         document.addEventListener('co:compare-change', () => {
+            const focusSnapshot = captureInteractiveFocus();
             const filtered = getFilteredItems(false);
             renderCards(filtered);
+            restoreInteractiveFocus(focusSnapshot);
         });
     }
 

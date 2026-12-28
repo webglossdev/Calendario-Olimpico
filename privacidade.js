@@ -77,7 +77,7 @@
             el.textContent = 'Minha Rota (0)';
         });
 
-        Shell.toast('Todos os dados salvos neste aparelho foram apagados.');
+        Shell.toast('Dados salvos neste navegador foram apagados.');
     }
 
     function init() {
@@ -92,17 +92,30 @@
                 Shell.setTheme(mode);
                 syncThemeButtons();
                 const labels = { system: 'Sistema (padrão)', light: 'Claro', dark: 'Escuro' };
-                Shell.toast(`Tema alterado para: ${labels[mode] || mode}.`);
+                Shell.toast(`Tema alterado para ${labels[mode] || mode}.`);
             });
         });
 
         document.getElementById('export-data-btn')?.addEventListener('click', exportLocalData);
 
         const dialog = document.getElementById('wipe-confirm-dialog');
-        document.getElementById('wipe-data-btn')?.addEventListener('click', () => {
+        const wipeTrigger = document.getElementById('wipe-data-btn');
+        let lastWipeTrigger = null;
+
+        wipeTrigger?.addEventListener('click', () => {
             if (dialog && typeof dialog.showModal === 'function') {
+                lastWipeTrigger = document.activeElement || wipeTrigger;
                 dialog.showModal();
             }
+        });
+
+        dialog?.addEventListener('close', () => {
+            if (lastWipeTrigger && lastWipeTrigger.isConnected) {
+                lastWipeTrigger.focus();
+            } else {
+                wipeTrigger?.focus();
+            }
+            lastWipeTrigger = null;
         });
 
         dialog?.querySelectorAll('[data-close-wipe]').forEach((btn) => {

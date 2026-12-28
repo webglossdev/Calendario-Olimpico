@@ -17,8 +17,8 @@ const banner = [
   '// Arquivo gerado automaticamente por scripts/sync-data.mjs — não edite manualmente.',
   '// Fontes: dados.json e programas.json',
   "window.CALENDARIO_SCHEMA_VERSION = '2027.1';",
-  `window.OLIMPIADAS_DATA = ${JSON.stringify(olimpiadas, null, 2)};`,
-  `window.PROGRAMAS_CIENTIFICOS_DATA = ${JSON.stringify(programas, null, 2)};`,
+  `window.OLIMPIADAS_DATA = ${JSON.stringify(olimpiadas)};`,
+  `window.PROGRAMAS_CIENTIFICOS_DATA = ${JSON.stringify(programas)};`,
   ''
 ].join('\n');
 

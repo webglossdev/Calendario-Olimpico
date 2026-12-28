@@ -53,13 +53,14 @@ Qualquer escola, aplicativo, projeto estudantil ou secretaria de educação pode
   - `?tipo=olimpiada|feira|maratona` — filtra pelo tipo de competição.
   - `?gratuita=true|false|sim|nao` — filtra por gratuidade (também aceita `1`/`0`).
   - `?search=astronomia` — busca textual em sigla, nome e descrição.
+- **Descoberta para agentes e imagem social:** [llms.txt](llms.txt) (resumo em Markdown), [openapi.json](openapi.json) (especificação OpenAPI 3.1.0), [.well-known/api-catalog](.well-known/api-catalog) (RFC 9727 `linkset+json`), [og-cover.png](og-cover.png) e [og-cover.svg](og-cover.svg) (capas Open Graph).
 
 ### Exemplo de resposta
 
 ```json
 {
   "api": "Calendário Olímpico REST API",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "license": "GNU Affero General Public License v3.0 (GNU AGPLv3)",
   "terms_and_notice": "O uso desta API em serviços de rede exige que o serviço derivado mantenha seu código aberto sob a GNU AGPLv3 (Seção 13).",
   "total_items": 1,
@@ -67,9 +68,10 @@ Qualquer escola, aplicativo, projeto estudantil ou secretaria de educação pode
     {
       "id": "obmep2026",
       "sigla": "OBMEP",
-      "nome": "Olimpíada Brasileira de Matemática das Escolas Públicas",
+      "nome": "Olimpíada Brasileira de Matemática das Escolas Públicas e Privadas",
       "tipo": "olimpiada",
-      "gratuita": true,
+      "gratuita": false,
+      "escola_publica_gratuita": true,
       "materias": ["Matemática"],
       "nivel_escolar": ["Ensino Fundamental II", "Ensino Médio"],
       "eventos": []

@@ -223,6 +223,7 @@
 
     // ─── Toast Notification (aria-live="polite") ─────────────────────────────
     let toastTimeout = null;
+    let toastExitTimeout = null;
 
     function ensureToastContainer() {
         let container = document.getElementById('co-toast-container');
@@ -237,10 +238,25 @@
         return container;
     }
 
+    function dismissToast(el) {
+        if (!el || !el.parentNode) return;
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) {
+            el.remove();
+            return;
+        }
+        el.classList.add('is-leaving');
+        if (toastExitTimeout) clearTimeout(toastExitTimeout);
+        toastExitTimeout = setTimeout(() => {
+            if (el.parentNode) el.remove();
+        }, 170);
+    }
+
     function toast(message, actionLabel, onAction) {
         const container = ensureToastContainer();
-        container.innerHTML = '';
         if (toastTimeout) clearTimeout(toastTimeout);
+        if (toastExitTimeout) clearTimeout(toastExitTimeout);
+        container.innerHTML = '';
 
         const el = document.createElement('div');
         el.className = 'toast';
@@ -257,14 +273,14 @@
             btn.textContent = actionLabel;
             btn.addEventListener('click', () => {
                 onAction();
-                el.remove();
+                dismissToast(el);
             });
             el.appendChild(btn);
         }
 
         container.appendChild(el);
         toastTimeout = setTimeout(() => {
-            if (el.parentNode) el.remove();
+            dismissToast(el);
         }, actionLabel ? 5500 : 3200);
     }
 
@@ -288,6 +304,12 @@
         });
         document.querySelectorAll('[data-rota-badge-text]').forEach((el) => {
             el.textContent = `Minha Rota (${count})`;
+        });
+        document.querySelectorAll('[data-open-rota]').forEach((el) => {
+            const label = count === 1
+                ? 'Abrir Minha Rota (1 salva)'
+                : `Abrir Minha Rota (${count} salvas)`;
+            el.setAttribute('aria-label', label);
         });
     }
 
@@ -360,7 +382,7 @@
         }
 
         const chipsHtml = list.map((sigla) => (
-            `<span class="badge badge--cobalt" style="padding-right:4px;">${escapeHtml(sigla)} <button type="button" class="icon-btn" style="min-width:var(--tap-min);min-height:var(--tap-min);margin:-10px -8px -10px 0;" data-compare-remove="${escapeHtml(sigla)}" aria-label="Remover ${escapeHtml(sigla)} da comparação">${icon('close', 'icon--sm')}</button></span>`
+            `<span class="badge badge--cobalt" style="padding:0 0 0 10px;gap:2px;">${escapeHtml(sigla)} <button type="button" class="icon-btn" style="min-width:var(--tap-min);min-height:var(--tap-min);" data-compare-remove="${escapeHtml(sigla)}" aria-label="Remover ${escapeHtml(sigla)} da comparação">${icon('close', 'icon--sm')}</button></span>`
         )).join('');
 
         tray.innerHTML = `
@@ -374,10 +396,23 @@
             </div>
         `;
 
-        tray.querySelectorAll('[data-compare-remove]').forEach((btn) => {
-            btn.addEventListener('click', () => toggleCompare(btn.dataset.compareRemove));
+        tray.querySelectorAll('[data-compare-remove]').forEach((btn, idx) => {
+            btn.addEventListener('click', () => {
+                toggleCompare(btn.dataset.compareRemove);
+                const nextTray = document.getElementById('co-compare-tray');
+                if (nextTray) {
+                    const remaining = nextTray.querySelectorAll('[data-compare-remove]');
+                    const target = remaining[Math.min(idx, remaining.length - 1)] || nextTray.querySelector('[data-compare-open]');
+                    if (target) target.focus();
+                } else {
+                    document.getElementById('main-content')?.focus({ preventScroll: true });
+                }
+            });
         });
-        tray.querySelector('[data-compare-clear]')?.addEventListener('click', clearCompare);
+        tray.querySelector('[data-compare-clear]')?.addEventListener('click', () => {
+            clearCompare();
+            document.getElementById('main-content')?.focus({ preventScroll: true });
+        });
         tray.querySelector('[data-compare-open]')?.addEventListener('click', openCompareModal);
     }
 
@@ -541,11 +576,11 @@
 
         if (sigla === 'OBMEP') {
             if (school.includes('particular') || school.includes('privada')) {
-                feeNote = 'Escola particular: há taxa simbólica por faixa de alunos pagos pela escola (isenta para bolsistas conforme edital).';
+                feeNote = 'Escola particular: a escola paga uma taxa simbólica por faixa de alunos (isenção para bolsistas conforme o edital).';
                 stipendNote = 'Atenção: a bolsa PIC Jr. (R$ 300/mês) do CNPq é apenas para estudantes de escola pública. Alunos de escola particular podem participar das aulas do PIC sem bolsa e concorrer às medalhas e vagas olímpicas.';
             } else {
                 feeNote = '100% gratuita para estudantes de escolas públicas.';
-                stipendNote = 'Medalhistas nacionais de escola pública têm direito à bolsa PIC Jr. de R$ 300/mês (CNPq).';
+                stipendNote = 'Medalhistas nacionais de escola pública podem receber a bolsa PIC Jr. de R$ 300/mês (CNPq), conforme o edital.';
             }
         } else if (school.includes('particular') || school.includes('privada')) {
             if (normalize(custo).includes('taxa') || normalize(custo).includes('paga')) {
@@ -652,7 +687,7 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        toast(`Arquivo de agenda baixado (${list.length} olimpíada${list.length > 1 ? 's' : ''}).`);
+        toast(`Arquivo .ics baixado (${list.length} ${list.length === 1 ? 'competição' : 'competições'}).`);
     }
 
     // ─── Chrome Renderer (Header, Mobile Tabbar, Footer) ─────────────────────
@@ -696,7 +731,7 @@
                             ${icon(themeInfo.icon, 'icon--sm')}
                             <span class="theme-btn__label">${escapeHtml(themeInfo.label)}</span>
                         </button>
-                        <button type="button" class="rota-pill" data-open-rota aria-label="Abrir Minha Rota">
+                        <button type="button" class="rota-pill" data-open-rota aria-label="Abrir Minha Rota (${count} ${count === 1 ? 'salva' : 'salvas'})">
                             ${icon('bookmark-filled', 'icon--sm')}
                             <span class="rota-pill__label-full">Minha Rota</span>
                             <span class="rota-pill__count" data-rota-count>${count}</span>
@@ -742,7 +777,7 @@
                     <div class="site-footer__links">
                         <a class="site-footer__link" href="https://github.com/webglossdev/calendario-olimpico" target="_blank" rel="noopener noreferrer">
                             ${icon('github', 'icon--sm')}
-                            <span>GitHub</span>
+                            <span>GitHub<span class="sr-only"> (abre em nova aba)</span></span>
                         </a>
                         <a class="site-footer__link" href="glossario.html"${page === 'glossario' ? ' aria-current="page"' : ''}>
                             ${icon('help', 'icon--sm')}
@@ -778,21 +813,93 @@
         renderCompareTray();
     }
 
-    // ─── Dialog Helper ───────────────────────────────────────────────────────
-    function ensureDialog(id, className) {
+    // ─── Dialog Helper (ARIA + Return-Focus Stack) ─────────────────────────
+    const dialogReturnTargets = new WeakMap();
+    const openDialogStack = [];
+
+    function captureReturnTarget(el) {
+        if (!el || el === document.body || el === document.documentElement) return null;
+        const info = { el, fallbackSelector: null };
+        if (el.id) {
+            info.fallbackSelector = `#${el.id}`;
+        } else if (el.dataset && el.dataset.openSigla) {
+            info.fallbackSelector = `[data-open-sigla="${CSS.escape ? CSS.escape(el.dataset.openSigla) : el.dataset.openSigla}"]`;
+        } else if (el.dataset && el.dataset.mobileSigla) {
+            info.fallbackSelector = `[data-mobile-sigla="${CSS.escape ? CSS.escape(el.dataset.mobileSigla) : el.dataset.mobileSigla}"]`;
+        } else if (el.dataset && el.dataset.panelDossier) {
+            info.fallbackSelector = `[data-panel-dossier="${CSS.escape ? CSS.escape(el.dataset.panelDossier) : el.dataset.panelDossier}"]`;
+        } else if (el.hasAttribute('data-open-rota')) {
+            info.fallbackSelector = '[data-open-rota]';
+        } else if (el.hasAttribute('data-compare-open')) {
+            info.fallbackSelector = '[data-compare-open]';
+        }
+        return info;
+    }
+
+    function restoreDialogFocus(dialog) {
+        const idx = openDialogStack.lastIndexOf(dialog);
+        if (idx !== -1) openDialogStack.splice(idx, 1);
+
+        const target = dialogReturnTargets.get(dialog);
+        dialogReturnTargets.delete(dialog);
+
+        const topDialog = openDialogStack.length ? openDialogStack[openDialogStack.length - 1] : null;
+        let candidate = null;
+
+        if (target) {
+            if (target.el && target.el.isConnected && !target.el.closest('dialog:not([open])')) {
+                candidate = target.el;
+            } else if (target.fallbackSelector) {
+                try {
+                    const found = document.querySelector(target.fallbackSelector);
+                    if (found && !found.closest('dialog:not([open])')) candidate = found;
+                } catch (_err) {
+                    candidate = null;
+                }
+            }
+        }
+
+        if (candidate && (!topDialog || topDialog.contains(candidate))) {
+            candidate.focus();
+            return;
+        }
+
+        if (!topDialog) {
+            const main = document.getElementById('main-content');
+            if (main) main.focus({ preventScroll: true });
+        }
+    }
+
+    function ensureDialog(id, className, labelledBy) {
         let dialog = document.getElementById(id);
         if (!dialog) {
             dialog = document.createElement('dialog');
             dialog.id = id;
             dialog.className = className;
+            dialog.setAttribute('aria-modal', 'true');
+            if (labelledBy) dialog.setAttribute('aria-labelledby', labelledBy);
             document.body.appendChild(dialog);
             dialog.addEventListener('click', (e) => {
                 if (e.target === dialog) dialog.close();
             });
+            dialog.addEventListener('close', () => {
+                restoreDialogFocus(dialog);
+            });
         } else {
             dialog.className = className;
+            dialog.setAttribute('aria-modal', 'true');
+            if (labelledBy) dialog.setAttribute('aria-labelledby', labelledBy);
         }
         return dialog;
+    }
+
+    function showManagedDialog(dialog, triggerOverride) {
+        if (!dialog || dialog.open) return;
+        const trigger = triggerOverride !== undefined ? triggerOverride : document.activeElement;
+        const target = captureReturnTarget(trigger);
+        if (target) dialogReturnTargets.set(dialog, target);
+        openDialogStack.push(dialog);
+        dialog.showModal();
     }
 
     // ─── Print Coordinator Letter (A4) ───────────────────────────────────────
@@ -834,8 +941,8 @@
 
         area.innerHTML = `
             <div class="print-sheet__header">
-                <h1>Solicitação de Participação em Olimpíadas Científicas</h1>
-                <p style="font-size:12px;margin-top:4px;">Gerado pelo Calendário Olímpico (software livre · sem anúncios). Confirme sempre as datas finais nos sites oficiais.</p>
+                <h1>Pedido de participação em olimpíadas científicas</h1>
+                <p style="font-size:12px;margin-top:4px;">Gerado pelo Calendário Olímpico (gratuito e sem anúncios). As datas abaixo são de referência — confirme o edital oficial de cada competição antes de inscrever a turma.</p>
             </div>
             <div class="print-sheet__fields">
                 <div class="print-sheet__line"><strong>Nome:</strong></div>
@@ -843,22 +950,22 @@
                 <div class="print-sheet__line"><strong>Professor(a):</strong></div>
             </div>
             <p style="font-size:13px;margin:10px 0;">
-                Olá! Gostaria de verificar a possibilidade de nossa escola realizar a inscrição nas olimpíadas científicas abaixo.
-                Organizei as datas de referência e os links oficiais para facilitar a consulta da coordenação:
+                Olá! Gostaria de pedir a inscrição da nossa escola nas olimpíadas e feiras científicas abaixo.
+                Reuni as datas de referência e os sites oficiais para facilitar a consulta da coordenação:
             </p>
             <table class="print-sheet__table">
                 <thead>
                     <tr>
-                        <th>Olimpíada</th>
-                        <th>Datas de referência</th>
-                        <th>Regras de custo</th>
-                        <th>Site oficial</th>
+                        <th scope="col">Competição</th>
+                        <th scope="col">Datas de referência</th>
+                        <th scope="col">Custo</th>
+                        <th scope="col">Site oficial</th>
                     </tr>
                 </thead>
                 <tbody>${rowsHtml}</tbody>
             </table>
             <p style="font-size:11px;margin-top:16px;">
-                Assinatura do(a) estudante / responsável: ___________________________________________ &nbsp;&nbsp; Data: ____ / ____ / ______
+                Assinatura do(a) estudante ou responsável: ___________________________________________ &nbsp;&nbsp; Data: ____ / ____ / ______
             </p>
         `;
 
@@ -873,7 +980,7 @@
 
     // ─── Route Drawer (<dialog id="route-drawer">) ───────────────────────────
     function renderRouteDrawerContent() {
-        const dialog = ensureDialog('route-drawer', 'dialog-drawer');
+        const dialog = ensureDialog('route-drawer', 'dialog-drawer', 'route-drawer-title');
         const siglas = getRota();
         const items = siglas.map((s) => findItem(s) || { sigla: s, nome: 'Olimpíada salva' });
 
@@ -906,7 +1013,7 @@
                 <div class="empty-state">
                     ${icon('bookmark', 'icon--lg')}
                     <div class="empty-state__title">Sua rota ainda está vazia</div>
-                    <p class="empty-state__desc">Escolha olimpíadas para montar sua lista do ano, baixar as datas no celular e pedir inscrição na escola.</p>
+                    <p class="empty-state__desc">Salve olimpíadas para juntar as datas do ano, levar a lista no celular e pedir inscrição na escola.</p>
                     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);margin-top:var(--space-2);">
                         ${['OBMEP', 'OBA', 'OBI'].map((sigla) => (
                             `<button type="button" class="chip" data-drawer-quickadd="${sigla}">+ Começar com ${sigla}</button>`
@@ -918,7 +1025,7 @@
         dialog.innerHTML = `
             <div class="dialog__header">
                 <div>
-                    <h2 style="font-size:var(--text-xl);">Minha Rota (${siglas.length} salva${siglas.length === 1 ? '' : 's'})</h2>
+                    <h2 id="route-drawer-title" style="font-size:var(--text-xl);">Minha Rota (${siglas.length} salva${siglas.length === 1 ? '' : 's'})</h2>
                     <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Fica salva só no seu aparelho, sem cadastro.</p>
                 </div>
                 <button type="button" class="icon-btn" data-dialog-close aria-label="Fechar Minha Rota">${icon('close')}</button>
@@ -926,7 +1033,7 @@
             <div class="dialog__body">${listHtml}</div>
             <div class="dialog__footer">
                 <button type="button" class="btn btn--primary btn--block" data-drawer-ics ${items.length ? '' : 'disabled'}>
-                    ${icon('download', 'icon--sm')} Baixar datas no celular (.ics)
+                    ${icon('download', 'icon--sm')} Baixar datas (.ics)
                 </button>
                 <button type="button" class="btn btn--ghost btn--sm btn--block" data-drawer-ics-help>
                     ${icon('help', 'icon--sm')} Como abrir no celular?
@@ -941,22 +1048,34 @@
         `;
 
         dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
-        dialog.querySelectorAll('[data-drawer-remove]').forEach((btn) => {
+        dialog.querySelectorAll('[data-drawer-remove]').forEach((btn, idx) => {
             btn.addEventListener('click', () => {
                 removeRota(btn.dataset.drawerRemove);
                 renderRouteDrawerContent();
+                const remaining = dialog.querySelectorAll('[data-drawer-remove]');
+                const nextFocus = remaining[Math.min(idx, remaining.length - 1)]
+                    || dialog.querySelector('[data-drawer-quickadd]')
+                    || dialog.querySelector('[data-dialog-close]');
+                nextFocus?.focus();
             });
         });
-        dialog.querySelectorAll('[data-drawer-quickadd]').forEach((btn) => {
+        dialog.querySelectorAll('[data-drawer-quickadd]').forEach((btn, idx) => {
             btn.addEventListener('click', () => {
                 addRota(btn.dataset.drawerQuickadd);
                 renderRouteDrawerContent();
+                const removeBtns = dialog.querySelectorAll('[data-drawer-remove]');
+                const nextFocus = removeBtns[removeBtns.length - 1]
+                    || dialog.querySelectorAll('[data-drawer-quickadd]')[idx]
+                    || dialog.querySelector('[data-dialog-close]');
+                nextFocus?.focus();
             });
         });
         dialog.querySelectorAll('[data-drawer-dossier]').forEach((btn) => {
             btn.addEventListener('click', () => {
+                const savedOpener = dialogReturnTargets.get(dialog);
+                const returnEl = savedOpener && savedOpener.el ? savedOpener.el : null;
                 dialog.close();
-                openDossier(btn.dataset.drawerDossier);
+                openDossier(btn.dataset.drawerDossier, returnEl);
             });
         });
         dialog.querySelector('[data-drawer-ics]')?.addEventListener('click', () => downloadIcs(items));
@@ -966,20 +1085,22 @@
     }
 
     function openRouteDrawer() {
+        const trigger = document.activeElement;
         renderRouteDrawerContent();
         const dialog = document.getElementById('route-drawer');
-        if (dialog && !dialog.open) dialog.showModal();
+        showManagedDialog(dialog, trigger);
     }
 
     // ─── Dossier Modal (<dialog id="dossier-modal">, 4 ARIA Tabs) ────────────
-    function openDossier(sigla) {
+    function openDossier(sigla, returnTrigger) {
         const item = findItem(sigla);
         if (!item) {
             toast('Não encontramos os detalhes desta olimpíada.');
             return;
         }
 
-        const dialog = ensureDialog('dossier-modal', 'dialog-modal');
+        const trigger = returnTrigger !== undefined ? returnTrigger : document.activeElement;
+        const dialog = ensureDialog('dossier-modal', 'dialog-modal', 'dossier-modal-title');
         const status = getStatus(item);
         const saved = isSaved(item.sigla);
         const team = isTeamCompetition(item);
@@ -1019,7 +1140,7 @@
             const href = safeUrl(m.url);
             return `
                 <a class="link-row" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
-                    <span>${escapeHtml(m.titulo || m.url)}</span>
+                    <span>${escapeHtml(m.titulo || m.url)}<span class="sr-only"> (abre em nova aba)</span></span>
                     ${icon('external', 'icon--sm')}
                 </a>
             `;
@@ -1029,7 +1150,7 @@
             <div class="dialog__header">
                 <div>
                     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
-                        <h2 style="font-size:var(--text-2xl);">${escapeHtml(item.sigla)}</h2>
+                        <h2 id="dossier-modal-title" style="font-size:var(--text-2xl);">${escapeHtml(item.sigla)}</h2>
                         <span class="badge badge--${escapeHtml(status.tone)}">${escapeHtml(status.label)}</span>
                         <span class="badge badge--neutral">${team ? `${icon('users', 'icon--sm')} Em equipe` : `${icon('user', 'icon--sm')} Individual`}</span>
                     </div>
@@ -1039,13 +1160,13 @@
             </div>
             <div class="dialog__body">
                 <div class="tabs" role="tablist" aria-label="Seções de ${escapeHtml(item.sigla)}">
-                    <button type="button" class="tab" role="tab" id="tab-visao" aria-selected="true" aria-controls="panel-visao" tabindex="0">Visão Geral</button>
-                    <button type="button" class="tab" role="tab" id="tab-datas" aria-selected="false" aria-controls="panel-datas" tabindex="-1">Datas e Fases</button>
-                    <button type="button" class="tab" role="tab" id="tab-premios" aria-selected="false" aria-controls="panel-premios" tabindex="-1">Prêmios e Bolsas</button>
-                    <button type="button" class="tab" role="tab" id="tab-provas" aria-selected="false" aria-controls="panel-provas" tabindex="-1">Provas Anteriores</button>
+                    <button type="button" class="tab" role="tab" id="dossier-tab-visao" aria-selected="true" aria-controls="dossier-panel-visao" tabindex="0">Visão Geral</button>
+                    <button type="button" class="tab" role="tab" id="dossier-tab-datas" aria-selected="false" aria-controls="dossier-panel-datas" tabindex="-1">Datas e Fases</button>
+                    <button type="button" class="tab" role="tab" id="dossier-tab-premios" aria-selected="false" aria-controls="dossier-panel-premios" tabindex="-1">Prêmios e Bolsas</button>
+                    <button type="button" class="tab" role="tab" id="dossier-tab-provas" aria-selected="false" aria-controls="dossier-panel-provas" tabindex="-1">Provas Anteriores</button>
                 </div>
 
-                <div class="tabpanel" role="tabpanel" id="panel-visao" aria-labelledby="tab-visao" style="display:flex;flex-direction:column;gap:var(--space-4);">
+                <div class="tabpanel" role="tabpanel" id="dossier-panel-visao" aria-labelledby="dossier-tab-visao" style="display:flex;flex-direction:column;gap:var(--space-4);">
                     <p style="font-size:var(--text-sm);line-height:1.6;">${escapeHtml(item.descricao || '')}</p>
                     <div class="info-grid">
                         <div class="info-cell">
@@ -1077,33 +1198,33 @@
                     <div>
                         <h3 style="margin-bottom:var(--space-2);">Como pedir à minha escola</h3>
                         <ol class="steps-list">
-                            <li class="steps-list__item"><span class="steps-list__num">1</span><span>Salve a ${escapeHtml(item.sigla)} na sua <strong>Minha Rota</strong> para juntar datas e link oficial.</span></li>
-                            <li class="steps-list__item"><span class="steps-list__num">2</span><span>Mostre a folha A4 ou envie a mensagem pronta no WhatsApp para o(a) professor(a) da matéria ou coordenação.</span></li>
-                            <li class="steps-list__item"><span class="steps-list__num">3</span><span>A escola confere o prazo oficial e confirma a inscrição (ou avisa se você pode se inscrever por conta própria).</span></li>
+                            <li class="steps-list__item"><span class="steps-list__num">1</span><span>Salve a ${escapeHtml(item.sigla)} na sua <strong>Minha Rota</strong> para guardar as datas e o link oficial.</span></li>
+                            <li class="steps-list__item"><span class="steps-list__num">2</span><span>Imprima a folha A4 ou mande a mensagem pronta no WhatsApp para o professor ou professora da matéria ou para a coordenação.</span></li>
+                            <li class="steps-list__item"><span class="steps-list__num">3</span><span>A escola confere o prazo no edital oficial e confirma a inscrição (ou avisa se você pode se inscrever individualmente).</span></li>
                         </ol>
                     </div>
                 </div>
 
-                <div class="tabpanel" role="tabpanel" id="panel-datas" aria-labelledby="tab-datas" hidden style="display:flex;flex-direction:column;gap:var(--space-3);">
+                <div class="tabpanel" role="tabpanel" id="dossier-panel-datas" aria-labelledby="dossier-tab-datas" hidden style="display:flex;flex-direction:column;gap:var(--space-3);">
                     <div class="alert-box alert-box--cobalt">
                         ${icon('info')}
-                        <span>As datas de 2026 servem como referência para planejamento. Confirme sempre o edital atualizado no site oficial.</span>
+                        <span>As datas de 2026 servem apenas como referência para planejar 2027. Confirme sempre o edital atualizado no site oficial.</span>
                     </div>
                     ${eventsHtml}
                 </div>
 
-                <div class="tabpanel" role="tabpanel" id="panel-premios" aria-labelledby="tab-premios" hidden style="display:flex;flex-direction:column;gap:var(--space-3);">
+                <div class="tabpanel" role="tabpanel" id="dossier-panel-premios" aria-labelledby="dossier-tab-premios" hidden style="display:flex;flex-direction:column;gap:var(--space-3);">
                     ${item.incentivo ? `<div class="alert-box alert-box--emerald">${icon('trophy')}<span>${escapeHtml(item.incentivo)}</span></div>` : ''}
                     ${premiosHtml}
                 </div>
 
-                <div class="tabpanel" role="tabpanel" id="panel-provas" aria-labelledby="tab-provas" hidden style="display:flex;flex-direction:column;gap:var(--space-2);">
-                    <p class="muted" style="font-size:var(--text-sm);">Links oficiais e materiais gratuitos para estudar:</p>
+                <div class="tabpanel" role="tabpanel" id="dossier-panel-provas" aria-labelledby="dossier-tab-provas" hidden style="display:flex;flex-direction:column;gap:var(--space-2);">
+                    <p class="muted" style="font-size:var(--text-sm);">Provas anteriores e materiais gratuitos nos sites oficiais:</p>
                     ${materialsHtml}
                 </div>
 
                 <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);padding-top:var(--space-3);border-top:1px solid var(--border);">
-                    <button type="button" class="btn ${saved ? 'btn--secondary' : 'btn--primary'}" data-dossier-save>
+                    <button type="button" class="btn ${saved ? 'btn--secondary' : 'btn--primary'}" data-dossier-save aria-pressed="${saved ? 'true' : 'false'}">
                         ${icon(saved ? 'bookmark-filled' : 'bookmark', 'icon--sm')}
                         <span>${saved ? 'Salva na Minha Rota' : 'Salvar na Minha Rota'}</span>
                     </button>
@@ -1111,11 +1232,11 @@
                         ${icon('download', 'icon--sm')} Baixar datas (.ics)
                     </button>
                     <button type="button" class="btn btn--whatsapp" data-dossier-wa>
-                        ${icon('whatsapp', 'icon--sm')} Mandar para professor
+                        ${icon('whatsapp', 'icon--sm')} Avisar no WhatsApp
                     </button>
                     ${siteUrl !== '#' ? `
                         <a class="btn btn--ghost" href="${escapeHtml(siteUrl)}" target="_blank" rel="noopener noreferrer">
-                            Site oficial ${icon('external', 'icon--sm')}
+                            Site oficial<span class="sr-only"> (abre em nova aba)</span> ${icon('external', 'icon--sm')}
                         </a>
                     ` : ''}
                 </div>
@@ -1158,12 +1279,13 @@
             const nowSaved = toggleRota(item.sigla);
             const btn = e.currentTarget;
             btn.className = `btn ${nowSaved ? 'btn--secondary' : 'btn--primary'}`;
+            btn.setAttribute('aria-pressed', nowSaved ? 'true' : 'false');
             btn.innerHTML = `${icon(nowSaved ? 'bookmark-filled' : 'bookmark', 'icon--sm')}<span>${nowSaved ? 'Salva na Minha Rota' : 'Salvar na Minha Rota'}</span>`;
         });
         dialog.querySelector('[data-dossier-ics]')?.addEventListener('click', () => downloadIcs([item], `${normalize(item.sigla)}-datas.ics`));
         dialog.querySelector('[data-dossier-wa]')?.addEventListener('click', () => openWhatsAppModal([item.sigla]));
 
-        if (!dialog.open) dialog.showModal();
+        showManagedDialog(dialog, trigger);
     }
 
     // ─── WhatsApp Message Builder Modal ──────────────────────────────────────
@@ -1176,19 +1298,20 @@
         }).join('\n');
 
         if (audience === 'familia') {
-            return `Oi, mãe/pai! Quero participar destas olimpíadas científicas neste ano:\n\n${bulletLines}\n\nOrganizei as datas no Calendário Olímpico (gratuito e sem anúncios). Podemos ver juntos com a escola?`;
+            return `Oi! Quero participar destas olimpíadas científicas neste ano:\n\n${bulletLines}\n\nSalvei as datas de referência pelo Calendário Olímpico (gratuito e sem anúncios). Podemos ver isso juntos com a escola?`;
         }
         if (audience === 'turma') {
-            return `Pessoal, bora montar nossa lista de olimpíadas científicas deste ano?\n\n${bulletLines}\n\nDá para salvar as datas no celular e acompanhar tudo pelo Calendário Olímpico.`;
+            return `Pessoal, vamos participar destas olimpíadas científicas neste ano?\n\n${bulletLines}\n\nDá para salvar as datas no celular e conferir os editais pelo Calendário Olímpico.`;
         }
-        return `Olá, professor(a)! Gostaria de pedir ajuda para verificar a inscrição da nossa escola nestas olimpíadas científicas:\n\n${bulletLines}\n\nPosso levar uma folha A4 com as datas de referência e os links oficiais. Muito obrigado(a)!`;
+        return `Olá, professor(a)! Gostaria de saber se nossa escola pode fazer a inscrição nestas olimpíadas científicas:\n\n${bulletLines}\n\nSe ajudar, posso levar uma folha A4 com as datas de referência e os links oficiais. Obrigado(a)!`;
     }
 
     function openWhatsAppModal(siglas) {
+        const trigger = document.activeElement;
         const items = (Array.isArray(siglas) && siglas.length ? siglas : getRota())
             .map(findItem)
             .filter(Boolean);
-        const dialog = ensureDialog('wa-modal', 'dialog-modal dialog-modal--sm');
+        const dialog = ensureDialog('wa-modal', 'dialog-modal dialog-modal--sm', 'wa-modal-title');
         let audience = 'professor';
 
         const render = () => {
@@ -1200,26 +1323,26 @@
             dialog.innerHTML = `
                 <div class="dialog__header">
                     <div>
-                        <h2 style="font-size:var(--text-xl);">Mandar no WhatsApp</h2>
-                        <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Edite o texto como preferir antes de enviar.</p>
+                        <h2 id="wa-modal-title" style="font-size:var(--text-xl);">Mandar no WhatsApp</h2>
+                        <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Edite o texto como quiser antes de enviar. Confira as datas nos sites oficiais.</p>
                     </div>
                     <button type="button" class="icon-btn" data-dialog-close aria-label="Fechar">${icon('close')}</button>
                 </div>
                 <div class="dialog__body">
                     <div class="segmented" role="group" aria-label="Escolher destinatário" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);">
                         <button type="button" class="segmented__btn" data-wa-aud="professor" aria-pressed="${audience === 'professor'}">Professor(a)</button>
-                        <button type="button" class="segmented__btn" data-wa-aud="familia" aria-pressed="${audience === 'familia'}">Mãe/Pai</button>
-                        <button type="button" class="segmented__btn" data-wa-aud="turma" aria-pressed="${audience === 'turma'}">Grupo da turma</button>
+                        <button type="button" class="segmented__btn" data-wa-aud="familia" aria-pressed="${audience === 'familia'}">Família</button>
+                        <button type="button" class="segmented__btn" data-wa-aud="turma" aria-pressed="${audience === 'turma'}">Turma</button>
                     </div>
                     <label class="sr-only" for="wa-textarea">Mensagem pronta para WhatsApp</label>
                     <textarea id="wa-textarea" class="textarea-field">${escapeHtml(text)}</textarea>
                     <div id="wa-feedback" class="muted" style="font-size:var(--text-xs);" aria-live="polite"></div>
                     <div style="display:flex;flex-direction:column;gap:var(--space-2);">
                         <a id="wa-send-link" class="btn btn--whatsapp btn--block" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">
-                            ${icon('whatsapp', 'icon--sm')} Abrir no WhatsApp
+                            ${icon('whatsapp', 'icon--sm')} Abrir no WhatsApp<span class="sr-only"> (abre em nova aba)</span>
                         </a>
                         <button type="button" class="btn btn--secondary btn--block" data-wa-copy>
-                            ${icon('check', 'icon--sm')} Copiar texto
+                            ${icon('check', 'icon--sm')} Copiar mensagem
                         </button>
                         <button type="button" class="btn btn--ghost btn--sm btn--block" data-wa-ics-help>
                             ${icon('help', 'icon--sm')} Como abrir as datas (.ics) no celular?
@@ -1248,14 +1371,14 @@
                 const value = textarea ? textarea.value : text;
                 try {
                     await navigator.clipboard.writeText(value);
-                    if (feedback) feedback.textContent = 'Texto copiado! Agora é só colar no WhatsApp.';
-                    toast('Texto copiado!');
+                    if (feedback) feedback.textContent = 'Mensagem copiada. Cole no WhatsApp.';
+                    toast('Mensagem copiada! Cole no WhatsApp.');
                 } catch (_err) {
                     if (textarea) {
                         textarea.select();
                         document.execCommand('copy');
                     }
-                    if (feedback) feedback.textContent = 'Texto selecionado. Copie e cole no WhatsApp.';
+                    if (feedback) feedback.textContent = 'Mensagem selecionada. Copie e cole no WhatsApp.';
                 }
             });
 
@@ -1264,51 +1387,53 @@
         };
 
         render();
-        if (!dialog.open) dialog.showModal();
+        showManagedDialog(dialog, trigger);
     }
 
     // ─── ICS Helper Modal ────────────────────────────────────────────────────
     function openIcsHelper() {
-        const dialog = ensureDialog('ics-help-modal', 'dialog-modal dialog-modal--sm');
+        const trigger = document.activeElement;
+        const dialog = ensureDialog('ics-help-modal', 'dialog-modal dialog-modal--sm', 'ics-help-modal-title');
         dialog.innerHTML = `
             <div class="dialog__header">
                 <div>
-                    <h2 style="font-size:var(--text-xl);">Como abrir as datas (.ics) no celular</h2>
-                    <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">É rápido e funciona na maioria dos aparelhos.</p>
+                    <h2 id="ics-help-modal-title" style="font-size:var(--text-xl);">Como abrir as datas (.ics) no celular</h2>
+                    <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Três passos simples para colocar as datas na sua agenda.</p>
                 </div>
                 <button type="button" class="icon-btn" data-dialog-close aria-label="Fechar">${icon('close')}</button>
             </div>
             <div class="dialog__body">
                 <ol class="steps-list">
-                    <li class="steps-list__item"><span class="steps-list__num">1</span><div><strong>Android:</strong> baixe o arquivo, toque na notificação do download e escolha <em>Google Agenda</em>. Depois toque em <strong>Adicionar tudo</strong>.</div></li>
-                    <li class="steps-list__item"><span class="steps-list__num">2</span><div><strong>iPhone (iOS):</strong> toque no arquivo baixado em <em>Arquivos</em> ou no Safari e confirme em <strong>Adicionar ao Calendário</strong>.</div></li>
-                    <li class="steps-list__item"><span class="steps-list__num">3</span><div><strong>Computador:</strong> no <em>Google Agenda</em>, clique na engrenagem → <strong>Configurações → Importar e exportar</strong> e selecione o arquivo <code>.ics</code>.</div></li>
+                    <li class="steps-list__item"><span class="steps-list__num">1</span><div><strong>Android:</strong> baixe o arquivo, toque no aviso de download concluído e escolha <em>Google Agenda</em>. Depois toque em <strong>Adicionar tudo</strong>.</div></li>
+                    <li class="steps-list__item"><span class="steps-list__num">2</span><div><strong>iPhone (iOS):</strong> abra o arquivo baixado no app <em>Arquivos</em> ou direto pelo Safari e toque em <strong>Adicionar ao Calendário</strong>.</div></li>
+                    <li class="steps-list__item"><span class="steps-list__num">3</span><div><strong>Computador:</strong> no <em>Google Agenda</em>, abra a engrenagem → <strong>Configurações → Importar e exportar</strong>, escolha o arquivo <code>.ics</code> e clique em <strong>Importar</strong>.</div></li>
                 </ol>
                 <div class="alert-box alert-box--cobalt">
                     ${icon('info')}
-                    <span>Dica: sempre confira o edital oficial perto da data, pois as organizações podem ajustar prazos.</span>
+                    <span>As datas de 2026 servem como referência. Confira sempre o edital oficial perto da prova, porque os prazos podem mudar.</span>
                 </div>
                 <button type="button" class="btn btn--primary btn--block" data-dialog-close>Entendi</button>
             </div>
         `;
         dialog.querySelectorAll('[data-dialog-close]').forEach((btn) => btn.addEventListener('click', () => dialog.close()));
-        if (!dialog.open) dialog.showModal();
+        showManagedDialog(dialog, trigger);
     }
 
     // ─── Compare Modal (up to 3 items) ───────────────────────────────────────
     function openCompareModal() {
+        const trigger = document.activeElement;
         const list = getCompare().map(findItem).filter(Boolean);
         if (!list.length) {
             toast('Selecione até 3 olimpíadas para comparar.');
             return;
         }
-        const dialog = ensureDialog('compare-modal', 'dialog-modal');
+        const dialog = ensureDialog('compare-modal', 'dialog-modal', 'compare-modal-title');
 
         const rows = [
-            { label: 'Ano / Situação', fn: (it) => getStatus(it).label },
-            { label: 'Tipo / Matéria', fn: (it) => (it.materias || []).join(', ') || 'Geral' },
-            { label: 'Individual ou Equipe', fn: (it) => (isTeamCompetition(it) ? 'Em equipe' : 'Individual') },
-            { label: 'Custo (pública / particular)', fn: (it) => it.como_funciona?.custo || 'Consulte edital oficial' },
+            { label: 'Situação', fn: (it) => getStatus(it).label },
+            { label: 'Matérias', fn: (it) => (it.materias || []).join(', ') || 'Geral' },
+            { label: 'Participação', fn: (it) => (isTeamCompetition(it) ? 'Em equipe' : 'Individual') },
+            { label: 'Custo', fn: (it) => it.como_funciona?.custo || 'Consulte edital oficial' },
             { label: 'Como se inscrever', fn: (it) => it.como_funciona?.inscricao || 'Consulte site oficial' },
             { label: 'Bolsa / Vaga', fn: (it) => (it.premiacoes_resumo || []).slice(0, 2).join(' · ') || 'Medalhas e certificados' }
         ];
@@ -1316,8 +1441,8 @@
         dialog.innerHTML = `
             <div class="dialog__header">
                 <div>
-                    <h2 style="font-size:var(--text-xl);">Comparar olimpíadas (${list.length})</h2>
-                    <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Veja lado a lado para escolher sua rota.</p>
+                    <h2 id="compare-modal-title" style="font-size:var(--text-xl);">Comparar olimpíadas (${list.length})</h2>
+                    <p class="muted" style="font-size:var(--text-sm);margin-top:2px;">Veja lado a lado para decidir o que entra na sua rota.</p>
                 </div>
                 <button type="button" class="icon-btn" data-dialog-close aria-label="Fechar comparação">${icon('close')}</button>
             </div>
@@ -1326,14 +1451,14 @@
                     <table class="compare-table">
                         <thead>
                             <tr>
-                                <th>Critério</th>
-                                ${list.map((it) => `<th>${escapeHtml(it.sigla)}</th>`).join('')}
+                                <th scope="col">Critério</th>
+                                ${list.map((it) => `<th scope="col">${escapeHtml(it.sigla)}</th>`).join('')}
                             </tr>
                         </thead>
                         <tbody>
                             ${rows.map((r) => `
                                 <tr>
-                                    <th>${escapeHtml(r.label)}</th>
+                                    <th scope="row">${escapeHtml(r.label)}</th>
                                     ${list.map((it) => `<td>${escapeHtml(r.fn(it))}</td>`).join('')}
                                 </tr>
                             `).join('')}
@@ -1352,7 +1477,7 @@
             clearCompare();
             dialog.close();
         });
-        if (!dialog.open) dialog.showModal();
+        showManagedDialog(dialog, trigger);
     }
 
     function wipeAll() {
@@ -1360,7 +1485,7 @@
             try { window.localStorage.removeItem(k); } catch (_err) { /* ignore */ }
         });
         applyTheme('system');
-        updateRotaBadges();
+        syncRotaBadges();
         renderCompareTray();
         if (document.getElementById('route-drawer')?.open) {
             renderRouteDrawerContent();

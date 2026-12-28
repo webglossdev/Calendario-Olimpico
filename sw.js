@@ -4,7 +4,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 'use strict';
 
-const CACHE_NAME = 'co-v2027-1';
+const CACHE_NAME = 'co-v2027-2';
 
 const PRECACHE_ASSETS = [
     './',
@@ -49,27 +49,35 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
     const req = event.request;
-    if (req.method !== 'GET') return;
+    if (req.method !== 'GET' || req.headers.has('range')) return;
 
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
-    if (url.pathname.startsWith('/api/')) return;
+    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/.well-known/') || url.pathname.endsWith('/sw.js')) return;
 
     const isHtml = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/';
     const isJson = url.pathname.endsWith('.json');
     const isStaticAsset = /\.(css|js)$/i.test(url.pathname);
 
     if (isHtml || isJson) {
+        const cacheKey = isHtml ? url.pathname : req;
         event.respondWith(
             fetch(req)
                 .then((res) => {
-                    if (res && res.ok) {
+                    if (res && res.ok && res.type === 'basic') {
                         const copy = res.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+                        caches.open(CACHE_NAME)
+                            .then((cache) => cache.put(cacheKey, copy))
+                            .catch(() => {});
                     }
                     return res;
                 })
-                .catch(() => caches.match(req).then((cached) => cached || (isHtml ? caches.match('index.html') : undefined)))
+                .catch(() =>
+                    caches.match(cacheKey)
+                        .then((cached) => cached || (isHtml ? caches.match(req, { ignoreSearch: true }) : undefined))
+                        .then((cached) => cached || (isHtml ? caches.match('index.html') : undefined))
+                        .then((cached) => cached || Response.error())
+                )
         );
         return;
     }
@@ -79,14 +87,21 @@ self.addEventListener('fetch', (event) => {
             caches.match(req).then((cached) => {
                 const networkFetch = fetch(req)
                     .then((res) => {
-                        if (res && res.ok) {
+                        if (res && res.ok && res.type === 'basic') {
                             const copy = res.clone();
-                            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+                            caches.open(CACHE_NAME)
+                                .then((cache) => cache.put(req, copy))
+                                .catch(() => {});
                         }
                         return res;
                     })
-                    .catch(() => cached);
-                return cached || networkFetch;
+                    .catch(() => cached || Response.error());
+
+                if (cached) {
+                    event.waitUntil(networkFetch);
+                    return cached;
+                }
+                return networkFetch;
             })
         );
     }

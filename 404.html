@@ -7,11 +7,30 @@
     <meta name="theme-color" content="#0037B0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
     <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230037B0'/%3E%3Cpath d='M96 42l12 36 36 12-36 12-12 36-12-36-36-12 36-12z' fill='%23F8F9FF'/%3E%3Ccircle cx='138' cy='58' r='10' fill='%237CE5FF'/%3E%3C/svg%3E">
     <script src="theme-init.js"></script>
     <title>Página não encontrada — Calendário Olímpico</title>
-    <meta name="description" content="Não encontramos essa página ou prova. Busque uma olimpíada ou volte para Explorar, Datas 2027 ou Provas anteriores.">
+    <meta name="description" content="Não encontramos essa página ou prova. Busque uma olimpíada pelo nome ou volte para Explorar, Datas 2027, Provas anteriores e Bolsas.">
+    <meta name="robots" content="noindex, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Calendário Olímpico">
+    <meta property="og:title" content="Página não encontrada — Calendário Olímpico">
+    <meta property="og:description" content="Não encontramos essa página ou prova. Busque uma olimpíada pelo nome ou volte para Explorar, Datas 2027, Provas anteriores e Bolsas.">
+    <meta property="og:image" content="https://calendarioolimpico.com.br/og-cover.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calendário Olímpico 2027 — 46 olimpíadas e feiras, 16 bolsas e vagas, gratuito e sem anúncios">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Página não encontrada — Calendário Olímpico">
+    <meta name="twitter:description" content="Não encontramos essa página ou prova. Busque uma olimpíada pelo nome ou volte para Explorar, Datas 2027, Provas anteriores e Bolsas.">
+    <meta name="twitter:image" content="https://calendarioolimpico.com.br/og-cover.png">
+    <meta name="twitter:image:alt" content="Calendário Olímpico 2027 — 46 olimpíadas e feiras, 16 bolsas e vagas, gratuito e sem anúncios">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="tokens.css">
+    <link rel="preload" as="style" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="styles.css">
@@ -59,9 +78,9 @@
                     <div>
                         <div class="hero-bento__eyebrow">
                             <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
-                            <span>Erro 404 · Caminho não encontrado</span>
+                            <span>Erro 404 · Página não encontrada</span>
                         </div>
-                        <h1 id="not-found-title" class="hero-bento__title">Ops! Não encontramos essa página ou prova</h1>
+                        <h1 id="not-found-title" class="hero-bento__title">Não encontramos essa página</h1>
                         <p class="hero-bento__desc">
                             O link pode ter mudado de endereço ou sido digitado errado. Busque uma olimpíada pelo nome ou escolha um dos atalhos abaixo.
                         </p>
@@ -70,7 +89,7 @@
                             <div class="search-field">
                                 <svg class="icon search-field__icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
                                 <label for="not-found-q" class="sr-only">Buscar olimpíada</label>
-                                <input type="search" id="not-found-q" name="q" class="search-field__input" placeholder="Buscar prova (ex: OBMEP, OBI, OBA)..." autocomplete="off">
+                                <input type="search" id="not-found-q" name="q" class="search-field__input" placeholder="Buscar prova (ex.: OBMEP, OBI, OBA)..." autocomplete="off" spellcheck="false">
                             </div>
                             <button type="submit" class="btn btn--primary">Buscar prova</button>
                         </form>
@@ -88,7 +107,7 @@
                     </a>
                     <a href="provas.html" class="btn btn--secondary recovery-btn">
                         <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg>
-                        <span>Provas anteriores</span>
+                        <span>Ver provas e guias</span>
                     </a>
                 </nav>
             </div>

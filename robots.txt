@@ -1,4 +1,33 @@
 User-agent: *
 Allow: /
+Allow: /api/olimpiadas
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://calendarioolimpico.com.br/sitemap.xml
+# llms.txt: https://calendarioolimpico.com.br/llms.txt

@@ -187,7 +187,7 @@
 
         const rowsHtml = filtered.map((item) => {
             const sigla = String(item.sigla || '');
-            const sub = item.gratuita ? 'Gratuita' : (item.escola_publica_gratuita ? 'Grátis pública' : 'Com taxa');
+            const sub = item.gratuita ? 'Gratuita' : (item.escola_publica_gratuita ? 'Grátis na pública' : 'Com taxa');
 
             const cellsHtml = MONTHS.map((_m, monthIdx) => {
                 const bars = getMonthBarsForItem(item, monthIdx);
@@ -198,7 +198,7 @@
             }).join('');
 
             return `
-                <div class="timeline-desktop__row" role="row" tabindex="0" data-open-sigla="${Shell.escapeHtml(sigla)}" aria-label="Abrir ficha de ${Shell.escapeHtml(sigla)}">
+                <div class="timeline-desktop__row" role="row" tabindex="0" data-open-sigla="${Shell.escapeHtml(sigla)}" aria-label="Abrir ficha de ${Shell.escapeHtml(sigla)} (${Shell.escapeHtml(sub)})">
                     <div class="timeline-desktop__label" role="rowheader">
                         <div class="timeline-desktop__sigla">
                             <span>${Shell.escapeHtml(sigla)}</span>
@@ -299,7 +299,7 @@
     function syncControls() {
         const rotaCount = Shell.getRota().length;
         const rotaLabel = document.getElementById('cal-only-rota-label');
-        if (rotaLabel) rotaLabel.textContent = `Apenas Minha Rota (${rotaCount})`;
+        if (rotaLabel) rotaLabel.textContent = `Só Minha Rota (${rotaCount})`;
 
         const freeBtn = document.getElementById('cal-only-free');
         if (freeBtn) {
@@ -398,7 +398,7 @@
         document.getElementById('btn-download-ics')?.addEventListener('click', () => {
             const filtered = getFilteredItems();
             if (!filtered.length) {
-                Shell.toast('Nenhuma competição filtrada para baixar.');
+                Shell.toast('Nenhuma competição nos filtros atuais para baixar.');
                 return;
             }
             Shell.downloadIcs(filtered, 'calendario-olimpico-2027.ics');
@@ -407,7 +407,7 @@
         document.getElementById('btn-google-cal')?.addEventListener('click', () => {
             const filtered = getFilteredItems();
             if (!filtered.length) {
-                Shell.toast('Nenhuma competição filtrada para adicionar.');
+                Shell.toast('Nenhuma competição nos filtros atuais para baixar.');
                 return;
             }
             Shell.downloadIcs(filtered, 'calendario-olimpico-2027-google.ics');

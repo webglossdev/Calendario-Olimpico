@@ -19,7 +19,7 @@
             badge: 'Matemática · Iniciante',
             badgeTone: 'cobalt',
             title: 'Trilha OBMEP e OBM (do zero à 2ª Fase)',
-            desc: 'Roteiro feito por medalhistas explicando aritmética, geometria e combinatória sem decoreba, com listas comentadas por nível.',
+            desc: 'Roteiro feito por medalhistas explicando aritmética, geometria e combinatória sem decorar fórmulas, com listas comentadas por nível.',
             links: [
                 { titulo: 'Guia de Estudos OBMEP (NOIC)', url: 'https://noic.com.br/olimpiadas/matematica/guia-obmep/' },
                 { titulo: 'Portal da Matemática da OBMEP', url: 'https://portaldaobmep.impa.br/' },
@@ -40,7 +40,7 @@
             badge: 'Física · Química · Ciências',
             badgeTone: 'amber',
             title: 'Trilha de Ciências da Natureza (OBF, OBQ e ONC)',
-            desc: 'Dicas de como resolver problemas discursivos, organizar unidades de medida e estudar com provas anteriores passo a passo.',
+            desc: 'Dicas de como responder questões escritas (discursivas), organizar unidades de medida e estudar com provas anteriores passo a passo.',
             links: [
                 { titulo: 'Guia de Física (NOIC)', url: 'https://noic.com.br/olimpiadas/fisica/' },
                 { titulo: 'Guia de Química (NOIC)', url: 'https://noic.com.br/olimpiadas/quimica/' }
@@ -63,7 +63,7 @@
             sigla: 'Neps Academy',
             tag: 'Programação',
             tone: 'emerald',
-            desc: 'Plataforma brasileira com aulas curtas, exercícios de lógica e correção automática de código para treinar para a OBI.',
+            desc: 'Plataforma brasileira com aulas curtas, exercícios de lógica e correção na hora dos exercícios de programação para treinar para a OBI.',
             url: 'https://neps.academy/',
             cta: 'Abrir Neps Academy'
         },
@@ -229,7 +229,7 @@
 
         const rotaCount = Shell.getRota().length;
         const rotaLabel = document.getElementById('provas-rota-label');
-        if (rotaLabel) rotaLabel.textContent = `Apenas Minha Rota (${rotaCount})`;
+        if (rotaLabel) rotaLabel.textContent = `Só Minha Rota (${rotaCount})`;
     }
 
     function renderList(filtered) {
@@ -268,45 +268,51 @@
             const materias = (item.materias || []).slice(0, 2);
 
             return `
-                <button type="button"
-                    role="listitem"
-                    class="card card--interactive study-card ${isSelected ? 'card--selected' : ''}"
-                    data-select-sigla="${Shell.escapeHtml(sigla)}"
-                    aria-pressed="${isSelected ? 'true' : 'false'}">
-                    <div class="study-card__top">
-                        <div style="min-width:0;">
-                            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                                <span class="study-card__sigla">${Shell.escapeHtml(item.sigla)}</span>
-                                ${saved ? '<span class="badge badge--cobalt">Na Minha Rota</span>' : ''}
+                <div role="listitem">
+                    <button type="button"
+                        class="card card--interactive study-card ${isSelected ? 'card--selected' : ''}"
+                        data-select-sigla="${Shell.escapeHtml(sigla)}"
+                        aria-pressed="${isSelected ? 'true' : 'false'}">
+                        <div class="study-card__top">
+                            <div style="min-width:0;">
+                                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span class="study-card__sigla">${Shell.escapeHtml(item.sigla)}</span>
+                                    ${saved ? '<span class="badge badge--cobalt">Na Minha Rota</span>' : ''}
+                                </div>
+                                <p class="study-card__name">${Shell.escapeHtml(item.nome)}</p>
                             </div>
-                            <p class="study-card__name">${Shell.escapeHtml(item.nome)}</p>
+                            <span class="badge badge--neutral tabular-nums">${prog.pct}%</span>
                         </div>
-                        <span class="badge badge--neutral tabular-nums">${prog.pct}%</span>
-                    </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                        ${materias.map((m) => `<span class="badge badge--emerald">${Shell.escapeHtml(m)}</span>`).join('')}
-                        <span class="badge badge--neutral">${prog.total} ${prog.total === 1 ? 'material' : 'materiais'}</span>
-                    </div>
-                    <div class="study-card__progress">
-                        <div class="study-card__progress-meta">
-                            <span>Progresso de estudo</span>
-                            <span class="tabular-nums">${prog.done}/${prog.total}</span>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                            ${materias.map((m) => `<span class="badge badge--emerald">${Shell.escapeHtml(m)}</span>`).join('')}
+                            <span class="badge badge--neutral">${prog.total} ${prog.total === 1 ? 'material' : 'materiais'}</span>
                         </div>
-                        <div class="progressbar" role="progressbar" aria-label="Progresso em ${Shell.escapeHtml(item.sigla)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prog.pct}">
-                            <div class="progressbar__fill" style="width:${prog.pct}%;"></div>
+                        <div class="study-card__progress">
+                            <div class="study-card__progress-meta">
+                                <span>Seu progresso</span>
+                                <span class="tabular-nums">${prog.done}/${prog.total}</span>
+                            </div>
+                            <div class="progressbar" role="progressbar" aria-label="Progresso em ${Shell.escapeHtml(item.sigla)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prog.pct}">
+                                <div class="progressbar__fill" style="width:${prog.pct}%;"></div>
+                            </div>
                         </div>
-                    </div>
-                </button>
+                    </button>
+                </div>
             `;
         }).join('');
 
         listEl.querySelectorAll('[data-select-sigla]').forEach((btn) => {
             btn.addEventListener('click', () => {
-                state.selectedSigla = btn.dataset.selectSigla;
+                const sigla = btn.dataset.selectSigla;
+                state.selectedSigla = sigla;
                 renderList(filtered);
                 renderStudyPanel(filtered);
+                const nextSelected = Array.from(listEl.querySelectorAll('[data-select-sigla]'))
+                    .find((el) => el.dataset.selectSigla === sigla);
                 if (window.innerWidth <= 960) {
                     document.getElementById('study-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    nextSelected?.focus();
                 }
             });
         });
@@ -321,7 +327,7 @@
             panelEl.innerHTML = `
                 <div class="empty-state" style="border-style:solid;padding:var(--space-6) var(--space-4);">
                     <p class="empty-state__title">Escolha uma olimpíada</p>
-                    <p class="empty-state__desc">Selecione um cartão ao lado para abrir provas, marcar tarefas concluídas e mandar seu roteiro no WhatsApp.</p>
+                    <p class="empty-state__desc">Toque em uma olimpíada ao lado para abrir provas, marcar o que já fez e enviar seu roteiro pelo WhatsApp.</p>
                 </div>
             `;
             return;
@@ -386,7 +392,7 @@
             </div>
 
             <div>
-                <h3 style="font-size:var(--text-sm);margin-bottom:var(--space-2);">Checklist de provas e materiais</h3>
+                <h3 style="font-size:var(--text-sm);margin-bottom:var(--space-2);">Lista de provas e materiais</h3>
                 <p class="muted" style="font-size:var(--text-xs);margin-bottom:var(--space-3);">
                     Marque a caixinha ao terminar cada material ou toque no ícone ao lado para abrir o site oficial.
                 </p>
@@ -398,11 +404,11 @@
             <div class="action-panel__actions">
                 <button type="button" class="btn btn--whatsapp btn--block" data-panel-whatsapp="${Shell.escapeHtml(sigla)}">
                     ${Shell.icon('whatsapp', 'icon--sm')}
-                    <span>Mandar roteiro no WhatsApp</span>
+                    <span>Enviar no WhatsApp</span>
                 </button>
                 <button type="button" class="btn btn--ghost btn--sm btn--block" data-panel-dossier="${Shell.escapeHtml(sigla)}">
                     ${Shell.icon('info', 'icon--sm')}
-                    <span>Ver detalhes completos da prova</span>
+                    <span>Ver ficha completa</span>
                 </button>
             </div>
         `;
@@ -440,7 +446,7 @@
                 <div style="display:flex;flex-direction:column;gap:var(--space-2);margin-top:auto;">
                     ${track.links.map((lk) => `
                         <a class="link-row" href="${Shell.escapeHtml(Shell.safeUrl(lk.url))}" target="_blank" rel="noopener noreferrer">
-                            <span>${Shell.escapeHtml(lk.titulo)}</span>
+                            <span>${Shell.escapeHtml(lk.titulo)}<span class="sr-only"> (abre em nova aba)</span></span>
                             ${Shell.icon('external', 'icon--sm')}
                         </a>
                     `).join('')}
@@ -462,7 +468,7 @@
                 <p class="muted" style="font-size:var(--text-sm);line-height:1.55;">${Shell.escapeHtml(site.desc)}</p>
                 <div class="track-card__footer">
                     <a class="btn btn--secondary btn--block" href="${Shell.escapeHtml(Shell.safeUrl(site.url))}" target="_blank" rel="noopener noreferrer">
-                        <span>${Shell.escapeHtml(site.cta)}</span>
+                        <span>${Shell.escapeHtml(site.cta)}<span class="sr-only"> (abre em nova aba)</span></span>
                         ${Shell.icon('external', 'icon--sm')}
                     </a>
                 </div>
@@ -470,11 +476,35 @@
         `).join('');
     }
 
+    function captureStudyFocus() {
+        const active = document.activeElement;
+        if (!active) return null;
+        if (active.dataset && active.dataset.studyKey) {
+            return { attr: 'data-study-key', value: active.dataset.studyKey };
+        }
+        if (active.dataset && active.dataset.panelSave) {
+            return { attr: 'data-panel-save', value: active.dataset.panelSave };
+        }
+        if (active.dataset && active.dataset.selectSigla) {
+            return { attr: 'data-select-sigla', value: active.dataset.selectSigla };
+        }
+        return null;
+    }
+
+    function restoreStudyFocus(snapshot) {
+        if (!snapshot) return;
+        const match = Array.from(document.querySelectorAll(`[${snapshot.attr}]`))
+            .find((el) => el.getAttribute(snapshot.attr) === snapshot.value);
+        match?.focus();
+    }
+
     function renderAll() {
+        const focusSnapshot = captureStudyFocus();
         updateStats();
         const filtered = getFilteredItems();
         renderList(filtered);
         renderStudyPanel(filtered);
+        restoreStudyFocus(focusSnapshot);
     }
 
     function resetFilters() {

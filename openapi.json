@@ -1,0 +1,749 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "Calendário Olímpico REST API",
+    "version": "2.0.0",
+    "summary": "API pública somente leitura do catálogo brasileiro de olimpíadas científicas, feiras e maratonas.",
+    "description": "Consulta a base consolidada `dados.json` do Calendário Olímpico (46 entradas: 42 olimpíadas científicas, 3 feiras e 1 maratona). Sem autenticação e com CORS aberto (`*`).\n\nTodos os filtros ignoram maiúsculas/minúsculas e acentos (normalização Unicode NFD). Atenção semântica: `gratuita=true` retorna apenas as 34 competições gratuitas tanto para escolas públicas quanto privadas; competições gratuitas apenas para escolas públicas (como a OBMEP) têm `gratuita: false` e `escola_publica_gratuita: true`.\n\n**Aviso de Licença (GNU AGPLv3 — Seção 13):** qualquer serviço de rede que utilize ou estenda esta API deve obrigatoriamente disponibilizar seu código-fonte correspondente sob a GNU Affero General Public License v3.0.",
+    "contact": {
+      "name": "Calendário Olímpico (GitHub)",
+      "url": "https://github.com/webglossdev/Calendario-Olimpico"
+    },
+    "license": {
+      "name": "GNU Affero General Public License v3.0 (GNU AGPLv3)",
+      "identifier": "AGPL-3.0-only",
+      "url": "https://www.gnu.org/licenses/agpl-3.0.html"
+    },
+    "x-license-notice": "Cláusula de Rede (Seção 13 da GNU AGPLv3): o uso desta API em serviços de rede exige que o serviço derivado mantenha seu código aberto sob a GNU AGPLv3."
+  },
+  "servers": [
+    {
+      "url": "https://calendarioolimpico.com.br",
+      "description": "Produção (Vercel Serverless)"
+    }
+  ],
+  "externalDocs": {
+    "description": "Guia do Calendário Olímpico para assistentes e agentes de IA (llms.txt)",
+    "url": "https://calendarioolimpico.com.br/llms.txt"
+  },
+  "tags": [
+    {
+      "name": "Catálogo",
+      "description": "Consulta filtrada de olimpíadas científicas, feiras e maratonas brasileiras (`dados.json`)."
+    }
+  ],
+  "paths": {
+    "/api/olimpiadas": {
+      "get": {
+        "tags": [
+          "Catálogo"
+        ],
+        "operationId": "listOlimpiadas",
+        "summary": "Listar e filtrar olimpíadas, feiras e maratonas",
+        "description": "Retorna o catálogo completo (46 itens) ou os itens filtrados pelos parâmetros de consulta combinados com lógica AND. Caso um parâmetro seja repetido, a API usa apenas o primeiro valor.",
+        "parameters": [
+          {
+            "name": "sigla",
+            "in": "query",
+            "required": false,
+            "description": "Correspondência exata em `sigla` (ignora maiúsculas e acentos).",
+            "schema": {
+              "type": "string"
+            },
+            "example": "OBMEP"
+          },
+          {
+            "name": "materia",
+            "in": "query",
+            "required": false,
+            "description": "Correspondência parcial (substring) em qualquer item de `materias[]` (ignora maiúsculas e acentos).",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Matemática"
+          },
+          {
+            "name": "nivel",
+            "in": "query",
+            "required": false,
+            "description": "Correspondência exata em qualquer item de `nivel_escolar[]` (ignora maiúsculas e acentos). O valor `Livre` é exibido na interface como `Livre / Superior`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Ensino Fundamental I",
+                "Ensino Fundamental II",
+                "Ensino Médio",
+                "Livre"
+              ]
+            },
+            "example": "Ensino Médio"
+          },
+          {
+            "name": "modalidade",
+            "in": "query",
+            "required": false,
+            "description": "Correspondência exata em `modalidade` (ignora maiúsculas e acentos).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Presencial",
+                "Online",
+                "Híbrida"
+              ]
+            },
+            "example": "Presencial"
+          },
+          {
+            "name": "tipo",
+            "in": "query",
+            "required": false,
+            "description": "Correspondência exata em `tipo` (ignora maiúsculas e acentos).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "olimpiada",
+                "feira",
+                "maratona"
+              ]
+            },
+            "example": "olimpiada"
+          },
+          {
+            "name": "gratuita",
+            "in": "query",
+            "required": false,
+            "description": "Filtra pelo campo booleano `gratuita`. Aceita `true`, `1`, `sim` (gratuitas para todas as escolas) ou `false`, `0`, `nao` (com taxa ou gratuitas apenas para escola pública). Valores não reconhecidos retornam HTTP `400`. Ignora maiúsculas e acentos.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false",
+                "1",
+                "0",
+                "sim",
+                "nao"
+              ]
+            },
+            "example": "true"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "description": "Busca textual (substring) em `sigla`, `nome` e `descricao` (ignora maiúsculas e acentos).",
+            "schema": {
+              "type": "string"
+            },
+            "example": "astronomia"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de competições que atendem aos filtros informados.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Política de cache CDN da Vercel (1 hora fresh, 24 horas stale-while-revalidate).",
+                "schema": {
+                  "type": "string",
+                  "const": "s-maxage=3600, stale-while-revalidate=86400"
+                }
+              },
+              "X-License": {
+                "description": "Identificação resumida da licença GNU AGPLv3 e da Cláusula de Rede (Seção 13).",
+                "schema": {
+                  "type": "string",
+                  "const": "GNU AGPLv3 - Section 13 Network Copyleft"
+                }
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string",
+                  "const": "*"
+                }
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string",
+                  "const": "GET, OPTIONS"
+                }
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string",
+                  "const": "Content-Type, Authorization"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OlimpiadasResponse"
+                },
+                "example": {
+                  "api": "Calendário Olímpico REST API",
+                  "version": "2.0.0",
+                  "license": "GNU Affero General Public License v3.0 (GNU AGPLv3)",
+                  "terms_and_notice": "O uso desta API em serviços de rede exige que o serviço derivado mantenha seu código aberto sob a GNU AGPLv3 (Seção 13).",
+                  "total_items": 1,
+                  "results": [
+                    {
+                      "id": "obmep2026",
+                      "sigla": "OBMEP",
+                      "nome": "Olimpíada Brasileira de Matemática das Escolas Públicas e Privadas",
+                      "nivel_escolar": [
+                        "Ensino Fundamental II",
+                        "Ensino Médio"
+                      ],
+                      "materias": [
+                        "Matemática"
+                      ],
+                      "modalidade": "Presencial",
+                      "eventos": [
+                        {
+                          "tipo": "Inscrição",
+                          "descricao": "Período de inscrições das escolas",
+                          "data-i": "2026-02-04",
+                          "data-f": "2026-03-16"
+                        },
+                        {
+                          "tipo": "Prova",
+                          "data": "2026-06-09",
+                          "descricao": "1ª Fase — Prova objetiva na escola"
+                        },
+                        {
+                          "tipo": "Prova",
+                          "data": "2026-10-17",
+                          "descricao": "2ª Fase — Prova discursiva nos centros de aplicação"
+                        }
+                      ],
+                      "materiais_estudo": [
+                        {
+                          "titulo": "Site Oficial OBMEP",
+                          "url": "https://www.obmep.org.br/"
+                        }
+                      ],
+                      "site_oficial": "https://www.obmep.org.br/",
+                      "descricao": "Organizada pelo IMPA com apoio do MEC e do CNPq, a OBMEP é a maior olimpíada científica do mundo.",
+                      "incentivo": "Distribui 8.450 medalhas nacionais, 51 mil menções honrosas, bolsa PIC Jr. de R$ 300/mês para medalhistas de escolas públicas e vagas olímpicas.",
+                      "como_funciona": {
+                        "inscricao": "Institucional pela escola (fevereiro a março)",
+                        "formato": "2 fases presenciais (1ª objetiva na escola; 2ª discursiva em polo)",
+                        "custo": "100% gratuita para escolas públicas (taxa simbólica por faixa para privadas)",
+                        "seletiva_internacional": "Classifica para a OBM e seletivas da IMO e Cone Sul"
+                      },
+                      "premiacoes_resumo": [
+                        "51.000 Menções Honrosas",
+                        "8.450 Medalhas Nacionais (Ouro, Prata e Bronze)",
+                        "Bolsa CNPq de R$ 300/mês (PIC Jr.)"
+                      ],
+                      "tipo": "olimpiada",
+                      "gratuita": false,
+                      "escola_publica_gratuita": true,
+                      "inscricao_individual": false,
+                      "equipe": false,
+                      "bolsa_cnpq": true,
+                      "bolsa_nota": "Bolsa CNPq PIC Jr. de R$ 300/mês apenas para medalhistas de escola pública.",
+                      "vagas_olimpicas": true,
+                      "last_verified_at": "2026-12-24"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Valor inválido informado no parâmetro `gratuita`.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "s-maxage=3600, stale-while-revalidate=86400"
+                }
+              },
+              "X-License": {
+                "schema": {
+                  "type": "string",
+                  "const": "GNU AGPLv3 - Section 13 Network Copyleft"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Parâmetro gratuita inválido. Use true/false, 1/0 ou sim/nao."
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Método HTTP não permitido. Apenas `GET` e `OPTIONS` são aceitos.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "s-maxage=3600, stale-while-revalidate=86400"
+                }
+              },
+              "X-License": {
+                "schema": {
+                  "type": "string",
+                  "const": "GNU AGPLv3 - Section 13 Network Copyleft"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MethodNotAllowedResponse"
+                },
+                "example": {
+                  "error": "Método não permitido",
+                  "allowed": [
+                    "GET"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Arquivo `dados.json` indisponível ou erro interno ao consultar o catálogo.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "s-maxage=3600, stale-while-revalidate=86400"
+                }
+              },
+              "X-License": {
+                "schema": {
+                  "type": "string",
+                  "const": "GNU AGPLv3 - Section 13 Network Copyleft"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "base_indisponivel": {
+                    "summary": "Base dados.json ausente",
+                    "value": {
+                      "error": "Base de dados indisponível"
+                    }
+                  },
+                  "erro_interno": {
+                    "summary": "Erro inesperado de leitura ou filtro",
+                    "value": {
+                      "error": "Erro interno ao consultar olimpíadas"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "tags": [
+          "Catálogo"
+        ],
+        "operationId": "optionsOlimpiadas",
+        "summary": "Preflight CORS",
+        "description": "Responde requisições de preflight CORS com status HTTP `200` e cabeçalhos `Access-Control-Allow-*`.",
+        "responses": {
+          "200": {
+            "description": "Preflight CORS autorizado.",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string",
+                  "const": "*"
+                }
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string",
+                  "const": "GET, OPTIONS"
+                }
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string",
+                  "const": "Content-Type, Authorization"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "s-maxage=3600, stale-while-revalidate=86400"
+                }
+              },
+              "X-License": {
+                "schema": {
+                  "type": "string",
+                  "const": "GNU AGPLv3 - Section 13 Network Copyleft"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "OlimpiadasResponse": {
+        "type": "object",
+        "required": [
+          "api",
+          "version",
+          "license",
+          "terms_and_notice",
+          "total_items",
+          "results"
+        ],
+        "properties": {
+          "api": {
+            "type": "string",
+            "const": "Calendário Olímpico REST API"
+          },
+          "version": {
+            "type": "string",
+            "const": "2.0.0"
+          },
+          "license": {
+            "type": "string",
+            "const": "GNU Affero General Public License v3.0 (GNU AGPLv3)"
+          },
+          "terms_and_notice": {
+            "type": "string",
+            "const": "O uso desta API em serviços de rede exige que o serviço derivado mantenha seu código aberto sob a GNU AGPLv3 (Seção 13)."
+          },
+          "total_items": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Quantidade de itens retornados em `results` após aplicação dos filtros."
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Olimpiada"
+            }
+          }
+        }
+      },
+      "Olimpiada": {
+        "type": "object",
+        "description": "Registro de competição científica em `dados.json` (schema 2027.1).",
+        "required": [
+          "id",
+          "sigla",
+          "nome",
+          "nivel_escolar",
+          "materias",
+          "modalidade",
+          "eventos",
+          "materiais_estudo",
+          "site_oficial",
+          "descricao",
+          "incentivo",
+          "como_funciona",
+          "premiacoes_resumo",
+          "tipo",
+          "gratuita",
+          "escola_publica_gratuita",
+          "inscricao_individual",
+          "equipe",
+          "bolsa_cnpq",
+          "vagas_olimpicas",
+          "last_verified_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identificador único da competição e edição de referência (ex.: `obmep2026`)."
+          },
+          "sigla": {
+            "type": "string",
+            "description": "Sigla ou nome curto da competição (ex.: `OBMEP`, `OBI`, `FEBRACE`, `Maratona SBC`)."
+          },
+          "nome": {
+            "type": "string",
+            "description": "Nome completo oficial da competição."
+          },
+          "nivel_escolar": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": [
+                "Ensino Fundamental I",
+                "Ensino Fundamental II",
+                "Ensino Médio",
+                "Livre"
+              ]
+            },
+            "description": "Públicos-alvo aceitos. `Livre` é exibido na interface como `Livre / Superior`."
+          },
+          "materias": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "Áreas e disciplinas abordadas."
+          },
+          "modalidade": {
+            "type": "string",
+            "enum": [
+              "Presencial",
+              "Online",
+              "Híbrida"
+            ]
+          },
+          "eventos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evento"
+            }
+          },
+          "materiais_estudo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaterialEstudo"
+            }
+          },
+          "site_oficial": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL oficial `https://` da organização responsável."
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "incentivo": {
+            "type": "string",
+            "description": "Resumo de impacto, medalhas, bolsas ou oportunidades acadêmicas."
+          },
+          "como_funciona": {
+            "$ref": "#/components/schemas/ComoFunciona"
+          },
+          "premiacoes_resumo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "premiacoes_fases": {
+            "type": "array",
+            "description": "Detalhamento opcional por fase de premiação (presente em 31 de 46 entradas).",
+            "items": {
+              "$ref": "#/components/schemas/PremiacaoFase"
+            }
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "olimpiada",
+              "feira",
+              "maratona"
+            ]
+          },
+          "gratuita": {
+            "type": "boolean",
+            "description": "`true` apenas quando gratuita tanto para escolas públicas quanto privadas."
+          },
+          "escola_publica_gratuita": {
+            "type": "boolean",
+            "description": "`true` quando gratuita para escolas públicas (mesmo se houver taxa para privadas, caso da OBMEP)."
+          },
+          "inscricao_individual": {
+            "type": "boolean",
+            "description": "`false` quando exige inscrição pela escola, professor credenciado ou polo credenciado (ex.: OBMEP, OBI, OBF)."
+          },
+          "equipe": {
+            "type": "boolean",
+            "description": "`true` quando permite ou exige participação em equipe."
+          },
+          "bolsa_cnpq": {
+            "type": "boolean",
+            "description": "`true` quando oferece ou vincula medalhistas/finalistas a bolsas CNPq/ICJr."
+          },
+          "bolsa_nota": {
+            "type": "string",
+            "description": "Observação opcional sobre regras de elegibilidade da bolsa (presente em 6 de 46 entradas)."
+          },
+          "vagas_olimpicas": {
+            "type": "boolean",
+            "description": "`true` quando a medalha é aceita em editais de ingresso olímpico em universidades."
+          },
+          "last_verified_at": {
+            "type": "string",
+            "format": "date",
+            "description": "Data ISO (`AAAA-MM-DD`) da última verificação editorial do registro."
+          }
+        }
+      },
+      "Evento": {
+        "type": "object",
+        "required": [
+          "tipo",
+          "descricao"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "data"
+            ]
+          },
+          {
+            "required": [
+              "data-i",
+              "data-f"
+            ]
+          }
+        ],
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "Inscrição",
+              "Prova",
+              "Premiação"
+            ]
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string",
+            "format": "date",
+            "description": "Data única do evento (`AAAA-MM-DD`)."
+          },
+          "data-i": {
+            "type": "string",
+            "format": "date",
+            "description": "Data inicial do período (`AAAA-MM-DD`)."
+          },
+          "data-f": {
+            "type": "string",
+            "format": "date",
+            "description": "Data final do período (`AAAA-MM-DD`)."
+          }
+        }
+      },
+      "MaterialEstudo": {
+        "type": "object",
+        "required": [
+          "titulo",
+          "url"
+        ],
+        "properties": {
+          "titulo": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "ComoFunciona": {
+        "type": "object",
+        "required": [
+          "inscricao",
+          "formato",
+          "custo",
+          "seletiva_internacional"
+        ],
+        "properties": {
+          "inscricao": {
+            "type": "string"
+          },
+          "formato": {
+            "type": "string"
+          },
+          "custo": {
+            "type": "string"
+          },
+          "seletiva_internacional": {
+            "type": "string"
+          }
+        }
+      },
+      "PremiacaoFase": {
+        "type": "object",
+        "required": [
+          "etapa",
+          "titulo",
+          "icone",
+          "premios"
+        ],
+        "properties": {
+          "etapa": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "icone": {
+            "type": "string",
+            "enum": [
+              "certificado",
+              "medalha",
+              "bolsa",
+              "viagem",
+              "equipamento",
+              "universidade"
+            ]
+          },
+          "premios": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "MethodNotAllowedResponse": {
+        "type": "object",
+        "required": [
+          "error",
+          "allowed"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "const": "Método não permitido"
+          },
+          "allowed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "GET"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

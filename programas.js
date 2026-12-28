@@ -14,7 +14,7 @@
         {
             key: 'bolsas',
             title: 'Bolsas em dinheiro',
-            desc: 'Programas que pagam bolsa mensal, apoio financeiro para estudar ou mentoria com suporte.'
+            desc: 'Programas com bolsa mensal, apoio financeiro para estudar ou mentoria.'
         },
         {
             key: 'vagas',
@@ -29,7 +29,7 @@
         {
             key: 'feiras',
             title: 'Feiras e seletivas',
-            desc: 'Feiras nacionais de projetos e torneios voltados para ampliar oportunidades e equidade na ciência.'
+            desc: 'Feiras nacionais de projetos e torneios que abrem mais espaço para diferentes perfis na ciência.'
         }
     ];
 
@@ -130,7 +130,7 @@
 
                 <div class="prog-card__actions">
                     <a class="btn btn--primary" href="${Shell.escapeHtml(mainUrl)}" target="_blank" rel="noopener noreferrer">
-                        <span>Site oficial</span>
+                        <span>Site oficial<span class="sr-only"> (abre em nova aba)</span></span>
                         ${Shell.icon('external', 'icon--sm')}
                     </a>
                     <a class="btn btn--secondary" href="${Shell.escapeHtml(relatedHref)}">

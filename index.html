@@ -3,15 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendário Olímpico 2027 — Descubra suas olimpíadas e feiras científicas</title>
-    <meta name="description" content="Guia brasileiro gratuito, sem anúncios e de código aberto para descobrir olimpíadas científicas, feiras, maratonas, datas 2027, provas anteriores e bolsas.">
+    <title>Calendário Olímpico 2027 — Olimpíadas e feiras científicas</title>
+    <meta name="description" content="Guia gratuito, sem anúncios e aberto com 46 olimpíadas, feiras e maratonas científicas do Brasil, datas de referência para 2027, provas anteriores e 16 bolsas e vagas.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://calendarioolimpico.com.br/index.html">
+    <link rel="alternate" hreflang="pt-BR" href="https://calendarioolimpico.com.br/index.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Calendário Olímpico">
+    <meta property="og:title" content="Calendário Olímpico 2027 — Olimpíadas e feiras científicas">
+    <meta property="og:description" content="Guia gratuito, sem anúncios e aberto com 46 olimpíadas, feiras e maratonas científicas do Brasil, datas de referência para 2027, provas anteriores e 16 bolsas e vagas.">
+    <meta property="og:url" content="https://calendarioolimpico.com.br/index.html">
+    <meta property="og:image" content="https://calendarioolimpico.com.br/og-cover.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calendário Olímpico 2027 — 46 olimpíadas e feiras, 16 bolsas e vagas, gratuito e sem anúncios">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calendário Olímpico 2027 — Olimpíadas e feiras científicas">
+    <meta name="twitter:description" content="Guia gratuito, sem anúncios e aberto com 46 olimpíadas, feiras e maratonas científicas do Brasil, datas de referência para 2027, provas anteriores e 16 bolsas e vagas.">
+    <meta name="twitter:image" content="https://calendarioolimpico.com.br/og-cover.png">
+    <meta name="twitter:image:alt" content="Calendário Olímpico 2027 — 46 olimpíadas e feiras, 16 bolsas e vagas, gratuito e sem anúncios">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#0037B0" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
     <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230037B0'/%3E%3Cpath d='M96 42l12 36 36 12-36 12-12 36-12-36-36-12 36-12z' fill='%23F8F9FF'/%3E%3Ccircle cx='138' cy='58' r='10' fill='%237CE5FF'/%3E%3C/svg%3E">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://calendarioolimpico.com.br/#organization",
+          "name": "Calendário Olímpico",
+          "url": "https://calendarioolimpico.com.br/index.html",
+          "logo": "https://calendarioolimpico.com.br/og-cover.png",
+          "description": "Projeto brasileiro educacional gratuito, sem anúncios e de código aberto sob a licença GNU AGPLv3.",
+          "sameAs": [
+            "https://github.com/webglossdev/Calendario-Olimpico"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://calendarioolimpico.com.br/#website",
+          "name": "Calendário Olímpico",
+          "url": "https://calendarioolimpico.com.br/index.html",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://calendarioolimpico.com.br/#organization"
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://calendarioolimpico.com.br/index.html?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Dataset",
+          "@id": "https://calendarioolimpico.com.br/#dataset",
+          "name": "Catálogo Brasileiro de Olimpíadas Científicas, Feiras e Maratonas (schema 2027.1)",
+          "description": "Base pública com 46 competições brasileiras (42 olimpíadas científicas, 3 feiras científicas e 1 maratona), sendo 34 totalmente gratuitas, além de 16 programas de bolsas e vagas olímpicas. As datas de 2026 servem como referência de planejamento para 2027.",
+          "url": "https://calendarioolimpico.com.br/index.html",
+          "inLanguage": "pt-BR",
+          "isAccessibleForFree": true,
+          "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+          "dateModified": "2026-12-28",
+          "creator": {
+            "@id": "https://calendarioolimpico.com.br/#organization"
+          },
+          "spatialCoverage": {
+            "@type": "Country",
+            "name": "Brasil"
+          },
+          "keywords": [
+            "olimpíadas científicas",
+            "feiras científicas",
+            "maratonas de programação",
+            "bolsas de estudo",
+            "vagas olímpicas",
+            "Brasil"
+          ],
+          "distribution": [
+            {
+              "@type": "DataDownload",
+              "encodingFormat": "application/json",
+              "contentUrl": "https://calendarioolimpico.com.br/api/olimpiadas"
+            },
+            {
+              "@type": "DataDownload",
+              "encodingFormat": "application/json",
+              "contentUrl": "https://calendarioolimpico.com.br/dados.json"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <script src="theme-init.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="tokens.css">
+    <link rel="preload" as="style" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="styles.css">
@@ -155,10 +251,10 @@
                         Temporada 2027 · Planejamento aberto · Ciclo 2026 encerrado
                     </p>
                     <h1 id="hero-title" class="hero-bento__title">
-                        Descubra suas olimpíadas e feiras científicas 2027
+                        Olimpíadas e feiras científicas para 2027
                     </h1>
                     <p class="hero-bento__desc">
-                        Uma olimpíada científica é uma competição gratuita ou acessível que testa seu raciocínio e abre portas para medalhas, bolsas e universidades — este guia é livre, sem anúncios e de código aberto.
+                        Uma olimpíada científica desafia seu raciocínio em provas ou projetos e pode render medalhas, bolsas e vagas em universidades. Este guia é gratuito, sem cadastro e sem anúncios.
                     </p>
                 </div>
                 <div class="hero-bento__stats" aria-label="Resumo do catálogo">
@@ -198,9 +294,11 @@
                         <label for="search-input" class="sr-only">Buscar olimpíada ou feira</label>
                         <input
                             id="search-input"
+                            name="q"
                             class="search-field__input"
                             type="search"
                             autocomplete="off"
+                            spellcheck="false"
                             placeholder="Buscar por nome, sigla ou área (ex.: OBMEP, FEBRACE, IA)..."
                         >
                     </div>
@@ -211,7 +309,7 @@
                     </div>
 
                     <button type="button" class="chip" id="btn-only-free" aria-pressed="false">
-                        Só gratuitas
+                        Só 100% gratuitas
                     </button>
                 </div>
 
@@ -244,7 +342,7 @@
                     <div class="empty-state" id="empty-state" hidden>
                         <h2 class="empty-state__title">Nenhuma competição encontrada</h2>
                         <p class="empty-state__desc">
-                            Tente ajustar a série, o termo de busca ou remover alguns filtros para ver todas as opções disponíveis em 2027.
+                            Ajuste a série, limpe a busca ou desative os filtros para ver as 46 competições e feiras.
                         </p>
                         <button type="button" class="btn btn--primary" id="btn-empty-clear">Limpar filtros</button>
                     </div>
@@ -260,11 +358,11 @@
                     <span class="muted" aria-hidden="true">→</span>
                 </a>
                 <a class="link-row" href="provas.html">
-                    <span>Provas &amp; Guias</span>
+                    <span>Provas e guias</span>
                     <span class="muted" aria-hidden="true">→</span>
                 </a>
                 <a class="link-row" href="programas.html">
-                    <span>Bolsas &amp; Vagas</span>
+                    <span>Bolsas e vagas</span>
                     <span class="muted" aria-hidden="true">→</span>
                 </a>
                 <a class="link-row" href="glossario.html">
@@ -277,8 +375,8 @@
 
     <footer class="site-footer"></footer>
 
-    <script src="dados.js"></script>
-    <script src="shared-shell.js"></script>
-    <script src="app.js"></script>
+    <script src="dados.js" defer></script>
+    <script src="shared-shell.js" defer></script>
+    <script src="app.js" defer></script>
 </body>
 </html>

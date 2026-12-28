@@ -29,12 +29,14 @@ export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
     res.setHeader('X-License', 'GNU AGPLv3 - Section 13 Network Copyleft');
+    res.setHeader('Link', '</openapi.json>; rel="service-desc", </llms.txt>; rel="service-doc"');
 
     if (req.method === 'OPTIONS') {
         return res.status(200).end();
     }
 
     if (req.method !== 'GET') {
+        res.setHeader('Allow', 'GET, OPTIONS');
         return res.status(405).json({
             error: 'Método não permitido',
             allowed: ['GET']
