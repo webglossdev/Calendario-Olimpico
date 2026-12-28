@@ -91,15 +91,14 @@
             flex-direction: column;
             gap: var(--space-3);
         }
-        .privacy-card__icon {
-            width: 40px;
-            height: 40px;
-            border-radius: var(--radius-sm);
-            background: var(--primary-soft);
-            color: var(--on-primary-soft);
-            display: inline-flex;
+        .privacy-card__head {
+            display: flex;
             align-items: center;
-            justify-content: center;
+            gap: var(--space-2);
+        }
+        .privacy-card__head .icon {
+            color: var(--primary);
+            flex-shrink: 0;
         }
         .theme-options {
             display: grid;
@@ -162,10 +161,6 @@
             <!-- Calm White Hero Bento -->
             <section class="hero-bento hero-bento--single" aria-labelledby="privacidade-title">
                 <div>
-                    <div class="hero-bento__eyebrow">
-                        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>
-                        <span>Transparência e segurança</span>
-                    </div>
                     <h1 id="privacidade-title" class="hero-bento__title">Privacidade e Aparência</h1>
                     <p class="hero-bento__desc" style="margin-bottom:var(--space-4);">
                         O Calendário Olímpico foi feito para estudantes, professores e famílias usarem sem anúncios, sem janelas invasivas e sem precisar criar conta.
@@ -213,40 +208,40 @@
                 <h2 id="law-title" style="margin-bottom:var(--space-4);">Como cuidamos da sua privacidade</h2>
                 <div class="privacy-grid">
                     <article class="card privacy-card">
-                        <div class="privacy-card__icon">
+                        <div class="privacy-card__head">
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bookmark"></use></svg>
+                            <h3>O que fica salvo no seu aparelho</h3>
                         </div>
-                        <h3>1. O que fica salvo no seu aparelho</h3>
                         <p class="muted" style="font-size:var(--text-sm);line-height:1.55;">
                             Guardamos apenas suas preferências neste navegador: a lista <strong>Minha Rota</strong>, os itens em comparação, os materiais marcados como feitos e o tema (claro, escuro ou sistema). Nada disso é enviado para um servidor.
                         </p>
                     </article>
 
                     <article class="card privacy-card">
-                        <div class="privacy-card__icon">
+                        <div class="privacy-card__head">
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"></use></svg>
+                            <h3>Por que não pedimos cadastro</h3>
                         </div>
-                        <h3>2. Por que não pedimos cadastro</h3>
                         <p class="muted" style="font-size:var(--text-sm);line-height:1.55;">
                             Não pedimos e-mail, senha, CPF, telefone nem nome da sua escola. Você pode explorar olimpíadas, baixar datas no formato <code>.ics</code> e montar mensagens para o WhatsApp sem cadastro.
                         </p>
                     </article>
 
                     <article class="card privacy-card">
-                        <div class="privacy-card__icon">
+                        <div class="privacy-card__head">
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>
+                            <h3>Segurança para menores de 14 anos (LGPD)</h3>
                         </div>
-                        <h3>3. Segurança para menores de 14 anos (LGPD)</h3>
                         <p class="muted" style="font-size:var(--text-sm);line-height:1.55;">
                             Como o site é usado por crianças e adolescentes, não coletamos dados pessoais, não usamos cookies de publicidade (aqueles que seguem você pela internet) e não exibimos anúncios. Ao abrir links oficiais externos ou o WhatsApp, valem as regras daquele serviço.
                         </p>
                     </article>
 
                     <article class="card privacy-card">
-                        <div class="privacy-card__icon">
+                        <div class="privacy-card__head">
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>
+                            <h3>Código aberto (GNU AGPLv3)</h3>
                         </div>
-                        <h3>4. Código aberto (GNU AGPLv3)</h3>
                         <p class="muted" style="font-size:var(--text-sm);line-height:1.55;">
                             Este projeto é livre e aberto sob a licença <strong>GNU AGPLv3</strong>. O antigo painel <code>admin.html</code> foi aposentado por segurança: hoje, qualquer atualização de datas ou correção é revisada em público no GitHub (por <em>Pull Requests</em>).
                         </p>

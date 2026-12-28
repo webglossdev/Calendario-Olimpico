@@ -51,12 +51,22 @@ svg {
     max-width: 100%;
 }
 
+::selection {
+    background: var(--primary-soft);
+    color: var(--on-primary-soft);
+}
+
 button,
 input,
 select,
 textarea {
     font: inherit;
     color: inherit;
+}
+
+input,
+textarea {
+    caret-color: var(--primary);
 }
 
 button {
@@ -255,7 +265,7 @@ main {
     font-size: var(--text-base);
     letter-spacing: -0.02em;
     min-height: var(--tap-min);
-    padding: 0 var(--space-1);
+    padding: 0 var(--space-1) 0 0;
     border-radius: var(--radius-xs);
     white-space: nowrap;
 }
@@ -779,16 +789,12 @@ main {
     box-shadow: 0 0 0 1px var(--primary), var(--surface-inset), var(--shadow-sm);
 }
 
-/* ── Hero Bento (Calm Surface Card — NO heavy solid blue banner) ─────────── */
+/* ── Hero Intro (Open on Canvas — aligns flush with brand datum, no nested cards) ─ */
 .hero-bento {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: var(--space-6);
-    margin-bottom: var(--space-6);
-    box-shadow: var(--surface-inset), var(--shadow-sm);
+    padding: var(--space-4) 0 var(--space-2);
+    margin-bottom: var(--space-5);
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     gap: var(--space-6);
     align-items: center;
 }
@@ -797,24 +803,43 @@ main {
     grid-template-columns: 1fr;
 }
 
-.hero-bento__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: var(--text-xs);
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: var(--space-2);
-}
-
 .hero-bento__title {
     margin-bottom: var(--space-2);
+    max-width: 24ch;
+}
+
+.hero-bento--single .hero-bento__title {
+    max-width: 30ch;
 }
 
 .hero-bento__desc {
     color: var(--text-muted);
     font-size: var(--text-base);
-    max-width: 62ch;
+    line-height: 1.6;
+    max-width: 64ch;
+}
+
+.hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: var(--space-3);
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    background: var(--primary-soft);
+    color: var(--on-primary-soft);
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.hero-status__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+    flex-shrink: 0;
 }
 
 .hero-bento__stats {
@@ -824,10 +849,11 @@ main {
 }
 
 .hero-stat {
-    background: var(--surface-low);
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    box-shadow: var(--surface-inset), var(--shadow-sm);
     text-align: left;
 }
 
@@ -843,13 +869,14 @@ main {
 .hero-stat__lbl {
     font-size: var(--text-xs);
     color: var(--text-muted);
-    margin-top: 2px;
+    margin-top: 4px;
+    line-height: 1.3;
 }
 
 @media (max-width: 900px) {
     .hero-bento {
         grid-template-columns: 1fr;
-        padding: var(--space-5);
+        padding: var(--space-2) 0 var(--space-1);
         gap: var(--space-4);
     }
 }
@@ -860,7 +887,8 @@ main {
         gap: var(--space-2);
     }
     .hero-stat {
-        padding: var(--space-2);
+        padding: var(--space-3);
+        border-radius: var(--radius-sm);
     }
     .hero-stat__val {
         font-size: var(--text-xl);
