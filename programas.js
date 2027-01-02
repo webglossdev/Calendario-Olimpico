@@ -39,17 +39,25 @@
         'picme-impa': 'OBMEP',
         'impa-tech': 'OBMEP',
         'vagas-olimpicas-universidades': 'OBMEP',
+        'vagas-olimpicas-federais': 'OBMEP',
+        'inteli-bolsas': 'OBI',
         'ilum-cnpem': 'OBF',
         'poti-impa': 'OBMEP',
         'hotel-de-hilbert-semanas': 'OBI',
         'portal-matematica-clubes': 'OBMEP',
         'noic-olimpiadas': 'OBMEP',
+        'apice-febrace': 'FEBRACE',
         'fundacao-behring': 'OBI',
         'instituto-ismart': 'OBMEP',
         'instituto-ponte': 'OBMEP',
         'lideres-estudar': 'OBMEP',
+        'fgv-cdmc': 'OBMEP',
+        'educationusa-oportunidades': 'OBMEP',
+        'projeto-gauss': 'OBF',
+        'instituto-semear': 'OBMEP',
         'febrace-mostratec': 'OBR',
-        'tm2-cf-obi-meninas': 'OBI'
+        'tm2-cf-obi-meninas': 'OBI',
+        'premio-jovem-cientista': 'FEBRACE'
     };
 
     function matchesGrade(program, grade) {
@@ -63,15 +71,19 @@
         if (grade === 'fund2') {
             return [
                 'pic-jr-obmep', 'poti-impa', 'portal-matematica-clubes', 'noic-olimpiadas',
-                'instituto-ismart', 'instituto-ponte', 'febrace-mostratec', 'tm2-cf-obi-meninas',
-                'hotel-de-hilbert-semanas', 'fundacao-behring'
+                'apice-febrace', 'instituto-ismart', 'instituto-ponte', 'febrace-mostratec',
+                'tm2-cf-obi-meninas', 'hotel-de-hilbert-semanas', 'fundacao-behring'
             ].includes(id);
         }
         if (grade === 'medio') {
-            return id !== 'picme-impa';
+            return !['picme-impa', 'instituto-semear'].includes(id);
         }
         if (grade === 'superior') {
-            return ['picme-impa', 'lideres-estudar', 'fundacao-behring', 'noic-olimpiadas'].includes(id);
+            return [
+                'picme-impa', 'lideres-estudar', 'fundacao-behring', 'noic-olimpiadas',
+                'educationusa-oportunidades', 'instituto-semear', 'premio-jovem-cientista',
+                'apice-febrace'
+            ].includes(id);
         }
         return true;
     }

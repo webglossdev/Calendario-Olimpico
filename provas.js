@@ -19,41 +19,69 @@
             badge: 'Matemática · Iniciante',
             badgeTone: 'cobalt',
             title: 'Trilha OBMEP e OBM (do zero à 2ª Fase)',
-            desc: 'Roteiro feito por medalhistas explicando aritmética, geometria e combinatória sem decorar fórmulas, com listas comentadas por nível.',
+            desc: 'Roteiro feito por medalhistas explicando aritmética, geometria e combinatória sem decorar fórmulas, com banco de questões e artigos da Revista Eureka!.',
             links: [
                 { titulo: 'Guia de Estudos OBMEP (NOIC)', url: 'https://noic.com.br/olimpiadas/matematica/guia-obmep/' },
-                { titulo: 'Portal da Matemática da OBMEP', url: 'https://portaldaobmep.impa.br/' },
+                { titulo: 'Banco de Questões OBMEP', url: 'https://www.obmep.org.br/banco.htm' },
+                { titulo: 'Revista Eureka! (OBM / SBM)', url: 'https://www.obm.org.br/revista-eureka/' },
                 { titulo: 'Apostilas e Aulas do POTI', url: 'https://poti.impa.br/index.php/site/material' }
             ]
         },
         {
             badge: 'Programação · Lógica',
             badgeTone: 'emerald',
-            title: 'Trilha OBI (Lógica e Programação)',
+            title: 'Trilha OBI e Maratonas (Lógica e Algoritmos)',
             desc: 'Comece pela modalidade Iniciação (sem precisar saber programar) e avance para C++, Python e estruturas de dados clássicas.',
             links: [
                 { titulo: 'Portal Oficial da OBI (IC-Unicamp)', url: 'https://olimpiada.ic.unicamp.br/' },
-                { titulo: 'Guia de Informática e Algoritmos (NOIC)', url: 'https://noic.com.br/olimpiadas/informatica/' }
+                { titulo: 'OBI Pratique (Problemas Anteriores)', url: 'https://olimpiada.ic.unicamp.br/pratique/' },
+                { titulo: 'Guia de Informática e Algoritmos (NOIC)', url: 'https://noic.com.br/olimpiadas/informatica/' },
+                { titulo: 'CSES Problem Set (Algoritmos)', url: 'https://cses.fi/problemset/' }
             ]
         },
         {
             badge: 'Física · Química · Ciências',
             badgeTone: 'amber',
-            title: 'Trilha de Ciências da Natureza (OBF, OBQ e ONC)',
-            desc: 'Dicas de como responder questões escritas (discursivas), organizar unidades de medida e estudar com provas anteriores passo a passo.',
+            title: 'Trilha de Ciências da Natureza (OBF, OBQ, ONC e OBC)',
+            desc: 'Dicas de como responder questões discursivas, organizar unidades de medida e treinar com provas anteriores oficiais.',
             links: [
+                { titulo: 'Edições e Provas Anteriores OBF (SBF)', url: 'https://www1.fisica.org.br/olimpiada/' },
                 { titulo: 'Guia de Física (NOIC)', url: 'https://noic.com.br/olimpiadas/fisica/' },
                 { titulo: 'Guia de Química (NOIC)', url: 'https://noic.com.br/olimpiadas/quimica/' }
             ]
         },
         {
-            badge: 'Astronomia · Linguística · Outras',
+            badge: 'Astronomia · Linguística · Humanas',
             badgeTone: 'cobalt',
-            title: 'Trilha Exploradora (OBA, OBL e Humanas)',
-            desc: 'Ótima porta de entrada para quem está no Fundamental ou gosta de desafios criativos fora das contas tradicionais.',
+            title: 'Trilha Exploradora e Humanas (OBA, OBL, OBECON e ONFIL)',
+            desc: 'Ótima porta de entrada para quem está no Fundamental ou gosta de economia, filosofia, linguística e astronomia.',
             links: [
-                { titulo: 'Portal de Guias do NOIC', url: 'https://noic.com.br/' },
-                { titulo: 'Guia de Astronomia (NOIC)', url: 'https://noic.com.br/olimpiadas/astronomia/' }
+                { titulo: 'Guia de Astronomia (NOIC)', url: 'https://noic.com.br/olimpiadas/astronomia/' },
+                { titulo: 'Guia de Linguística (NOIC)', url: 'https://noic.com.br/olimpiadas/linguistica/' },
+                { titulo: 'Guia de Economia (NOIC)', url: 'https://noic.com.br/olimpiadas/economia/' },
+                { titulo: 'Guia de Filosofia (NOIC)', url: 'https://noic.com.br/olimpiadas/filosofia/' }
+            ]
+        },
+        {
+            badge: 'Biologia · Saúde · Biotecnologia',
+            badgeTone: 'emerald',
+            title: 'Trilha de Biologia, Biotecnologia e Neurociências (OBB, OBBiotec e OBN)',
+            desc: 'Materiais oficiais e roteiros para quem gosta de genética, imunologia, biotecnologia, ecologia e neurociências.',
+            links: [
+                { titulo: 'Guia de Biologia (NOIC)', url: 'https://noic.com.br/olimpiadas/biologia/' },
+                { titulo: 'Portal OBB (Instituto Butantan)', url: 'https://olimpiadasdebiologia.butantan.gov.br/' },
+                { titulo: 'Portal Oficial OBBiotec (UFVJM)', url: 'https://www.obbiotec.com.br/' }
+            ]
+        },
+        {
+            badge: 'Feiras Científicas · Pesquisa',
+            badgeTone: 'amber',
+            title: 'Trilha de Feiras Científicas e Pesquisa na Escola',
+            desc: 'Aprenda metodologia científica do zero para inscrever projetos em FEBRACE, MOSTRATEC, FEBIC, FEMIC e FIciências.',
+            links: [
+                { titulo: 'APICE — Curso Gratuito de Metodologia (USP)', url: 'https://apice.febrace.org.br/' },
+                { titulo: 'Portal Oficial da FEBRACE (Poli-USP)', url: 'https://febrace.org.br/' },
+                { titulo: 'Portal Oficial da FIciências', url: 'https://ficiencias.org/' }
             ]
         }
     ];
@@ -103,9 +131,57 @@
             sigla: 'OBA Simulados',
             tag: 'Astronomia',
             tone: 'cobalt',
-            desc: 'Provas anteriores oficiais, gabaritos e aplicativo de simulados da Olimpíada Brasileira de Astronomia e Astronáutica.',
+            desc: 'Portal oficial da Olimpíada Brasileira de Astronomia e Astronáutica com informações, edições e simulados.',
             url: 'https://www.oba.org.br/',
             cta: 'Abrir site da OBA'
+        },
+        {
+            sigla: 'OBI Pratique',
+            tag: 'Programação',
+            tone: 'emerald',
+            desc: 'Ambiente oficial do IC-Unicamp para resolver e testar soluções de provas anteriores da OBI diretamente no navegador.',
+            url: 'https://olimpiada.ic.unicamp.br/pratique/',
+            cta: 'Abrir OBI Pratique'
+        },
+        {
+            sigla: 'Banco de Questões OBMEP',
+            tag: 'Matemática',
+            tone: 'cobalt',
+            desc: 'Acervo oficial do IMPA com centenas de problemas divididos por nível escolar e soluções detalhadas.',
+            url: 'https://www.obmep.org.br/banco.htm',
+            cta: 'Abrir Banco OBMEP'
+        },
+        {
+            sigla: 'Clubes de Matemática OBMEP',
+            tag: 'Matemática',
+            tone: 'cobalt',
+            desc: 'Salas de estudo, desafios em grupo e atividades lúdicas mantidas pela OBMEP para estudantes e professores.',
+            url: 'https://clubes.obmep.org.br/',
+            cta: 'Abrir Clubes OBMEP'
+        },
+        {
+            sigla: 'Revista Eureka! (OBM)',
+            tag: 'Matemática',
+            tone: 'amber',
+            desc: 'Publicação oficial da OBM e da SBM com artigos teóricos, problemas propostos e resoluções de nível olímpico.',
+            url: 'https://www.obm.org.br/revista-eureka/',
+            cta: 'Abrir Revista Eureka!'
+        },
+        {
+            sigla: 'APICE · FEBRACE (USP)',
+            tag: 'Metodologia Científica',
+            tone: 'amber',
+            desc: 'Cursos online gratuitos da Poli-USP com certificado para planejar, executar e apresentar projetos em feiras científicas.',
+            url: 'https://apice.febrace.org.br/',
+            cta: 'Abrir APICE'
+        },
+        {
+            sigla: 'CSES Problem Set',
+            tag: 'Algoritmos',
+            tone: 'emerald',
+            desc: 'Lista clássica internacional de problemas de algoritmos e estruturas de dados para quem treina para OBI, MFP e Maratona SBC.',
+            url: 'https://cses.fi/problemset/',
+            cta: 'Abrir CSES'
         }
     ];
 

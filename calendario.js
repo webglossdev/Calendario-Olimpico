@@ -76,13 +76,13 @@
             case 'Química':
                 return /quimica/.test(mats);
             case 'Biologia':
-                return /biologia|neurociencias|meio ambiente|zootecnia|agropecuaria/.test(mats);
+                return /biologia|biotecnologia|ciencias da terra|neurociencias|meio ambiente|zootecnia|agropecuaria/.test(mats);
             case 'Informática & IA':
                 return /informatica|programacao|inteligencia artificial|computacao|tecnologia/.test(mats);
             case 'Robótica':
                 return /robotica|engenharia/.test(mats);
             case 'Humanas & Finanças':
-                return /historia|geografia|filosofia|sociologia|economia|financas|negocios|administracao|empreendedorismo|geopolitica|linguistica|lingua portuguesa|literatura|gramatica|redacao|educacao financeira/.test(mats);
+                return /historia|geografia|filosofia|sociologia|economia|financas|negocios|administracao|empreendedorismo|geopolitica|linguistica|lingua portuguesa|lingua inglesa|idiomas|interpretacao|literatura|gramatica|redacao|educacao financeira/.test(mats);
             default:
                 return mats.includes(norm(area));
         }

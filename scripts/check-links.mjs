@@ -44,10 +44,19 @@ function collectUrls() {
   for (const prog of programas) {
     const ref = `programa:${prog.sigla || prog.id || '(sem sigla)'}`;
     addRef(urlMap, prog.site_oficial, ref);
-    if (Array.isArray(prog.materiais_estudo)) {
-      for (const mat of prog.materiais_estudo) {
-        addRef(urlMap, mat?.url, ref);
+    if (Array.isArray(prog.links)) {
+      for (const link of prog.links) {
+        addRef(urlMap, link?.url, ref);
       }
+    }
+  }
+
+  const provasJsPath = path.join(rootDir, 'provas.js');
+  if (fs.existsSync(provasJsPath)) {
+    const provasJs = fs.readFileSync(provasJsPath, 'utf8');
+    const urlMatches = provasJs.match(/https:\/\/[^\s'"`]+/g) || [];
+    for (const u of urlMatches) {
+      addRef(urlMap, u, 'provas.js');
     }
   }
 

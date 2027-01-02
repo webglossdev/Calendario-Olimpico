@@ -120,17 +120,17 @@
   {
     "id": "vagas-olimpicas-universidades",
     "sigla": "Vagas Olímpicas",
-    "nome": "Ingresso Direto sem Vestibular (USP, Unicamp, Unesp, Unifei e UFABC)",
-    "instituicao": "Fuvest (USP) · Comvest (Unicamp) · Vunesp (Unesp) · Unifei · UFABC",
+    "nome": "Ingresso Direto sem Vestibular — Estaduais Paulistas (USP, Unicamp e Unesp)",
+    "instituicao": "Fuvest (USP) · Comvest (Unicamp) · Vunesp (Unesp)",
     "categoria": "Vagas Olímpicas & Graduação",
     "publico": "Medalhistas nacionais ou internacionais do Ensino Médio",
-    "beneficio_destaque": "Matrícula direta na graduação sem precisar prestar o vestibular tradicional",
+    "beneficio_destaque": "Mais de 800 vagas olímpicas anuais sem vestibular tradicional (USP ~234, Unicamp ~131–133, Unesp ~451)",
     "custo": "Inscrição gratuita na maioria dos editais (Unicamp, Unesp, Unifei, UFABC)",
-    "o_que_faz": "Modalidade oficial de seleção em que as mais prestigiadas universidades públicas do Brasil reservam ou criam vagas adicionais em dezenas de cursos de graduação (Engenharias, Ciência da Computação, Matemática, Física, Química, Biologia, Economia, História, Estatística) exclusivamente para premiados em olimpíadas científicas.",
-    "por_que_participar": "Suas medalhas conquistadas durante o Ensino Médio (geralmente válidas por 2 a 3 anos) viram pontos diretos para você entrar na USP, Unicamp, Unesp, Unifei ou UFABC sem a pressão de disputar uma única prova de vestibular!",
+    "o_que_faz": "Modalidade oficial de seleção em que as três grandes universidades estaduais paulistas reservam vagas em dezenas de cursos de graduação (Engenharias, Ciência da Computação, Matemática, Física, Química, Biologia, Economia, História e mais) exclusivamente para premiados em olimpíadas científicas. Nos ciclos 2025/2026, somaram mais de 800 vagas anuais (USP ~234 pela Fuvest, Unicamp ~131–133 pela Comvest e Unesp ~451 pela Vunesp).",
+    "por_que_participar": "Suas medalhas conquistadas durante o Ensino Médio viram pontos diretos para você entrar na USP, Unicamp ou Unesp sem depender apenas da prova tradicional de vestibular!",
     "como_entrar": [
-      "Conquistar medalha nacional (Ouro, Prata, Bronze ou, em alguns cursos, Menção Honrosa/Estadual) em olimpíadas aceitas pelos editais (como OBMEP, OBF, OBQ, OBI, OBB, OBA, ONHB, ONC, OBR, OBECON, OBG, OBL, IYPT).",
-      "Acompanhar a abertura dos editais específicos de Vagas Olímpicas entre novembro e janeiro (Comvest/Unicamp, Fuvest/USP, Vunesp/Unesp, Unifei e UFABC).",
+      "Conquistar medalha nacional (Ouro, Prata, Bronze ou, em alguns cursos, Menção Honrosa/Estadual) em olimpíadas aceitas pelos editais (OBMEP, OBF, OBQ, OBI, OBB, OBA, ONHB, ONC, OBR, OBECON, OBG, OBL, IYPT, OMU, TM², entre outras).",
+      "Acompanhar a abertura dos editais específicos de Vagas Olímpicas entre novembro e janeiro (Comvest/Unicamp, Fuvest/USP e Vunesp/Unesp).",
       "Anexar os certificados oficiais de premiação e escolher o curso compatível com a área da sua medalha."
     ],
     "links": [
@@ -445,5 +445,232 @@
     "grupo": "feiras",
     "escola_publica_apenas": false,
     "site_oficial": "https://www.tm2.org.br/"
+  },
+  {
+    "id": "fgv-cdmc",
+    "sigla": "FGV CDMC",
+    "nome": "Programa Seleção de Talentos — FGV CDMC (Rio de Janeiro)",
+    "instituicao": "Fundação Getulio Vargas (EMAp · EPGE · EBAPE · Direito Rio · CPDOC · ECMI)",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Estudantes de escolas públicas (especialmente não seletivas) com destaque em olimpíadas como a OBMEP",
+    "beneficio_destaque": "Bolsa integral de graduação na FGV Rio + Nivelamento + Apoio à permanência + Cursos de Verão/Inverno",
+    "custo": "100% Gratuito (com bolsa integral para aprovados no programa)",
+    "o_que_faz": "O Centro para o Desenvolvimento da Matemática e Ciências (FGV CDMC) identifica talentos de escolas públicas brasileiras — com forte foco em medalhistas da OBMEP — e oferece preparação em Cursos de Verão e Inverno, nivelamento online (Matemática, Português, Redação e Inglês) e acesso a bolsas integrais nos cursos da FGV no Rio de Janeiro (Matemática Aplicada, Ciência de Dados e IA, Economia, Administração, Direito, Ciências Sociais e Comunicação Digital).",
+    "por_que_participar": "Além da isenção de mensalidades e taxas acadêmicas em uma das instituições mais respeitadas da América Latina, estudantes aprovados contam com suporte pedagógico e programas de apoio à permanência e adaptação no Rio de Janeiro.",
+    "como_entrar": [
+      "Destacar-se na OBMEP ou em outras olimpíadas científicas cursando o Ensino Médio em escola pública.",
+      "Acompanhar os Encontros Seleção de Talentos e os Cursos de Verão/Inverno do CDMC ou entrar em contato institucional (cdmc@fgv.br).",
+      "Participar da seleção para o Vestibular da FGV no Rio de Janeiro dentro do programa."
+    ],
+    "links": [
+      {
+        "titulo": "Portal FGV CDMC — Seleção de Talentos",
+        "url": "https://www.fgv.br/cdmc"
+      },
+      {
+        "titulo": "FGV EMAp — Matemática Aplicada",
+        "url": "https://emap.fgv.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": true,
+    "site_oficial": "https://www.fgv.br/cdmc",
+    "nota_elegibilidade": "Programa voltado exclusivamente a estudantes de escolas públicas (prioritariamente não seletivas) com alto desempenho escolar ou olímpico."
+  },
+  {
+    "id": "vagas-olimpicas-federais",
+    "sigla": "Federais Olímpicas",
+    "nome": "Vagas Olímpicas em Universidades Federais (UFMS, UFABC, Unifei, UnB e UFCG)",
+    "instituicao": "UFMS · UFABC · Unifei · UnB · UFCG",
+    "categoria": "Vagas Olímpicas & Graduação",
+    "publico": "Medalhistas nacionais ou internacionais do Ensino Médio (escolas públicas e privadas)",
+    "beneficio_destaque": "Ingresso sem vestibular tradicional ou vagas extraordinárias em universidades federais",
+    "custo": "100% Gratuito (editais públicos sem taxa na maioria das instituições)",
+    "o_que_faz": "Além das estaduais paulistas, diversas universidades federais mantêm vias próprias para medalhistas olímpicos: o PSVO-UFMS (Olimpíadas do Conhecimento), editais específicos da UFABC (Bacharelados Interdisciplinares) e da Unifei (Engenharias e Exatas), as vagas extraordinárias da UnB (Resolução CEPE nº 129/2026, por adesão voluntária de colegiado + nota de redação) e o PSVO-UFCG.",
+    "por_que_participar": "Amplia suas chances de conquistar uma vaga em universidade pública federal gratuita fora do eixo paulista, valorizando diretamente o esforço das suas medalhas no Ensino Médio.",
+    "como_entrar": [
+      "Conquistar medalha de Ouro, Prata ou Bronze em olimpíadas científicas listadas no edital da universidade escolhida.",
+      "Conferir regras específicas de cada instituição (ex.: na UnB, nota de redação do Enem/PAS/Vestibular; na UFMS, pontuação por nível da competição).",
+      "Inscrever-se gratuitamente nos portais de ingresso de cada universidade federal durante o período de abertura dos editais."
+    ],
+    "links": [
+      {
+        "titulo": "Portal de Ingresso UFMS",
+        "url": "https://ingresso.ufms.br/"
+      },
+      {
+        "titulo": "PROGRAD UFABC",
+        "url": "https://prograd.ufabc.edu.br/"
+      },
+      {
+        "titulo": "Decanato de Ensino de Graduação — UnB",
+        "url": "https://deg.unb.br/"
+      },
+      {
+        "titulo": "COMPROV UFCG",
+        "url": "https://comprov.ufcg.edu.br/"
+      }
+    ],
+    "grupo": "vagas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://ingresso.ufms.br/"
+  },
+  {
+    "id": "inteli-bolsas",
+    "sigla": "Inteli",
+    "nome": "Inteli — Instituto de Tecnologia e Liderança (Bolsas & Processo Holístico)",
+    "instituicao": "Inteli (São Paulo - SP)",
+    "categoria": "Vagas Olímpicas & Graduação",
+    "publico": "Estudantes do Ensino Médio interessados em Computação, Engenharia e Negócios",
+    "beneficio_destaque": "Processo seletivo holístico que valoriza olimpíadas + Bolsas integrais e parciais",
+    "custo": "Processo seletivo com bolsas integrais e parciais disponíveis conforme perfil e renda",
+    "o_que_faz": "Faculdade de tecnologia e negócios sediada no campus do IPT em São Paulo, com cursos baseados em projetos práticos. Adota um processo seletivo holístico que analisa histórico, desafios práticos, liderança e trajetória científica/olímpica.",
+    "por_que_participar": "Se você participou de olimpíadas como OBI, OBR, Maratona Tech ou feiras científicas, essa experiência conta muito em uma seleção que vai além da decoreba tradicional — com programas de bolsas para talentos.",
+    "como_entrar": [
+      "Acompanhar a abertura do processo seletivo anual no site oficial do Inteli.",
+      "Destacar suas participações em olimpíadas, projetos de programação, robótica ou liderança na candidatura.",
+      "Solicitar análise para o programa de bolsas integrais ou parciais, se necessário."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial do Inteli",
+        "url": "https://www.inteli.edu.br/"
+      }
+    ],
+    "grupo": "vagas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://www.inteli.edu.br/"
+  },
+  {
+    "id": "educationusa-oportunidades",
+    "sigla": "EducationUSA",
+    "nome": "Programa Oportunidades Acadêmicas — EducationUSA Brasil",
+    "instituicao": "EducationUSA · Departamento de Estado dos EUA",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Estudantes de baixa renda e alto desempenho (Ensino Médio ou graduandos) que desejam estudar nos EUA",
+    "beneficio_destaque": "Orientação personalizada gratuita + Custeio de provas (SAT/TOEFL), candidaturas, visto e passagens",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Programa oficial da rede EducationUSA no Brasil que prepara e financia os custos do processo de candidatura (exames padronizados, traduções, taxas de inscrição em universidades, visto e passagens aéreas) para jovens talentos brasileiros sem condições financeiras.",
+    "por_que_participar": "Medalhistas olímpicos brasileiros têm histórico fortíssimo de aprovação em universidades norte-americanas com bolsas integrais. O Oportunidades Acadêmicas elimina a barreira financeira do processo de aplicação.",
+    "como_entrar": [
+      "Ter excelente histórico acadêmico, inglês em desenvolvimento e perfil socioeconômico elegível ao edital.",
+      "Acompanhar as chamadas anuais do programa Oportunidades Acadêmicas para Graduação (ou Pós-Graduação) no portal EducationUSA Brasil.",
+      "Enviar documentação, redações e realizações extracurriculares (como medalhas em olimpíadas e projetos científicos)."
+    ],
+    "links": [
+      {
+        "titulo": "Portal Oficial EducationUSA Brasil",
+        "url": "https://educationusa.org.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://educationusa.org.br/"
+  },
+  {
+    "id": "projeto-gauss",
+    "sigla": "Projeto Gauss",
+    "nome": "Projeto Gauss — Bolsas para ITA, IME e Universidades de Ponta",
+    "instituicao": "Projeto Gauss",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Estudantes de baixa renda oriundos da escola pública que sonham com ITA, IME e universidades de ponta",
+    "beneficio_destaque": "Bolsa integral em cursinho de excelência + Auxílio financeiro + Mentoria",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Organização sem fins lucrativos que concede bolsas de estudo integrais em cursos pré-vestibulares parceiros de alto desempenho, auxílio financeiro (transporte, alimentação ou internet conforme modalidade) e acompanhamento de mentores para jovens de escolas públicas.",
+    "por_que_participar": "Conecta estudantes dedicados da rede pública — muitos deles vindos de olimpíadas como OBMEP, OBF e OBQ — à preparação necessária para encarar os vestibulares mais concorridos do Brasil.",
+    "como_entrar": [
+      "Atender aos critérios de rede pública e renda familiar do edital anual do Projeto Gauss.",
+      "Inscrever-se gratuitamente no processo seletivo pelo site oficial.",
+      "Participar das etapas de prova, análise socioeconômica e entrevista."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial do Projeto Gauss",
+        "url": "https://projetogauss.org/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": true,
+    "site_oficial": "https://projetogauss.org/",
+    "nota_elegibilidade": "Exclusivo para estudantes de baixa renda oriundos da rede pública de ensino, conforme critérios do edital anual."
+  },
+  {
+    "id": "instituto-semear",
+    "sigla": "Instituto Semear",
+    "nome": "Instituto Semear — Bolsas e Mentoria Universitária",
+    "instituicao": "Instituto Semear",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Jovens de baixa renda recém-aprovados no 1º ano de graduação em universidades brasileiras",
+    "beneficio_destaque": "Bolsa-auxílio no 1º ano da faculdade + Mentoria individual + Rede nacional",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Apoia universitários de baixa renda e alto potencial na transição para o Ensino Superior, oferecendo bolsa-auxílio financeira durante o primeiro ano de graduação, mentoria individual com profissionais do mercado e eventos de desenvolvimento.",
+    "por_que_participar": "Para quem conquistou vaga na universidade via vestibular ou vagas olímpicas, o Semear ajuda a garantir a permanência logo no primeiro ano de curso e constrói uma rede sólida de mentoria.",
+    "como_entrar": [
+      "Estar aprovado no 1º ano de curso de graduação presencial em instituição reconhecida pelo MEC e atender aos critérios de renda do edital.",
+      "Inscrever-se gratuitamente durante a janela de seleção divulgada no site oficial do Instituto Semear."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial do Instituto Semear",
+        "url": "https://www.isemear.org.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://www.isemear.org.br/"
+  },
+  {
+    "id": "apice-febrace",
+    "sigla": "APICE · FEBRACE",
+    "nome": "APICE — Cursos Gratuitos de Metodologia Científica (Poli-USP)",
+    "instituicao": "FEBRACE · LSI-TEC / Escola Politécnica da USP",
+    "categoria": "Treinamento & Imersão Olímpica",
+    "publico": "Estudantes e professores da Educação Básica e Técnica interessados em projetos científicos",
+    "beneficio_destaque": "Cursos online 100% gratuitos com certificado para desenvolver projetos para feiras",
+    "custo": "100% Gratuito",
+    "o_que_faz": "A plataforma APICE (Aprendizagem Interativa em Ciências e Engenharia) oferece cursos online gratuitos de metodologia de pesquisa, estatística aplicada, diário de bordo e orientação de projetos de iniciação científica.",
+    "por_que_participar": "É o melhor ponto de partida gratuito em português para quem quer tirar uma ideia do papel e submeter projetos para FEBRACE, MOSTRATEC, FEBIC, FEMIC, FIciências ou OBSMA.",
+    "como_entrar": [
+      "Acessar a plataforma APICE e criar um cadastro gratuito.",
+      "Escolher o curso de metodologia científica para estudantes ou professores e estudar no próprio ritmo."
+    ],
+    "links": [
+      {
+        "titulo": "Plataforma Oficial APICE (FEBRACE / USP)",
+        "url": "https://apice.febrace.org.br/"
+      }
+    ],
+    "grupo": "cursos",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://apice.febrace.org.br/"
+  },
+  {
+    "id": "premio-jovem-cientista",
+    "sigla": "Prêmio Jovem Cientista",
+    "nome": "Prêmio Jovem Cientista (CNPq / Fundação Roberto Marinho)",
+    "instituicao": "CNPq · Fundação Roberto Marinho · MCTI",
+    "categoria": "Feiras Científicas & Equidade",
+    "publico": "Estudantes do Ensino Médio, Ensino Superior e pesquisadores (conforme edital temático)",
+    "beneficio_destaque": "Prêmios em dinheiro, equipamentos e bolsas CNPq",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Criado em 1981, é um dos prêmios mais tradicionais da ciência brasileira. A cada edição propõe um tema de grande relevância social e ambiental, premiando pesquisas originais de estudantes do Ensino Médio, graduação e mestres/doutores.",
+    "por_que_participar": "Permite transformar o seu projeto escolar de ciências ou feira científica em reconhecimento nacional, com premiações em dinheiro, equipamentos e bolsas de fomento do CNPq.",
+    "como_entrar": [
+      "Acompanhar a publicação do edital temático no portal de prêmios do CNPq ou na Fundação Roberto Marinho.",
+      "Desenvolver a pesquisa conforme o tema e o regulamento da edição e submeter gratuitamente pela plataforma oficial."
+    ],
+    "links": [
+      {
+        "titulo": "Portal de Prêmios do CNPq",
+        "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/premios"
+      },
+      {
+        "titulo": "Fundação Roberto Marinho",
+        "url": "https://www.frm.org.br/"
+      }
+    ],
+    "grupo": "feiras",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/premios"
   }
 ]

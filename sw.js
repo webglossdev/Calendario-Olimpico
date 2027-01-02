@@ -4,7 +4,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 'use strict';
 
-const CACHE_NAME = 'co-v2027-2';
+const CACHE_NAME = 'co-v2027-3';
 
 const PRECACHE_ASSETS = [
     './',

@@ -82,9 +82,9 @@
             case 'tech':
                 return /informatica|programacao|robotica|inteligencia artificial|computacao|tecnologia|engenharia/.test(mats);
             case 'quimica':
-                return /quimica|biologia|ciencias da natureza|neurociencias|meio ambiente|agropecuaria|zootecnia|ciencias agrarias/.test(mats);
+                return /quimica|biologia|biotecnologia|ciencias da natureza|ciencias da terra|neurociencias|meio ambiente|agropecuaria|zootecnia|ciencias agrarias/.test(mats);
             case 'humanas':
-                return /historia|geografia|filosofia|sociologia|economia|financas|negocios|administracao|empreendedorismo|geopolitica|linguistica|lingua portuguesa|literatura|gramatica|redacao|educacao financeira/.test(mats) || /financas|economia/.test(extra);
+                return /historia|geografia|filosofia|sociologia|economia|financas|negocios|administracao|empreendedorismo|geopolitica|linguistica|lingua portuguesa|lingua inglesa|idiomas|interpretacao|literatura|gramatica|redacao|educacao financeira/.test(mats) || /financas|economia/.test(extra);
             default:
                 return true;
         }

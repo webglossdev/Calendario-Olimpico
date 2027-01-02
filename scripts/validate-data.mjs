@@ -29,9 +29,9 @@ const dadosJsRaw = fs.readFileSync(path.join(rootDir, 'dados.js'), 'utf8');
 
 // 1. Contagens exatas
 assert(Array.isArray(dados), 'dados.json deve ser um array.');
-assert(dados.length === 46, `dados.json deve ter exatamente 46 entradas (encontrado: ${dados.length}).`);
+assert(dados.length === 60, `dados.json deve ter exatamente 60 entradas (encontrado: ${dados.length}).`);
 assert(Array.isArray(programas), 'programas.json deve ser um array.');
-assert(programas.length === 16, `programas.json deve ter exatamente 16 entradas (encontrado: ${programas.length}).`);
+assert(programas.length === 24, `programas.json deve ter exatamente 24 entradas (encontrado: ${programas.length}).`);
 
 // 2. Unicidade e campos obrigatórios de dados.json
 const seenIds = new Set();
@@ -128,6 +128,24 @@ if (obf) {
   assert(obf.gratuita === false, 'OBF deve ter gratuita: false.');
 }
 
+const obc = bySigla.get('OBC');
+assert(obc && obc.gratuita === false && obc.escola_publica_gratuita === false && obc.vagas_olimpicas === true, 'OBC deve existir com gratuita: false, escola_publica_gratuita: false e vagas_olimpicas: true.');
+
+const obbiotec = bySigla.get('OBBIOTEC');
+assert(obbiotec && obbiotec.gratuita === true && obbiotec.inscricao_individual === true && obbiotec.bolsa_cnpq === true, 'OBBiotec deve existir com gratuita: true, inscricao_individual: true e bolsa_cnpq: true.');
+
+const quimeninas = bySigla.get('QUIMENINAS');
+assert(quimeninas && quimeninas.gratuita === true && quimeninas.modalidade === 'Online', 'Quimeninas deve existir com gratuita: true e modalidade Online.');
+
+const tfm = bySigla.get('TFM');
+assert(tfm && tfm.gratuita === true && tfm.inscricao_individual === true, 'TFM deve existir com gratuita: true e inscricao_individual: true.');
+
+const mfp = bySigla.get('MFP');
+assert(mfp && mfp.tipo === 'maratona' && mfp.gratuita === true && mfp.inscricao_individual === true, 'MFP deve existir como maratona gratuita e individual.');
+
+const maratonaTech = bySigla.get('MARATONA TECH');
+assert(maratonaTech && maratonaTech.tipo === 'maratona' && maratonaTech.gratuita === true && maratonaTech.inscricao_individual === false, 'Maratona Tech deve existir como maratona gratuita com inscrição pela escola.');
+
 // 4. Validação de programas.json
 const progIds = new Set();
 const validGrupos = new Set(['bolsas', 'vagas', 'cursos', 'feiras']);
@@ -151,6 +169,15 @@ assert(picJr && picJr.escola_publica_apenas === true && typeof picJr.nota_elegib
 
 const ismart = programas.find(p => p.id === 'instituto-ismart');
 assert(ismart && ismart.escola_publica_apenas === true && typeof ismart.nota_elegibilidade === 'string' && ismart.nota_elegibilidade.length > 0, 'Ismart deve ter escola_publica_apenas: true e nota_elegibilidade.');
+
+const fgvCdmc = programas.find(p => p.id === 'fgv-cdmc');
+assert(fgvCdmc && fgvCdmc.escola_publica_apenas === true && typeof fgvCdmc.nota_elegibilidade === 'string' && fgvCdmc.nota_elegibilidade.length > 0, 'FGV CDMC deve ter escola_publica_apenas: true e nota_elegibilidade.');
+
+const projetoGauss = programas.find(p => p.id === 'projeto-gauss');
+assert(projetoGauss && projetoGauss.escola_publica_apenas === true && typeof projetoGauss.nota_elegibilidade === 'string' && projetoGauss.nota_elegibilidade.length > 0, 'Projeto Gauss deve ter escola_publica_apenas: true e nota_elegibilidade.');
+
+const vagasFederais = programas.find(p => p.id === 'vagas-olimpicas-federais');
+assert(vagasFederais && vagasFederais.grupo === 'vagas' && Array.isArray(vagasFederais.links) && vagasFederais.links.length >= 4, 'vagas-olimpicas-federais deve existir no grupo vagas com links oficiais.');
 
 // 5. Consistência de dados.js com dados.json + programas.json
 const sandbox = { window: {} };
