@@ -480,13 +480,13 @@
   {
     "id": "vagas-olimpicas-federais",
     "sigla": "Federais Olímpicas",
-    "nome": "Vagas Olímpicas em Universidades Federais (UFMS, UFABC, Unifei, UnB e UFCG)",
-    "instituicao": "UFMS · UFABC · Unifei · UnB · UFCG",
+    "nome": "Vagas Olímpicas em Universidades Federais (UFC, UFMS, UFABC, Unifei, UnB e UFCG)",
+    "instituicao": "UFC · UFMS · UFABC · Unifei · UnB · UFCG",
     "categoria": "Vagas Olímpicas & Graduação",
     "publico": "Medalhistas nacionais ou internacionais do Ensino Médio (escolas públicas e privadas)",
     "beneficio_destaque": "Ingresso sem vestibular tradicional ou vagas extraordinárias em universidades federais",
     "custo": "100% Gratuito (editais públicos sem taxa na maioria das instituições)",
-    "o_que_faz": "Além das estaduais paulistas, diversas universidades federais mantêm vias próprias para medalhistas olímpicos: o PSVO-UFMS (Olimpíadas do Conhecimento), editais específicos da UFABC (Bacharelados Interdisciplinares) e da Unifei (Engenharias e Exatas), as vagas extraordinárias da UnB (Resolução CEPE nº 129/2026, por adesão voluntária de colegiado + nota de redação) e o PSVO-UFCG.",
+    "o_que_faz": "Além das estaduais paulistas, diversas universidades federais mantêm vias próprias para medalhistas olímpicos: o edital de Vagas Olímpicas da UFC (PROGRAD, com 120+ vagas em cursos de Fortaleza e interior), o PSVO-UFMS (Olimpíadas do Conhecimento), editais específicos da UFABC (Bacharelados Interdisciplinares) e da Unifei (Engenharias e Exatas), as vagas extraordinárias da UnB (Resolução CEPE nº 129/2026) e o PSVO-UFCG.",
     "por_que_participar": "Amplia suas chances de conquistar uma vaga em universidade pública federal gratuita fora do eixo paulista, valorizando diretamente o esforço das suas medalhas no Ensino Médio.",
     "como_entrar": [
       "Conquistar medalha de Ouro, Prata ou Bronze em olimpíadas científicas listadas no edital da universidade escolhida.",
@@ -494,6 +494,10 @@
       "Inscrever-se gratuitamente nos portais de ingresso de cada universidade federal durante o período de abertura dos editais."
     ],
     "links": [
+      {
+        "titulo": "PROGRAD UFC — Vagas Olímpicas",
+        "url": "https://prograd.ufc.br/"
+      },
       {
         "titulo": "Portal de Ingresso UFMS",
         "url": "https://ingresso.ufms.br/"
@@ -672,5 +676,161 @@
     "grupo": "feiras",
     "escola_publica_apenas": false,
     "site_oficial": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/premios"
+  },
+  {
+    "id": "bolsa-idor-obmep",
+    "sigla": "Bolsa IDOR–OBMEP",
+    "nome": "Bolsa IDOR–Ciência Pioneira–OBMEP",
+    "instituicao": "IDOR · Ciência Pioneira · IMPA / OBMEP",
+    "categoria": "Bolsas & Iniciação Científica",
+    "publico": "Medalhistas da OBMEP (qualquer edição) com renda per capita ≤ 1,5 SM aprovados em ciências biológicas ou médicas em universidade pública",
+    "beneficio_destaque": "Bolsa de manutenção de ~R$ 900/mês (12 meses, renovável até 60 meses)",
+    "custo": "100% Gratuito (com bolsa mensal paga ao universitário)",
+    "o_que_faz": "Iniciativa conjunta da Ciência Pioneira (ligada ao Instituto D'Or de Pesquisa e Ensino) e do IMPA/OBMEP para apoiar financeiramente estudantes medalhistas que ingressam no Ensino Superior público nas áreas de ciências biológicas, biomédicas e médicas.",
+    "por_que_participar": "Permite que medalhistas da OBMEP mantenham foco total na graduação e na pesquisa científica em saúde com apoio financeiro contínuo por até 5 anos.",
+    "como_entrar": [
+      "Ter conquistado medalha nacional (Ouro, Prata ou Bronze) em qualquer edição da OBMEP.",
+      "Possuir renda familiar per capita de até 1,5 salário mínimo e estar ingressando em curso elegível de universidade pública.",
+      "Realizar inscrição gratuita no portal oficial da Bolsa IDOR–OBMEP durante a janela do edital anual."
+    ],
+    "links": [
+      {
+        "titulo": "Portal Oficial Bolsa IDOR–OBMEP",
+        "url": "https://bolsaidor.obmep.org.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://bolsaidor.obmep.org.br/"
+  },
+  {
+    "id": "programa-bloomer",
+    "sigla": "Programa Bloomer",
+    "nome": "Programa Bloomer — Instituto Blooma (Meninas em STEM)",
+    "instituicao": "Instituto Blooma",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Meninas do 9º ano do Ensino Fundamental (escolas públicas ou bolsistas em privadas) apaixonadas por STEM",
+    "beneficio_destaque": "Apoio financeiro (bolsas de até R$ 5 mil) + Mentoria + Rede STEM no Ensino Médio",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Acompanha meninas talentosas ao longo de todo o Ensino Médio, oferecendo mentoria, comunidade de apoio, capacitação em ciência e tecnologia e suporte financeiro para participação em olimpíadas e projetos STEM.",
+    "por_que_participar": "Amplia a presença feminina em competições como OBI, OBF, OBMEP, OBR e feiras científicas, oferecendo suporte prático para que a aluna não pare no caminho.",
+    "como_entrar": [
+      "Estar no 9º ano do Ensino Fundamental em escola pública ou como bolsista integral em escola privada.",
+      "Inscrever-se gratuitamente na seleção anual (geralmente entre setembro e novembro) no portal do Instituto Blooma."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial do Instituto Blooma",
+        "url": "https://institutoblooma.org.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://institutoblooma.org.br/"
+  },
+  {
+    "id": "instituto-sol",
+    "sigla": "Instituto Sol",
+    "nome": "Instituto Sol — Jovens Talentos",
+    "instituicao": "Instituto Sol",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Estudantes de baixa renda da rede pública de ensino (Ensino Fundamental II e Médio)",
+    "beneficio_destaque": "Bolsas integrais em colégios particulares parceiros + Cursinho + Suporte integral",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Identifica estudantes de alto potencial vindos de escolas públicas e oferece preparação para vestibulinhos/ETECs/IFs, bolsas de estudo integrais em colégios particulares de excelência e acompanhamento contínuo.",
+    "por_que_participar": "Abre portas para uma formação de excelência no Ensino Médio, potencializando conquistas em olimpíadas científicas e aprovações nas melhores universidades.",
+    "como_entrar": [
+      "Atender aos critérios de escola pública e renda familiar divulgados no edital anual.",
+      "Inscrever-se gratuitamente no processo seletivo pelo site do Instituto Sol."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial do Instituto Sol",
+        "url": "https://www.institutosol.org.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": true,
+    "site_oficial": "https://www.institutosol.org.br/",
+    "nota_elegibilidade": "Exclusivo para estudantes de baixa renda oriundos da rede pública de ensino, conforme edital anual."
+  },
+  {
+    "id": "instituto-ling",
+    "sigla": "Instituto Ling",
+    "nome": "Instituto Ling — Programa VOAR & Bolsas de Mérito",
+    "instituicao": "Instituto Ling",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Jovens talentos brasileiros em busca de bolsas de ensino médio, graduação (VOAR) ou pós no exterior",
+    "beneficio_destaque": "Bolsas de estudo nacionais e internacionais + Mentoria de carreira",
+    "custo": "100% Gratuito (processo seletivo)",
+    "o_que_faz": "Concede bolsas de estudo para diferentes etapas acadêmicas — desde parcerias no ensino básico até o Programa VOAR (graduação) e bolsas de mestrado/MBA nas principais universidades do mundo.",
+    "por_que_participar": "Valoriza trajetórias de excelência acadêmica, liderança e impacto social, como as construídas por medalhistas olímpicos.",
+    "como_entrar": [
+      "Conferir as modalidades e janelas anuais de inscrição no site do Instituto Ling.",
+      "Preparar candidatura com histórico acadêmico, cartas de recomendação e realizações em olimpíadas ou projetos."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial do Instituto Ling",
+        "url": "https://institutoling.org.br/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://institutoling.org.br/"
+  },
+  {
+    "id": "lala-leadership",
+    "sigla": "LALA",
+    "nome": "Latin American Leadership Academy (LALA) & University Placement",
+    "instituicao": "LALA",
+    "categoria": "Bolsas de Talento & Mentoria",
+    "publico": "Jovens de 14 a 20 anos de alto potencial e liderança (com foco em estudantes de baixa renda)",
+    "beneficio_destaque": "Bootcamps de liderança + Suporte para bolsas integrais em universidades nos EUA e exterior",
+    "custo": "Bolsas integrais e parciais disponíveis para participantes de baixa renda",
+    "o_que_faz": "Forma uma rede latino-americana de jovens líderes por meio de bootcamps presenciais e virtuais e do programa University Placement, que orienta candidaturas a universidades internacionais.",
+    "por_que_participar": "Muitos participantes da LALA combinam medalhas olímpicas com liderança comunitária para conquistar bolsas completas fora do Brasil.",
+    "como_entrar": [
+      "Inscrever-se nos processos seletivos dos bootcamps da LALA no site oficial.",
+      "Indicar necessidade de auxílio financeiro, se aplicável, durante a candidatura."
+    ],
+    "links": [
+      {
+        "titulo": "Site Oficial da LALA",
+        "url": "https://latinamericanleadershipacademy.org/"
+      }
+    ],
+    "grupo": "bolsas",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://latinamericanleadershipacademy.org/"
+  },
+  {
+    "id": "obos-noic",
+    "sigla": "OBOs (NOIC)",
+    "nome": "Olimpíadas Brasileiras Online (15 Áreas) & Problemas da Semana",
+    "instituicao": "NOIC (Núcleo Olímpico de Incentivo ao Conhecimento)",
+    "categoria": "Treinamento & Imersão Olímpica",
+    "publico": "Estudantes de qualquer escola (Ensino Fundamental II, Médio e Livre)",
+    "beneficio_destaque": "15 olimpíadas simuladas online gratuitas + Listas semanais comentadas",
+    "custo": "100% Gratuito",
+    "o_que_faz": "Além dos guias de estudo, o NOIC realiza anualmente 15 Olimpíadas Brasileiras Online (OBOs) em disciplinas como Matemática, Física, Química, Biologia, Informática, IA, Astronomia, Economia, Linguística, Robótica e Humanas, além do projeto Problemas da Semana.",
+    "por_que_participar": "Permite treinar em ritmo de prova real gratuitamente, mesmo sem a escola inscrever você em competições presenciais.",
+    "como_entrar": [
+      "Acessar o portal das OBOs ou dos Problemas da Semana no site do NOIC.",
+      "Realizar inscrição individual gratuita durante a janela divulgada no site."
+    ],
+    "links": [
+      {
+        "titulo": "Portal das OBOs (NOIC)",
+        "url": "https://noic.com.br/obo/"
+      },
+      {
+        "titulo": "Problemas da Semana (NOIC)",
+        "url": "https://noic.com.br/problemas-da-semana/"
+      }
+    ],
+    "grupo": "cursos",
+    "escola_publica_apenas": false,
+    "site_oficial": "https://noic.com.br/obo/"
   }
 ]

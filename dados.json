@@ -832,6 +832,10 @@
       {
         "titulo": "Exames e Provas Anteriores ONC",
         "url": "https://www.onciencias.org/exames"
+      },
+      {
+        "titulo": "Guia de Estudos de Ciências - NOIC",
+        "url": "https://noic.com.br/olimpiadas/ciencias/"
       }
     ],
     "site_oficial": "https://www.onciencias.org/",
@@ -886,7 +890,7 @@
     "equipe": false,
     "bolsa_cnpq": true,
     "vagas_olimpicas": true,
-    "last_verified_at": "2026-12-24"
+    "last_verified_at": "2027-01-02"
   },
   {
     "id": "obr2026",
@@ -954,6 +958,10 @@
       {
         "titulo": "Portal dos Participantes OBR",
         "url": "https://obr.robocup.org.br/participantes/"
+      },
+      {
+        "titulo": "Guia de Estudos de Robótica - NOIC",
+        "url": "https://noic.com.br/olimpiadas/robotica/"
       }
     ],
     "site_oficial": "https://obr.robocup.org.br/",
@@ -1009,7 +1017,7 @@
     "equipe": true,
     "bolsa_cnpq": true,
     "vagas_olimpicas": true,
-    "last_verified_at": "2026-12-24"
+    "last_verified_at": "2027-01-02"
   },
   {
     "id": "canguru2026",
@@ -1150,6 +1158,10 @@
       {
         "titulo": "Documentação ONIA (LNCC)",
         "url": "https://www.oniabrasil.com.br/"
+      },
+      {
+        "titulo": "Guia de Inteligência Artificial - NOIC",
+        "url": "https://noic.com.br/olimpiadas/inteligencia-artificial/"
       }
     ],
     "site_oficial": "https://www.oniabrasil.com.br/",
@@ -1202,7 +1214,7 @@
     "equipe": false,
     "bolsa_cnpq": false,
     "vagas_olimpicas": false,
-    "last_verified_at": "2026-12-24"
+    "last_verified_at": "2027-01-02"
   },
   {
     "id": "onhb2026",
@@ -1272,6 +1284,10 @@
       {
         "titulo": "Edições e Provas Anteriores ONHB",
         "url": "https://www.olimpiadadehistoria.com.br/paginas/edicoes"
+      },
+      {
+        "titulo": "Guia de História - NOIC",
+        "url": "https://noic.com.br/olimpiadas/historia/"
       }
     ],
     "site_oficial": "https://www.olimpiadadehistoria.com.br/",
@@ -1325,7 +1341,7 @@
     "equipe": true,
     "bolsa_cnpq": false,
     "vagas_olimpicas": true,
-    "last_verified_at": "2026-12-24"
+    "last_verified_at": "2027-01-02"
   },
   {
     "id": "obl2026",
@@ -1594,6 +1610,10 @@
       {
         "titulo": "Edições e Provas Anteriores OBG",
         "url": "https://obgeografia.com.br/edicoes-anteriores/"
+      },
+      {
+        "titulo": "Guia de Geografia - NOIC",
+        "url": "https://noic.com.br/olimpiadas/geografia/"
       }
     ],
     "site_oficial": "https://obgeografia.com.br/",
@@ -2817,12 +2837,12 @@
       }
     ],
     "site_oficial": "https://www.seletaeducacao.com.br/tbc",
-    "descricao": "O Torneio Brasileiro de Ciências (TBC), organizado pela Seleta Educação, é uma competição nacional online de Fase Única que integra Biologia, Física, Química e Astronomia para estudantes do 4º ano do Ensino Fundamental até o Ensino Médio (além da categoria Livre/Universitária). A prova é composta por questões contextualizadas que estimulam a investigação científica e pode ser feita individualmente de casa ou na escola.",
+    "descricao": "O Torneio Brasileiro de Ciências (TBC), organizado pela Seleta Educação, é uma competição nacional online de Fase Única que integra Biologia, Física, Química e Astronomia para estudantes do 4º ano do Ensino Fundamental até o Ensino Médio (além da categoria Livre/Universitária). A prova é composta por questões contextualizadas que estimulam a investigação científica e pode ser feita individualmente de casa ou na escola. Observação: a Seleta Educação informou o encerramento de novas edições do TBC após o ciclo 2026 — este registro permanece como referência histórica.",
     "incentivo": "Por ser realizada em Fase Única online e aceitar inscrição individual gratuita, o TBC é excelente para estudantes que querem testar seus conhecimentos em Ciências da Natureza no segundo semestre e conquistar certificados e medalhas para o currículo acadêmico!",
     "como_funciona": {
       "inscricao": "Individual ou escolar (inscrição gratuita na modalidade padrão)",
       "formato": "Fase Única online com questões objetivas interdisciplinares",
-      "custo": "Inscrição gratuita na modalidade padrão",
+      "custo": "Ciclo 2026 encerrado (sem novas edições previstas pela Seleta Educação)",
       "seletiva_internacional": "Ranking nacional por nível escolar"
     },
     "premiacoes_resumo": [
@@ -2847,7 +2867,7 @@
     "equipe": false,
     "bolsa_cnpq": false,
     "vagas_olimpicas": false,
-    "last_verified_at": "2026-12-24"
+    "last_verified_at": "2027-01-02"
   },
   {
     "id": "obgp2026",
@@ -2903,8 +2923,8 @@
       }
     ],
     "site_oficial": "https://www.seletaeducacao.com.br/obgp",
-    "descricao": "A Olimpíada Brasileira de Geopolítica (OBGP) conta com duas edições anuais (2026.1 no primeiro semestre e 2026.2 no segundo semestre) e desafia estudantes do Ensino Fundamental II, Ensino Médio e categoria Livre a analisarem relações internacionais, conflitos contemporâneos, blocos econômicos, diplomacia, matriz energética global e história política. A prova é online, em Fase Única, e aceita inscrições individuais.",
-    "incentivo": "A Geopolítica é um dos temas que mais caem no ENEM, na Fuvest, na Unicamp e nos vestibulares militares e de Relações Internacionais! Participar da OBGP afia sua leitura de mundo atual e garante certificação e premiação nacional duas vezes por ano.",
+    "descricao": "A Olimpíada Brasileira de Geopolítica (OBGP) conta com duas edições anuais (2026.1 no primeiro semestre e 2026.2 no segundo semestre) e desafia estudantes do Ensino Fundamental II, Ensino Médio e categoria Livre a analisarem relações internacionais, conflitos contemporâneos, blocos econômicos, diplomacia, matriz energética global e história política. A prova é online, em Fase Única, e aceita inscrições individuais. Medalhas da OBGP passaram a ser aceitas em editais de Vagas Olímpicas de universidades públicas, como a Unesp.",
+    "incentivo": "A Geopolítica é um dos temas que mais caem no ENEM, na Fuvest, na Unicamp e nos vestibulares militares e de Relações Internacionais! Participar da OBGP afia sua leitura de mundo atual e garante certificação e premiação nacional duas vezes por ano. Além disso, medalhas na OBGP contam pontos em editais de Vagas Olímpicas (como Unesp).",
     "como_funciona": {
       "inscricao": "Individual ou escolar online (Edições 2026.1 e 2026.2)",
       "formato": "Fase Única online com questões objetivas de atualidades e relações internacionais",
@@ -2932,8 +2952,8 @@
     "inscricao_individual": true,
     "equipe": false,
     "bolsa_cnpq": false,
-    "vagas_olimpicas": false,
-    "last_verified_at": "2026-12-24"
+    "vagas_olimpicas": true,
+    "last_verified_at": "2027-01-02"
   },
   {
     "id": "obesq2026",
@@ -3525,7 +3545,7 @@
     "equipe": false,
     "bolsa_cnpq": false,
     "vagas_olimpicas": false,
-    "last_verified_at": "2026-12-24",
+    "last_verified_at": "2027-01-02",
     "eventos": [
       {
         "tipo": "Inscrição",
@@ -3548,6 +3568,10 @@
       {
         "titulo": "Site Oficial OBN (Brazilian Brain Bee)",
         "url": "https://www.brazilianbrainbee.org/"
+      },
+      {
+        "titulo": "Guia de Neurociências - NOIC",
+        "url": "https://noic.com.br/olimpiadas/neurociencia/"
       }
     ],
     "site_oficial": "https://www.brazilianbrainbee.org/",
@@ -4670,6 +4694,10 @@
       {
         "titulo": "Site Oficial OBLI (Seleta Educação)",
         "url": "https://www.seletaeducacao.com.br/obli"
+      },
+      {
+        "titulo": "Guia de Inglês - NOIC",
+        "url": "https://noic.com.br/olimpiadas/ingles/"
       }
     ],
     "site_oficial": "https://www.seletaeducacao.com.br/obli",
@@ -5284,6 +5312,3047 @@
         "icone": "viagem",
         "premios": [
           "Equipes destaque no Brasil avançam à avaliação global com visibilidade internacional."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obapo2027",
+    "sigla": "OBAPO",
+    "nome": "Olimpíada Brasileira de Africanidades e Povos Originários",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Africanidades",
+      "Povos Originários",
+      "História",
+      "Cultura"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-11-21",
+        "data-f": "2027-03-31",
+        "descricao": "Inscrições oficiais abertas para a OBAPO 2027 (escola ou livre-individual)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2027-04-19",
+        "data-f": "2027-04-30",
+        "descricao": "Fase única — Prova online ou impressa na escola (6 níveis)"
+      },
+      {
+        "tipo": "Premiação",
+        "data": "2027-05-21",
+        "descricao": "Divulgação oficial dos resultados e medalhistas 2027"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBAPO (Olimpikei)",
+        "url": "https://olimpikei.com.br/olimpiada-brasileira-de-africanidades-e-povos-originarios/"
+      }
+    ],
+    "site_oficial": "https://olimpikei.com.br/olimpiada-brasileira-de-africanidades-e-povos-originarios/",
+    "descricao": "Organizada pela Olimpikei, a OBAPO valoriza a história e a cultura africana, afro-brasileira e dos povos originários em consonância com as Leis 10.639/03 e 11.645/08. Possui 6 níveis (do 2º ano do Fundamental ao Ensino Médio, além do Nível 6 Livre-Individual para adultos, professores e universitários).",
+    "incentivo": "Aproxima a comunidade escolar de temas essenciais da formação brasileira com questões baseadas em fontes históricas, dados do IBGE e repertório cultural, emitindo certificados e medalhas nacionais.",
+    "como_funciona": {
+      "inscricao": "Online pela escola (taxa única por instituição, alunos ilimitados) ou modalidade Livre-Individual (até 31/03/2027)",
+      "formato": "Fase única com 6 níveis (online ou impressa para escolas; exclusivamente online para o Nível 6)",
+      "custo": "Taxa única institucional por escola ou taxa individual (conforme lote e rede de ensino)",
+      "seletiva_internacional": "Premiação nacional com medalhas e certificados"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais Olimpikei",
+      "Reconhecimento para escolas e estudantes"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais Olimpikei",
+          "Reconhecimento para escolas e estudantes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obmed2027",
+    "sigla": "OBMED",
+    "nome": "Olimpíada Brasileira de Medicina (Olimpikei)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Medicina",
+      "Biologia",
+      "Química",
+      "Saúde"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-01",
+        "data-f": "2026-08-10",
+        "descricao": "Inscrições escolares ou individuais (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-08-19",
+        "data-f": "2026-08-31",
+        "descricao": "Fase única online com casos clínicos (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBMED (Olimpikei)",
+        "url": "https://olimpikei.com.br/olimpiada-brasileira-de-medicina/"
+      },
+      {
+        "titulo": "Guia de Estudos de Biologia - NOIC",
+        "url": "https://noic.com.br/olimpiadas/biologia/"
+      }
+    ],
+    "site_oficial": "https://olimpikei.com.br/olimpiada-brasileira-de-medicina/",
+    "descricao": "Organizada pela Olimpikei, a OBMED utiliza o método de Aprendizagem Baseada em Problemas (PBL): cada prova parte de casos reais de saúde integrando Biologia, Química, Física e Saúde Pública para estudantes do 6º ano ao Ensino Médio e categoria livre.",
+    "incentivo": "Permite experimentar o raciocínio clínico desde a escola básica, fortalecendo o repertório de quem pretende seguir Medicina e áreas da saúde.",
+    "como_funciona": {
+      "inscricao": "Online pela escola (valor fixo por nível) ou modalidade individual",
+      "formato": "Fase única 100% online baseada em casos clínicos (Níveis Júnior e Sênior)",
+      "custo": "Taxa institucional por nível ou inscrição individual",
+      "seletiva_internacional": "Premiação nacional com medalhas e certificados"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais Olimpikei"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais Olimpikei"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bmo2027",
+    "sigla": "BMO",
+    "nome": "Bilingual Minds Olympiad",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Língua Inglesa",
+      "Ciências",
+      "Interdisciplinar"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-01",
+        "data-f": "2026-08-31",
+        "descricao": "Inscrições escolares ou individuais (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-09-14",
+        "data-f": "2026-09-25",
+        "descricao": "Prova online interdisciplinar em língua inglesa (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial BMO (Olimpikei)",
+        "url": "https://olimpikei.com.br/bilingual-minds-olympiad/"
+      },
+      {
+        "titulo": "Guia de Inglês - NOIC",
+        "url": "https://noic.com.br/olimpiadas/ingles/"
+      }
+    ],
+    "site_oficial": "https://olimpikei.com.br/bilingual-minds-olympiad/",
+    "descricao": "Olimpíada em língua inglesa criada pela Olimpikei com questões de ciências, matemática, tecnologia, artes e humanidades para estudantes do 2º ano do Ensino Fundamental ao Ensino Médio.",
+    "incentivo": "Transforma o inglês em ferramenta prática de conhecimento interdisciplinar, preparando estudantes para desafios e programas bilíngues.",
+    "como_funciona": {
+      "inscricao": "Online pela escola (taxa por nível) ou individual",
+      "formato": "Fase única 100% online em língua inglesa",
+      "custo": "Taxa institucional por nível ou inscrição individual",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais Olimpikei"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais Olimpikei"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tela2027",
+    "sigla": "TELA",
+    "nome": "Torneio de Expressão em Linguagens Audiovisuais",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Audiovisual",
+      "Cinema",
+      "Jogos Digitais",
+      "Artes"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-01",
+        "data-f": "2026-09-15",
+        "descricao": "Inscrições escolares ou individuais (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-10-05",
+        "data-f": "2026-10-16",
+        "descricao": "Prova online sobre cinema, games e linguagem audiovisual (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial TELA (Olimpikei)",
+        "url": "https://olimpikei.com.br/torneio-de-expressao-em-linguagens-audiovisuais/"
+      }
+    ],
+    "site_oficial": "https://olimpikei.com.br/torneio-de-expressao-em-linguagens-audiovisuais/",
+    "descricao": "Realizado pela Olimpikei, o TELA aborda cinema, jogos digitais, narrativa visual e cultura midiática para estudantes do 6º ano do Ensino Fundamental ao Ensino Médio.",
+    "incentivo": "Conecta o repertório cultural que os estudantes já consomem ao pensamento crítico, história da arte e análise de linguagens contemporâneas.",
+    "como_funciona": {
+      "inscricao": "Online pela escola (valor por nível) ou individual",
+      "formato": "Fase única 100% online",
+      "custo": "Taxa institucional por nível ou inscrição individual",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais Olimpikei"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais Olimpikei"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obmf2027",
+    "sigla": "OBMF",
+    "nome": "Olimpíada Brasileira de Matemática Financeira",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Educação Financeira",
+      "Matemática",
+      "Finanças"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-11-23",
+        "data-f": "2027-03-31",
+        "descricao": "Inscrições oficiais abertas — Edição 2027.1"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2027-04-07",
+        "descricao": "Prova online — Edição 2027.1"
+      },
+      {
+        "tipo": "Premiação",
+        "data": "2027-04-14",
+        "descricao": "Resultados e certificados — Edição 2027.1"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBMF (Seleta Educação)",
+        "url": "https://www.seletaeducacao.com.br/obmf.html"
+      }
+    ],
+    "site_oficial": "https://www.seletaeducacao.com.br/obmf.html",
+    "descricao": "Organizada pela Seleta Educação, a OBMF avalia juros, porcentagem, orçamento, investimentos e tomada de decisão financeira em níveis do Ensino Fundamental II ao Ensino Médio e categoria livre.",
+    "incentivo": "Gratuita para escolas públicas quando inscritas coletivamente pelo professor representante, com edições abertas para 2027.",
+    "como_funciona": {
+      "inscricao": "Gratuita para escolas públicas (via professor); taxa por lote para escolas privadas ou inscrição individual",
+      "formato": "Fase única online pela Área do Aluno",
+      "custo": "Gratuita para escolas públicas (taxa para privadas e individuais)",
+      "seletiva_internacional": "Premiação nacional com medalhas e certificados"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais Seleta Educação"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais Seleta Educação"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tnbio2027",
+    "sigla": "TNBio",
+    "nome": "Torneio Nacional de Biologia",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Biologia",
+      "Ciências da Natureza"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-11-23",
+        "data-f": "2027-08-25",
+        "descricao": "Inscrições oficiais abertas — Edição 2027"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2027-09-01",
+        "descricao": "Prova online individual (fase única) — 2027"
+      },
+      {
+        "tipo": "Premiação",
+        "data": "2027-09-08",
+        "descricao": "Resultados e certificados — Edição 2027"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial TNBio (Seleta Educação)",
+        "url": "https://www.seletaeducacao.com.br/tnbio.html"
+      },
+      {
+        "titulo": "Guia de Estudos de Biologia - NOIC",
+        "url": "https://noic.com.br/olimpiadas/biologia/"
+      }
+    ],
+    "site_oficial": "https://www.seletaeducacao.com.br/tnbio.html",
+    "descricao": "Torneio nacional online de Biologia promovido pela Seleta Educação, abrangendo ecologia, genética, fisiologia e biologia celular do Ensino Fundamental II ao nível livre.",
+    "incentivo": "Gratuita para estudantes de escolas públicas inscritos pela escola e com inscrições de 2027 já abertas.",
+    "como_funciona": {
+      "inscricao": "Gratuita para escolas públicas (via professor); taxa para privadas ou inscrição individual",
+      "formato": "Fase única online",
+      "custo": "Gratuita para escolas públicas (taxa para privadas e individuais)",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais Seleta Educação"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais Seleta Educação"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obne2027",
+    "sigla": "OBNE",
+    "nome": "Olimpíada Brasileira de Negócios e Empreendedorismo",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Empreendedorismo",
+      "Negócios",
+      "Administração"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-11-23",
+        "data-f": "2027-05-26",
+        "descricao": "Inscrições oficiais abertas — Edição 2027"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2027-06-02",
+        "descricao": "1ª Fase — Prova online (2027)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBNE (Seleta Educação)",
+        "url": "https://www.seletaeducacao.com.br/obne.html"
+      }
+    ],
+    "site_oficial": "https://www.seletaeducacao.com.br/obne.html",
+    "descricao": "Realizada pela Seleta Educação, a OBNE desenvolve competências de estratégia, gestão, inovação e modelagem de negócios para estudantes do Fundamental II ao Ensino Médio e categoria livre.",
+    "incentivo": "Gratuita para escolas públicas via professor representante e excelente complemento para quem se interessa por Economia, Administração e startups.",
+    "como_funciona": {
+      "inscricao": "Gratuita para escolas públicas (via professor); taxa para privadas ou individuais",
+      "formato": "Prova online pela plataforma da Seleta Educação",
+      "custo": "Gratuita para escolas públicas (taxa para privadas e individuais)",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais Seleta Educação"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais Seleta Educação"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obiatec2027",
+    "sigla": "OBIATEC",
+    "nome": "Olimpíada Brasileira de Inteligência Artificial e Tecnologia",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Inteligência Artificial",
+      "Tecnologia",
+      "Informática"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-11-23",
+        "data-f": "2027-04-28",
+        "descricao": "Inscrições oficiais abertas — Edição 2027"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2027-05-05",
+        "descricao": "1ª Fase — Prova online (2027)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2027-05-13",
+        "data-f": "2027-06-15",
+        "descricao": "2ª Fase — Projetos e treinamento (2027)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBIATEC (Seleta Educação)",
+        "url": "https://www.seletaeducacao.com.br/obiatec.html"
+      },
+      {
+        "titulo": "Guia de Inteligência Artificial - NOIC",
+        "url": "https://noic.com.br/olimpiadas/inteligencia-artificial/"
+      }
+    ],
+    "site_oficial": "https://www.seletaeducacao.com.br/obiatec.html",
+    "descricao": "Promovida pela Seleta Educação, a OBIATEC explora inteligência artificial generativa, modelos, simulações, ética digital e tecnologia aplicada.",
+    "incentivo": "Gratuita para escolas públicas via professor representante e com duas fases (prova online e projetos práticos) já agendadas para 2027.",
+    "como_funciona": {
+      "inscricao": "Gratuita para escolas públicas (via professor); taxa para privadas ou individuais",
+      "formato": "2 fases online (prova objetiva + projetos e treinamento)",
+      "custo": "Gratuita para escolas públicas (taxa para privadas e individuais)",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais Seleta Educação"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais Seleta Educação"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obmlibras2026",
+    "sigla": "OBMLibras",
+    "nome": "Olimpíada Brasileira de Matemática em Libras",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Matemática",
+      "Libras"
+    ],
+    "modalidade": "Online",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-04-01",
+        "data-f": "2026-06-30",
+        "descricao": "Inscrições gratuitas de escolas com estudantes surdos (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-09-02",
+        "descricao": "1ª Fase online em Libras (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-09-30",
+        "descricao": "2ª Fase online em Libras (referência 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data": "2026-11-04",
+        "descricao": "Cerimônia de premiação online (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBMLibras (SinalizaEdu)",
+        "url": "https://www.sinalizaedu.com.br/obmlibras"
+      }
+    ],
+    "site_oficial": "https://www.sinalizaedu.com.br/obmlibras",
+    "descricao": "A Olimpíada Brasileira de Matemática em Libras (OBMLibras) promove a inclusão e o protagonismo de estudantes surdos do Ensino Fundamental II, Ensino Médio e EJA com provas elaboradas e traduzidas em Língua Brasileira de Sinais.",
+    "incentivo": "Competição 100% gratuita para escolas públicas e privadas que garante acessibilidade plena em Matemática para a comunidade surda brasileira.",
+    "como_funciona": {
+      "inscricao": "Gratuita, realizada pela escola no portal oficial da OBMLibras",
+      "formato": "2 fases online com enunciados em Libras",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Premiação nacional inclusiva"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Certificados Nacionais OBMLibras",
+      "Cerimônia de premiação online"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Certificados Nacionais OBMLibras",
+          "Cerimônia de premiação online"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obe2026",
+    "sigla": "OBE",
+    "nome": "Olimpíada Brasileira de Estatística (ICMC/USP)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Estatística",
+      "Matemática",
+      "Ciência de Dados"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-09",
+        "data-f": "2026-04-24",
+        "descricao": "Inscrições realizadas por professor orientador (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-05-24",
+        "data-f": "2026-05-30",
+        "descricao": "1ª Fase — Prova individual online (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-08-30",
+        "data-f": "2026-09-05",
+        "descricao": "2ª Fase — Desafio em equipe online (referência 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data": "2026-12-07",
+        "descricao": "Divulgação de resultados e premiação final (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBE (ICMC-USP)",
+        "url": "https://obe.icmc.usp.br/"
+      }
+    ],
+    "site_oficial": "https://obe.icmc.usp.br/",
+    "descricao": "Concebida e realizada pelo Instituto de Ciências Matemáticas e de Computação (ICMC) da USP em São Carlos, a OBE é a primeira olimpíada de estatística das Américas, incentivando letramento estatístico e análise de dados no Ensino Médio e Técnico.",
+    "incentivo": "Conecta estudantes à ciência de dados moderna com a chancela da USP, sendo 100% gratuita para escolas públicas.",
+    "como_funciona": {
+      "inscricao": "Realizada pela escola via professor orientador (gratuita para públicas; taxa institucional para privadas)",
+      "formato": "2 fases online (1ª individual; 2ª em equipe)",
+      "custo": "Gratuita para escolas públicas (taxa institucional para escolas privadas)",
+      "seletiva_internacional": "Premiação nacional USP/ICMC"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais ICMC-USP"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais ICMC-USP"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obsc2026",
+    "sigla": "OBSC",
+    "nome": "Olimpíada Brasileira de Segurança Cibernética",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Segurança Cibernética",
+      "Informática",
+      "Programação"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Prova",
+        "data-i": "2026-11-15",
+        "data-f": "2026-12-15",
+        "descricao": "Etapa 1 — Competição online no formato CTF (ciclo 2026/2027)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2027-02-20",
+        "data-f": "2027-03-10",
+        "descricao": "Etapa 2 — Final presencial e seletiva (previsão 2027)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBSC",
+        "url": "https://obsc.com.br/"
+      }
+    ],
+    "site_oficial": "https://obsc.com.br/",
+    "descricao": "Competição nacional gratuita no formato CTF (Capture the Flag) voltada a estudantes do Ensino Médio interessados em criptografia, engenharia reversa, redes e segurança da informação.",
+    "incentivo": "Funciona como a seletiva oficial brasileira para a International Cybersecurity Olympiad (ICO).",
+    "como_funciona": {
+      "inscricao": "Gratuita e individual no site oficial da OBSC",
+      "formato": "Etapa 1 online (CTF) + Etapa 2 presencial classificatória",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Seleciona o Brasil para a International Cybersecurity Olympiad (ICO)"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Certificados Nacionais OBSC",
+      "Vaga na delegação brasileira da ICO"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Certificados Nacionais OBSC",
+          "Vaga na delegação brasileira da ICO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "onano2026",
+    "sigla": "ONANO",
+    "nome": "Olimpíada Nacional de Nanotecnologia",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Nanotecnologia",
+      "Física",
+      "Química",
+      "Biologia"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-02",
+        "data-f": "2026-06-02",
+        "descricao": "Inscrições individuais gratuitas (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-07-09",
+        "data-f": "2026-07-12",
+        "descricao": "1ª Fase classificatória online (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-08-14",
+        "data-f": "2026-08-16",
+        "descricao": "2ª Fase nacional (referência 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data": "2026-09-19",
+        "descricao": "Cerimônia de premiação na Univ. Presbiteriana Mackenzie (SP)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial ONANO",
+        "url": "https://www.onanobrasil.com.br/"
+      }
+    ],
+    "site_oficial": "https://www.onanobrasil.com.br/",
+    "descricao": "Com apoio de instituições como o CNPq e a Universidade Presbiteriana Mackenzie, a ONANO populariza nanociência e nanotecnologia integrando Física, Química, Biologia e Matemática do 6º ano ao nível livre.",
+    "incentivo": "Totalmente gratuita e com inscrição individual, premia estudantes em cerimônia na Universidade Presbiteriana Mackenzie em São Paulo.",
+    "como_funciona": {
+      "inscricao": "Gratuita e individual no portal oficial (março a junho)",
+      "formato": "2 fases online + cerimônia presencial de premiação",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas Nacionais de Ouro, Prata e Bronze",
+      "Certificados Oficiais ONANO"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas Nacionais de Ouro, Prata e Bronze",
+          "Certificados Oficiais ONANO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obs-sociologia2026",
+    "sigla": "OBS",
+    "nome": "Olimpíada Brasileira de Sociologia",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Sociologia",
+      "Ciências Humanas"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2025-12-19",
+        "data-f": "2026-03-12",
+        "descricao": "Inscrições de equipes (3 alunos + professor) via Olimpo IFCE (ref. 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-03-23",
+        "data-f": "2026-05-12",
+        "descricao": "1ª, 2ª e 3ª Fases virtuais em equipe (ref. 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2026-06-19",
+        "data-f": "2026-06-20",
+        "descricao": "Final presencial na UFRJ (Rio de Janeiro - RJ)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBS",
+        "url": "https://olimpiadadesociologia.com.br/"
+      },
+      {
+        "titulo": "Sistema Olimpo (IFCE)",
+        "url": "https://olimpo.ifce.edu.br/"
+      }
+    ],
+    "site_oficial": "https://olimpiadadesociologia.com.br/",
+    "descricao": "A Olimpíada Brasileira de Sociologia reúne equipes de 3 estudantes (8º/9º ano e Ensino Médio) e 1 professor orientador em desafios de Ciências Sociais, Antropologia e Ciência Política.",
+    "incentivo": "Gratuita para escolas públicas, culmina em fase final presencial na UFRJ (Rio de Janeiro).",
+    "como_funciona": {
+      "inscricao": "Em equipe (3 alunos + professor) via plataforma Olimpo IFCE",
+      "formato": "3 fases virtuais + final presencial na UFRJ",
+      "custo": "Gratuita para escolas públicas (taxa por equipe para escolas privadas)",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas Nacionais de Ouro, Prata e Bronze",
+      "Final presencial na UFRJ (RJ)"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas Nacionais de Ouro, Prata e Bronze",
+          "Final presencial na UFRJ (RJ)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tvq2026",
+    "sigla": "TVQ",
+    "nome": "Torneio Virtual de Química (IQ-Unicamp)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Química"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Prova",
+        "data-i": "2026-05-18",
+        "data-f": "2026-06-14",
+        "descricao": "1ª Fase — Online em grupo (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-08-03",
+        "data-f": "2026-08-30",
+        "descricao": "2ª Fase — Online em grupo (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-10-10",
+        "descricao": "3ª Fase — Presencial e individual (referência 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data": "2026-12-18",
+        "descricao": "Resultado final oficial (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial TVQ (IQ-Unicamp)",
+        "url": "https://sites.google.com/unicamp.br/torneio-virtual-de-quimica"
+      },
+      {
+        "titulo": "Guia de Estudos de Química - NOIC",
+        "url": "https://noic.com.br/olimpiadas/quimica/"
+      }
+    ],
+    "site_oficial": "https://sites.google.com/unicamp.br/torneio-virtual-de-quimica",
+    "descricao": "Promovido pelo Instituto de Química da Unicamp, o Torneio Virtual de Química (TVQ) estimula a colaboração entre estudantes do 9º ano e do Ensino Médio/Técnico em duas fases online em grupo e uma final presencial individual.",
+    "incentivo": "Competição 100% gratuita com a chancela do IQ-Unicamp, excelente preparação prática e teórica para a OBQ.",
+    "como_funciona": {
+      "inscricao": "Gratuita em equipe pela plataforma oficial do IQ-Unicamp",
+      "formato": "2 fases online em grupo + 3ª fase presencial individual",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Premiação nacional IQ-Unicamp"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Certificados Oficiais IQ-Unicamp",
+      "Preparação para a OBQ"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Certificados Oficiais IQ-Unicamp",
+          "Preparação para a OBQ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oimsf2026",
+    "sigla": "OIMSF",
+    "nome": "Olimpíada Internacional Matemática sem Fronteiras",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Matemática"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-02-01",
+        "data-f": "2026-04-30",
+        "descricao": "Inscrições de turmas pelas escolas (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-05-15",
+        "data-f": "2026-05-30",
+        "descricao": "Prova presencial interclasses (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OIMSF (Rede POC)",
+        "url": "https://www.matematicasemfronteiras.org/"
+      }
+    ],
+    "site_oficial": "https://www.matematicasemfronteiras.org/",
+    "descricao": "Seção brasileira da competição internacional nascida na França, organizada pela Rede POC. Diferente das provas individuais, a turma inteira trabalha junta em equipe para resolver os desafios (incluindo uma questão em língua estrangeira).",
+    "incentivo": "Promove trabalho em equipe e colaboração dentro da sala de aula, com isenções/condições especiais para escolas públicas.",
+    "como_funciona": {
+      "inscricao": "Realizada pela escola por turma (com isenção/condições especiais para escolas públicas)",
+      "formato": "Fase única presencial em equipe (turma inteira)",
+      "custo": "Gratuita/isenção para escolas públicas conforme edital (taxa para escolas privadas)",
+      "seletiva_internacional": "Competições e reconhecimentos internacionais pela Rede POC"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze (Nacionais e Regionais)",
+      "Certificados Internacionais Rede POC"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze (Nacionais e Regionais)",
+          "Certificados Internacionais Rede POC"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mandacaru2026",
+    "sigla": "Mandacaru",
+    "nome": "Olimpíada Mandacaru de Matemática",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Matemática"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-02-01",
+        "data-f": "2026-05-15",
+        "descricao": "Inscrições gratuitas para escolas públicas (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-05-25",
+        "data-f": "2026-05-31",
+        "descricao": "Fase única — 4º ano EF ao Ensino Médio (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial Mandacaru de Matemática",
+        "url": "https://olimpiadamandacaru.com.br/"
+      }
+    ],
+    "site_oficial": "https://olimpiadamandacaru.com.br/",
+    "descricao": "Olimpíada nacional de matemática inspirada na cultura nordestina, voltada a estudantes do 4º ano do Ensino Fundamental à 3ª série do Ensino Médio.",
+    "incentivo": "Totalmente gratuita para escolas públicas (municipais, estaduais e federais) e excelente porta de entrada lúdica para provas olímpicas.",
+    "como_funciona": {
+      "inscricao": "Gratuita para escolas públicas; taxa individual ou coletiva para escolas privadas",
+      "formato": "Fase única online ou impressa",
+      "custo": "Gratuita para escolas públicas (taxa para escolas privadas)",
+      "seletiva_internacional": "Premiação nacional com medalhas e certificados"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Nacionais Mandacaru"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Nacionais Mandacaru"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bebras2026",
+    "sigla": "Bebras Brasil",
+    "nome": "Desafio Bebras Brasil — Pensamento Computacional",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Pensamento Computacional",
+      "Informática",
+      "Lógica"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-08-01",
+        "data-f": "2026-10-31",
+        "descricao": "Inscrições das escolas na plataforma Bebras (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-11-09",
+        "data-f": "2026-11-20",
+        "descricao": "Semana internacional de aplicação online (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial Bebras Brasil",
+        "url": "https://www.bebrasbrasil.com.br/"
+      }
+    ],
+    "site_oficial": "https://www.bebrasbrasil.com.br/",
+    "descricao": "Capítulo brasileiro do desafio internacional Bebras (presente em dezenas de países), focado em lógica e pensamento computacional por meio de problemas visuais e curtos — sem exigir programação prévia.",
+    "incentivo": "Uma das formas mais divertidas de apresentar computação e lógica para crianças e adolescentes desde o Ensino Fundamental I.",
+    "como_funciona": {
+      "inscricao": "Realizada pela escola na plataforma oficial",
+      "formato": "Fase única online (problemas rápidos de pensamento computacional)",
+      "custo": "Condições especiais/isenções para escolas públicas conforme edital (taxa institucional para privadas)",
+      "seletiva_internacional": "Parte do desafio internacional Bebras"
+    },
+    "premiacoes_resumo": [
+      "Certificados de Destaque e Participação",
+      "Reconhecimento Internacional Bebras"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Certificados de Destaque e Participação",
+          "Reconhecimento Internacional Bebras"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jacob-palis2026",
+    "sigla": "Jacob Palis",
+    "nome": "Competição Jacob Palis Júnior de Matemática (IMPA / OBM)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Matemática"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-30",
+        "data-f": "2026-05-22",
+        "descricao": "Inscrições gratuitas feitas por professores/escolas (5ª edição — ref. 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-05-29",
+        "descricao": "Aplicação da prova presencial nas escolas (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Portal de Competições OBM",
+        "url": "https://competicoes.obm.org.br/"
+      },
+      {
+        "titulo": "Provas e Gabaritos OBM",
+        "url": "https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/"
+      }
+    ],
+    "site_oficial": "https://competicoes.obm.org.br/",
+    "descricao": "Organizada pela Associação da Olimpíada Brasileira de Matemática (AOBM / OBM) e pelo IMPA, a Competição Jacob Palis Júnior é voltada a estudantes do 6º ano do Fundamental ao Ensino Médio nos Níveis 1, 2 e 3.",
+    "incentivo": "Competição 100% gratuita que complementa o ecossistema da OBMEP e da OBM na preparação matemática de alto nível.",
+    "como_funciona": {
+      "inscricao": "Gratuita, realizada obrigatoriamente pela escola ou professor no portal da OBM",
+      "formato": "Fase única presencial na escola",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Articulada ao ecossistema OBM/IMPA"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais OBM / IMPA"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais OBM / IMPA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "olimpiada-de-maio2026",
+    "sigla": "Olimpíada de Maio",
+    "nome": "Olimpíada Ibero-americana de Maio (IMPA / OBM)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Matemática"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-15",
+        "data-f": "2026-04-20",
+        "descricao": "Sondagem/confirmação dos premiados da OBM (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-05-09",
+        "descricao": "Prova presencial discursiva (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBM",
+        "url": "https://www.obm.org.br/"
+      },
+      {
+        "titulo": "Revista Eureka! (OBM / SBM)",
+        "url": "https://www.obm.org.br/revista-eureka/"
+      }
+    ],
+    "site_oficial": "https://www.obm.org.br/",
+    "descricao": "Competição internacional voltada a jovens talentos da América Latina, Espanha e Portugal. No Brasil, a participação é direcionada aos estudantes premiados na OBM do ano anterior.",
+    "incentivo": "Experiência internacional de matemática discursiva sem custos de inscrição para os estudantes convocados pela OBM.",
+    "como_funciona": {
+      "inscricao": "Por convite oficial da OBM aos premiados do ano anterior",
+      "formato": "Fase única presencial discursiva (2 níveis)",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Competição ibero-americana de Matemática"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Menções Honrosas Ibero-americanas",
+      "Certificados Oficiais OBM"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Menções Honrosas Ibero-americanas",
+          "Certificados Oficiais OBM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "op-beaba2027",
+    "sigla": "OP Bê-á-bá",
+    "nome": "Olimpíada de Português — Anos Iniciais",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I"
+    ],
+    "materias": [
+      "Língua Portuguesa",
+      "Literatura",
+      "Interpretação"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2027-03-08",
+        "data-f": "2027-07-31",
+        "descricao": "Inscrições institucionais previstas para a edição 2027"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2027-08-19",
+        "data-f": "2027-08-21",
+        "descricao": "1ª Fase — Aplicação nas escolas (2027)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2027-09-16",
+        "data-f": "2027-09-18",
+        "descricao": "2ª Fase — Etapa final (2027)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial Olimpíada de Português",
+        "url": "https://olimpiadadeportugues.org/"
+      }
+    ],
+    "site_oficial": "https://olimpiadadeportugues.org/",
+    "descricao": "Modalidade da Olimpíada de Português dedicada especialmente às crianças do 1º ao 5º ano do Ensino Fundamental, estimulando leitura, escrita e interpretação desde os anos iniciais.",
+    "incentivo": "Prepara a base de leitura e expressão em língua portuguesa antes da transição para o Ensino Fundamental II.",
+    "como_funciona": {
+      "inscricao": "Obrigatória pela escola no portal da Olimpíada de Português",
+      "formato": "2 fases presenciais aplicadas na própria escola",
+      "custo": "Taxa institucional por faixa de alunos (valores diferenciados para escolas públicas e privadas)",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ol2027",
+    "sigla": "OL",
+    "nome": "Olimpíada de Literatura (Instituto Philotimia)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Literatura",
+      "Língua Portuguesa",
+      "Interpretação"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-11-01",
+        "data-f": "2027-01-22",
+        "descricao": "Inscrições abertas — Edição de Férias 2027"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2027-02-02",
+        "descricao": "Prova online — Edição de Férias 2027"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial Olimpíada de Literatura",
+        "url": "https://www.olimpiadadeliteratura.com.br/"
+      }
+    ],
+    "site_oficial": "https://www.olimpiadadeliteratura.com.br/",
+    "descricao": "Organizada pelo Instituto Philotimia, a Olimpíada de Literatura propõe a leitura aprofundada e interpretação de obras literárias selecionadas para estudantes e público geral.",
+    "incentivo": "Incentiva o hábito da leitura integral de clássicos e autores contemporâneos em um formato de competição online.",
+    "como_funciona": {
+      "inscricao": "Individual ou pacote escolar no site oficial",
+      "formato": "Prova online baseada em obras literárias indicadas no edital",
+      "custo": "Taxa de inscrição por lote (individual ou escolar)",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oi2026",
+    "sigla": "OI",
+    "nome": "Olimpíada de Inglês (Instituto Philotimia)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Língua Inglesa",
+      "Idiomas",
+      "Interpretação"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-02-01",
+        "data-f": "2026-04-30",
+        "descricao": "Inscrições individuais ou escolares (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-05-15",
+        "descricao": "Prova online de proficiência e interpretação (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial Olimpíada de Inglês",
+        "url": "https://oingles.com/"
+      },
+      {
+        "titulo": "Guia de Inglês - NOIC",
+        "url": "https://noic.com.br/olimpiadas/ingles/"
+      }
+    ],
+    "site_oficial": "https://oingles.com/",
+    "descricao": "Competição nacional de língua inglesa realizada pelo Instituto Philotimia com provas online divididas por nível escolar e categoria livre.",
+    "incentivo": "Avalia leitura, compreensão textual e repertório em inglês com certificação e medalhas nacionais.",
+    "como_funciona": {
+      "inscricao": "Online individual ou por escola",
+      "formato": "Fase única online",
+      "custo": "Taxa de inscrição por lote (individual ou plano escolar)",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oe2026",
+    "sigla": "OE",
+    "nome": "Olimpíada de Espanhol (Instituto Philotimia / Embaixada da Espanha)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Espanhol",
+      "Idiomas",
+      "Literatura"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-02-01",
+        "data-f": "2026-04-25",
+        "descricao": "Inscrições da edição do 1º semestre (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-05-07",
+        "descricao": "2ª Edição de 2026 — Prova online"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-11-04",
+        "descricao": "3ª Edição de 2026 — Prova online"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial Olimpíada de Espanhol",
+        "url": "https://olimpiadadeespanhol.com/"
+      },
+      {
+        "titulo": "Instituto Philotimia",
+        "url": "https://www.philotimia.org/"
+      }
+    ],
+    "site_oficial": "https://olimpiadadeespanhol.com/",
+    "descricao": "Realizada pelo Instituto Philotimia em parceria com a Embaixada da Espanha no Brasil, a Olimpíada de Espanhol promove leitura, interpretação de textos literários e cultura hispânica.",
+    "incentivo": "Oferece certificação e medalhas com múltiplas edições ao longo do ano para acompanhar o domínio do idioma espanhol.",
+    "como_funciona": {
+      "inscricao": "Online individual ou institucional no portal oficial",
+      "formato": "Fase única online",
+      "custo": "Taxa de inscrição conforme edital/lote",
+      "seletiva_internacional": "Parceria cultural com a Embaixada da Espanha"
+    },
+    "premiacoes_resumo": [
+      "Medalhas de Ouro, Prata e Bronze",
+      "Certificados Oficiais"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas de Ouro, Prata e Bronze",
+          "Certificados Oficiais"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vitalis2027",
+    "sigla": "Vitalis",
+    "nome": "Vitalis — Olimpíada Brasileira de Medicina",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Medicina",
+      "Biologia",
+      "Biotecnologia",
+      "Saúde"
+    ],
+    "modalidade": "Online",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-01",
+        "data-f": "2026-06-30",
+        "descricao": "Inscrições gratuitas nas categorias Júnior, Sênior e Livre (ref. 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-08-01",
+        "data-f": "2026-09-30",
+        "descricao": "Fases online pelo site ou aplicativo Vitalis (ref. 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial Vitalis",
+        "url": "https://olimpiadademedicina.org/"
+      },
+      {
+        "titulo": "Guia de Estudos de Biologia - NOIC",
+        "url": "https://noic.com.br/olimpiadas/biologia/"
+      }
+    ],
+    "site_oficial": "https://olimpiadademedicina.org/",
+    "descricao": "Olimpíada 100% gratuita focada em medicina, ciências da saúde e biotecnologia, com categorias Júnior Regular (6º ao 9º ano), Sênior Regular (Ensino Médio/Técnico) e Sênior Livre.",
+    "incentivo": "Acesso gratuito em todas as fases, permitindo que estudantes interessados em Medicina testem conhecimentos sem barreiras financeiras.",
+    "como_funciona": {
+      "inscricao": "Gratuita e individual pelo site ou aplicativo oficial Vitalis",
+      "formato": "Fases online",
+      "custo": "100% gratuita em todas as fases",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Certificados Nacionais Vitalis"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Certificados Nacionais Vitalis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obinvest2026",
+    "sigla": "OBInvest",
+    "nome": "Olimpíada Brasileira de Investimentos",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Finanças",
+      "Economia",
+      "Educação Financeira"
+    ],
+    "modalidade": "Online",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-04-01",
+        "data-f": "2026-07-31",
+        "descricao": "Inscrições individuais gratuitas (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-08-15",
+        "data-f": "2026-10-30",
+        "descricao": "Fases online objetivas e relatório prático de investimentos (ref. 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial OBInvest",
+        "url": "https://obinvest.org/"
+      },
+      {
+        "titulo": "Guia de Estudos de Economia - NOIC",
+        "url": "https://noic.com.br/olimpiadas/economia/"
+      }
+    ],
+    "site_oficial": "https://obinvest.org/",
+    "descricao": "Competição nacional 100% digital e gratuita voltada à educação financeira e mercado de capitais para estudantes do Ensino Médio, universitários e categoria aberta.",
+    "incentivo": "Desenvolve análise crítica sobre investimentos, risco, retorno e planejamento de longo prazo com entrega de relatório prático na etapa final.",
+    "como_funciona": {
+      "inscricao": "Gratuita e individual no portal OBInvest",
+      "formato": "Fases online objetivas + relatório prático final",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Certificados Nacionais OBInvest"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Certificados Nacionais OBInvest"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "odc2026",
+    "sigla": "ODC",
+    "nome": "Olimpíada de Direito e Cidadania",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Direito",
+      "Cidadania",
+      "Ciências Humanas"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-01-15",
+        "data-f": "2026-03-20",
+        "descricao": "Inscrições escolares (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-04-27",
+        "descricao": "1ª Fase — Prova presencial na escola (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-06-01",
+        "data-f": "2026-06-05",
+        "descricao": "2ª Fase — Desenvolvimento de ideia legislativa (referência 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data": "2026-09-17",
+        "descricao": "Grande Final na Assembleia Legislativa da Paraíba (ALPB)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial ODC",
+        "url": "https://olimpiadadireito.com.br/"
+      }
+    ],
+    "site_oficial": "https://olimpiadadireito.com.br/",
+    "descricao": "Voltada a estudantes a partir do 8º ano do Fundamental e do Ensino Médio, a ODC aproxima jovens da Constituição, direitos fundamentais, cidadania ativa e elaboração de ideias legislativas.",
+    "incentivo": "Os finalistas participam de uma experiência legislativa prática presencial na grande final.",
+    "como_funciona": {
+      "inscricao": "Realizada pelas escolas no site oficial",
+      "formato": "1ª Fase presencial na escola + 2ª Fase ideia legislativa + Grande Final presencial",
+      "custo": "Taxa institucional / por aluno conforme regulamento",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Troféus Nacionais ODC",
+      "Participação na Grande Final presencial"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Troféus Nacionais ODC",
+          "Participação na Grande Final presencial"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obcidadania2027",
+    "sigla": "OBCidadania",
+    "nome": "Olimpíada Brasileira de Cidadania (Redenec / FGV)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Cidadania",
+      "Direito",
+      "Ciências Humanas"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": true,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2027-02-03",
+        "data-f": "2027-06-10",
+        "descricao": "Inscrições de duplas + professor orientador (2ª edição — 2027)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2027-06-14",
+        "data-f": "2027-06-25",
+        "descricao": "Fases Objetivas I e II online (2027)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2027-08-02",
+        "data-f": "2027-08-27",
+        "descricao": "Etapa prática \"Cidadania em Campo\" (2027)"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2027-09-22",
+        "data-f": "2027-09-24",
+        "descricao": "Final Presencial em Brasília (DF) (2027)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial Olimpíada Brasileira de Cidadania",
+        "url": "https://olimpiadacidadania.com.br/"
+      }
+    ],
+    "site_oficial": "https://olimpiadacidadania.com.br/",
+    "descricao": "Realizada pela Rede Nacional de Educação Cidadã (Redenec) com comitê científico da FGV, a competição reúne duplas de estudantes (8º/9º ano e Ensino Médio) + professor orientador em provas objetivas e projetos práticos de impacto local.",
+    "incentivo": "Previsão de isenção para famílias inscritas no CadÚnico, final presencial em Brasília e valorização em processos seletivos da FGV (como Administração Pública).",
+    "como_funciona": {
+      "inscricao": "Em duplas + professor orientador (isenção para CadÚnico conforme edital)",
+      "formato": "2 fases objetivas online + etapa prática \"Cidadania em Campo\" + final presencial em Brasília",
+      "custo": "Taxa acessível conforme rede (previsão de isenção para CadÚnico)",
+      "seletiva_internacional": "Premiação nacional e imersão institucional em Brasília"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Troféus Nacionais",
+      "Final Presencial em Brasília (DF)",
+      "Reconhecimento em processos seletivos FGV"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Troféus Nacionais",
+          "Final Presencial em Brasília (DF)",
+          "Reconhecimento em processos seletivos FGV"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "onda2026",
+    "sigla": "ONDA",
+    "nome": "Olimpíada Nacional de Aplicativos (FNOC)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Programação",
+      "Tecnologia",
+      "Inovação"
+    ],
+    "modalidade": "Online",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-04-01",
+        "data-f": "2026-07-31",
+        "descricao": "Inscrições de equipes (2 a 4 alunos + professor) (ref. 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-08-15",
+        "data-f": "2026-10-30",
+        "descricao": "Desenvolvimento e avaliação dos aplicativos ODS (ref. 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial ONDA",
+        "url": "https://olimpiadaonda.com/"
+      },
+      {
+        "titulo": "Neps Academy (Programação)",
+        "url": "https://neps.academy/"
+      }
+    ],
+    "site_oficial": "https://olimpiadaonda.com/",
+    "descricao": "Membro do Fórum Nacional de Olimpíadas Científicas (FNOC), a ONDA desafia equipes do Ensino Médio (2 a 4 estudantes + orientador) a criarem aplicativos móveis ou web voltados aos Objetivos de Desenvolvimento Sustentável (ODS) da ONU.",
+    "incentivo": "Une programação, design de produto e impacto social real sem custos de inscrição.",
+    "como_funciona": {
+      "inscricao": "Gratuita em equipes de 2 a 4 alunos + professor orientador",
+      "formato": "Desenvolvimento e submissão online de aplicativo e pitch",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Membro do FNOC"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Certificados Nacionais ONDA",
+      "Destaque para projetos de impacto social"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Certificados Nacionais ONDA",
+          "Destaque para projetos de impacto social"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obo-noic2026",
+    "sigla": "OBO (NOIC)",
+    "nome": "Olimpíadas Brasileiras Online — 15 Áreas (NOIC)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Matemática",
+      "Física",
+      "Química",
+      "Biologia",
+      "Informática",
+      "Astronomia",
+      "Artes",
+      "Interdisciplinar"
+    ],
+    "modalidade": "Online",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-05-15",
+        "data-f": "2026-08-15",
+        "descricao": "Inscrições individuais gratuitas nas 15 OBOs (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-08-20",
+        "data-f": "2026-10-31",
+        "descricao": "Provas online escalonadas por matéria (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Portal Oficial das OBOs (NOIC)",
+        "url": "https://noic.com.br/obo/"
+      },
+      {
+        "titulo": "Problemas da Semana (NOIC)",
+        "url": "https://noic.com.br/problemas-da-semana/"
+      }
+    ],
+    "site_oficial": "https://noic.com.br/obo/",
+    "descricao": "Criadas pelo Núcleo Olímpico de Incentivo ao Conhecimento (NOIC), as OBOs reúnem cerca de 15 olimpíadas científicas online independentes (Matemática, Física, Química, Biologia, Informática, IA, Astronomia, Economia, Linguística, Robótica, Humanas, Artes e mais).",
+    "incentivo": "100% gratuitas, abertas a inscrição individual sem depender da escola e excelentes para treinar para as grandes competições nacionais e internacionais.",
+    "como_funciona": {
+      "inscricao": "Gratuita e individual diretamente no portal do NOIC",
+      "formato": "Provas online elaboradas por ex-medalhistas em cada disciplina",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Excelente preparação e simulado para olimpíadas nacionais"
+    },
+    "premiacoes_resumo": [
+      "Certificados Digitais Oficiais NOIC",
+      "Ranking nacional em 15 áreas do conhecimento"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Certificados Digitais Oficiais NOIC",
+          "Ranking nacional em 15 áreas do conhecimento"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ligmat2027",
+    "sigla": "LigMAT",
+    "nome": "Liga de Matemática",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Matemática"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2027-01-18",
+        "data-f": "2027-04-16",
+        "descricao": "Inscrições das escolas (1º e 2º períodos — 2027)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2027-05-15",
+        "data-f": "2027-09-30",
+        "descricao": "Provas individuais e Superliga de desafios em equipe (2027)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial LigMAT",
+        "url": "https://ligmat.com/"
+      }
+    ],
+    "site_oficial": "https://ligmat.com/",
+    "descricao": "Competição dinâmica de matemática que combina prova individual impressa (envio de gabaritos via aplicativo) e a Superliga com partidas e desafios orais em equipe, para alunos do 6º ano ao Ensino Médio.",
+    "incentivo": "Formato estilo liga esportiva que torna o estudo de matemática colaborativo e engajador.",
+    "como_funciona": {
+      "inscricao": "Realizada pela escola (cadastro de alunos até 26/04/2027)",
+      "formato": "Prova individual + Superliga em equipes",
+      "custo": "Taxa institucional conforme regulamento 2027",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Troféus LigMAT",
+      "Certificados Nacionais"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Troféus LigMAT",
+          "Certificados Nacionais"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cgu-concurso2026",
+    "sigla": "Concurso CGU",
+    "nome": "Concurso de Desenho e Redação da CGU",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Redação",
+      "Artes",
+      "Cidadania"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-01",
+        "data-f": "2026-06-30",
+        "descricao": "Inscrição e envio dos desenhos/redações (15º Concurso — ref. 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data": "2026-11-30",
+        "descricao": "Divulgação do resultado final oficial (ref. 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Portal Oficial de Concursos da CGU",
+        "url": "https://concursos.cgu.gov.br/"
+      }
+    ],
+    "site_oficial": "https://concursos.cgu.gov.br/",
+    "descricao": "Promovido anualmente pela Controladoria-Geral da União (CGU), o concurso nacional gratuito incentiva ética, cidadania e participação social por meio de desenhos (Fundamental I) e redações (Fundamental II e Ensino Médio).",
+    "incentivo": "Premia estudantes, professores orientadores e escolas com certificados federais, troféus e equipamentos educativos.",
+    "como_funciona": {
+      "inscricao": "Gratuita, realizada pela escola no sistema oficial da CGU",
+      "formato": "Envio de desenho ou redação conforme o tema anual",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Concurso federal nacional"
+    },
+    "premiacoes_resumo": [
+      "Certificados Federais CGU",
+      "Prêmios e reconhecimento para alunos e escolas"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Certificados Federais CGU",
+          "Prêmios e reconhecimento para alunos e escolas"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cartas-correios2026",
+    "sigla": "Cartas Correios",
+    "nome": "Concurso Internacional de Redação de Cartas (Correios / UPU)",
+    "tipo": "olimpiada",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Redação",
+      "Língua Portuguesa",
+      "Literatura"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": false,
+    "equipe": false,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-02-23",
+        "data-f": "2026-03-27",
+        "descricao": "Inscrições e postagem das cartas (55ª edição — ref. 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data": "2026-05-07",
+        "descricao": "Divulgação dos resultados estaduais e nacionais (ref. 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Página Oficial nos Correios",
+        "url": "https://www.correios.com.br/educacao-e-cultura/concurso-internacional-de-redacao-de-cartas"
+      }
+    ],
+    "site_oficial": "https://www.correios.com.br/educacao-e-cultura/concurso-internacional-de-redacao-de-cartas",
+    "descricao": "Promovido mundialmente pela União Postal Universal (UPU) e realizado no Brasil pelos Correios, o tradicional concurso desafia jovens de até 15 anos a escreverem uma carta criativa sobre um tema global.",
+    "incentivo": "A melhor carta brasileira representa o país na fase internacional da UPU, além de prêmios em dinheiro e troféus nas fases estadual e nacional.",
+    "como_funciona": {
+      "inscricao": "Gratuita, realizada pela escola com envio das cartas selecionadas pelos Correios",
+      "formato": "Redação manuscrita no gênero carta (etapas escolar, estadual, nacional e internacional)",
+      "custo": "100% gratuita",
+      "seletiva_internacional": "Vaga para representar o Brasil na fase mundial da UPU"
+    },
+    "premiacoes_resumo": [
+      "Prêmios e Troféus Estaduais e Nacionais",
+      "Representação brasileira na fase internacional da UPU"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Prêmios e Troféus Estaduais e Nacionais",
+          "Representação brasileira na fase internacional da UPU"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "milset-brasil2027",
+    "sigla": "MILSET Brasil",
+    "nome": "Expo Nacional MILSET Brasil",
+    "tipo": "feira",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Ciências",
+      "Tecnologia",
+      "Engenharia",
+      "Interdisciplinar"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": true,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-11-01",
+        "data-f": "2027-03-31",
+        "descricao": "Credenciamento e inscrição de projetos — Edição 2027"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2027-05-24",
+        "data-f": "2027-05-28",
+        "descricao": "Expo Nacional Presencial em Fortaleza (CE) — 2027"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial MILSET Brasil",
+        "url": "https://milsetbrasil.org/"
+      },
+      {
+        "titulo": "APICE — Metodologia Científica (USP)",
+        "url": "https://apice.febrace.org.br/"
+      }
+    ],
+    "site_oficial": "https://milsetbrasil.org/",
+    "descricao": "Braço nacional do Movimento Internacional para o Lazer Científico e Tecnológico (MILSET), reúne jovens pesquisadores de todo o Brasil e de outros países em Fortaleza (CE).",
+    "incentivo": "Forte rede de credenciamento para feiras científicas internacionais na América Latina, Europa e Ásia.",
+    "como_funciona": {
+      "inscricao": "Via credenciamento em feiras afiliadas ou submissão direta",
+      "formato": "Mostra presencial de projetos em Fortaleza (CE)",
+      "custo": "Taxa de credenciamento/hospedagem conforme edital",
+      "seletiva_internacional": "Credenciais para Expo-Sciences International e feiras parceiras"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Troféus MILSET Brasil",
+      "Credenciais para feiras científicas internacionais"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Troféus MILSET Brasil",
+          "Credenciais para feiras científicas internacionais"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fenecit2026",
+    "sigla": "FENECIT",
+    "nome": "Feira Nordestina de Ciência e Tecnologia",
+    "tipo": "feira",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Ciências",
+      "Tecnologia",
+      "Interdisciplinar"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": true,
+    "escola_publica_gratuita": true,
+    "inscricao_individual": true,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-05-01",
+        "data-f": "2026-08-31",
+        "descricao": "Submissão de projetos científicos (22ª edição — ref. 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2026-11-22",
+        "data-f": "2026-11-26",
+        "descricao": "Mostra presencial em Recife/Camaragibe (PE) (ref. 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial FENECIT",
+        "url": "https://fenecit.com/"
+      },
+      {
+        "titulo": "APICE — Metodologia Científica (USP)",
+        "url": "https://apice.febrace.org.br/"
+      }
+    ],
+    "site_oficial": "https://fenecit.com/",
+    "descricao": "Realizada em Pernambuco, a FENECIT é uma das mais tradicionais feiras científicas do Nordeste com alcance nacional e internacional, integrando escolas públicas, privadas e redes como a MILSET.",
+    "incentivo": "Troféus, certificados e credenciamento para mostras científicas em diversos estados brasileiros e no exterior.",
+    "como_funciona": {
+      "inscricao": "Individual ou em equipe pelo portal oficial da FENECIT",
+      "formato": "Avaliação e exposição presencial em estandes (PE)",
+      "custo": "100% gratuita para submissão (logística de viagem conforme edital)",
+      "seletiva_internacional": "Credenciamento para feiras afiliadas e rede MILSET"
+    },
+    "premiacoes_resumo": [
+      "Troféus e Medalhas FENECIT",
+      "Credenciais para feiras nacionais e internacionais"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Troféus e Medalhas FENECIT",
+          "Credenciais para feiras nacionais e internacionais"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dna2026",
+    "sigla": "DNA",
+    "nome": "Desafio Nacional Acadêmico",
+    "tipo": "maratona",
+    "nivel_escolar": [
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Interdisciplinar",
+      "Lógica",
+      "Ciências Humanas"
+    ],
+    "modalidade": "Online",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Inscrição",
+        "data-i": "2026-03-01",
+        "data-f": "2026-05-22",
+        "descricao": "Inscrições de equipes (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data-i": "2026-05-23",
+        "data-f": "2026-05-24",
+        "descricao": "1ª e 2ª Fases online (referência 2026)"
+      },
+      {
+        "tipo": "Prova",
+        "data": "2026-05-31",
+        "descricao": "Enigma Final (3ª Fase) online (referência 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial DNA",
+        "url": "https://www.desafionacional.com.br/"
+      }
+    ],
+    "site_oficial": "https://www.desafionacional.com.br/",
+    "descricao": "Um dos maiores torneios virtuais de conhecimento do Brasil, realizado em formato de gincana/webquest online em equipes que resolvem enigmas e desafios multidisciplinares em tempo limitado.",
+    "incentivo": "Estimula pesquisa rápida, raciocínio lógico e trabalho colaborativo em equipes de estudantes ou categoria aberta.",
+    "como_funciona": {
+      "inscricao": "Por equipe no portal oficial do DNA",
+      "formato": "2 fases + Enigma Final 100% online",
+      "custo": "Taxa de inscrição por equipe",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Medalhas, Troféus e Certificados Nacionais DNA"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas, Troféus e Certificados Nacionais DNA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tbr2026",
+    "sigla": "TBR",
+    "nome": "Torneio Brasil de Robótica",
+    "tipo": "maratona",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Robótica",
+      "Engenharia",
+      "Tecnologia"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Prova",
+        "data-i": "2026-06-27",
+        "data-f": "2026-10-31",
+        "descricao": "Etapas Regionais presenciais em todo o Brasil (ref. 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2026-11-20",
+        "data-f": "2026-11-22",
+        "descricao": "Etapa Nacional de Robótica (previsão anual)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial TBR",
+        "url": "https://www.torneiobrasilderobotica.com.br/"
+      },
+      {
+        "titulo": "Guia de Robótica - NOIC",
+        "url": "https://noic.com.br/olimpiadas/robotica/"
+      }
+    ],
+    "site_oficial": "https://www.torneiobrasilderobotica.com.br/",
+    "descricao": "Circuito nacional de robótica educacional que combina mérito científico, organização/método, tecnologia/engenharia e desafio prático com robôs em etapas regionais e nacional.",
+    "incentivo": "Prepara equipes jovens em programação embarcada, trabalho em grupo e apresentação de projetos de engenharia.",
+    "como_funciona": {
+      "inscricao": "Por equipe na plataforma oficial do TBR",
+      "formato": "Etapas regionais presenciais + etapa nacional",
+      "custo": "Taxa/kit oficial de temporada (visitação aberta ao público)",
+      "seletiva_internacional": "Premiação nacional"
+    },
+    "premiacoes_resumo": [
+      "Troféus e Medalhas por Categoria",
+      "Certificados Nacionais TBR"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Troféus e Medalhas por Categoria",
+          "Certificados Nacionais TBR"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tjr2026",
+    "sigla": "TJR",
+    "nome": "Torneio Juvenil de Robótica",
+    "tipo": "maratona",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio",
+      "Livre"
+    ],
+    "materias": [
+      "Robótica",
+      "Tecnologia",
+      "Engenharia"
+    ],
+    "modalidade": "Híbrida",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Prova",
+        "data-i": "2026-09-01",
+        "data-f": "2026-11-15",
+        "descricao": "Etapas regionais e online em todo o país (ref. 2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2026-12-05",
+        "data-f": "2026-12-06",
+        "descricao": "Final Nacional TJR + ITR Brasil em São Paulo (SP) (ref. 2026)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial TJR",
+        "url": "https://torneiojrobotica.org/"
+      },
+      {
+        "titulo": "Guia de Robótica - NOIC",
+        "url": "https://noic.com.br/olimpiadas/robotica/"
+      }
+    ],
+    "site_oficial": "https://torneiojrobotica.org/",
+    "descricao": "Um dos torneios mais tradicionais de robótica educacional do Brasil, com múltiplas modalidades presenciais e virtuais para equipes desde o Ensino Fundamental I até o Ensino Superior.",
+    "incentivo": "Classifica equipes para o International Tournament of Robots (ITR) e oferece diversas modalidades acessíveis.",
+    "como_funciona": {
+      "inscricao": "Por equipe conforme edital de cada etapa regional/nacional",
+      "formato": "Etapas regionais (presenciais ou online) + Final Nacional em São Paulo",
+      "custo": "Varia por etapa/modalidade (há etapas locais gratuitas e taxas na rede/final)",
+      "seletiva_internacional": "Classifica para o ITR (International Tournament of Robots)"
+    },
+    "premiacoes_resumo": [
+      "Medalhas e Troféus Regionais e Nacionais",
+      "Vaga no ITR (International Tournament of Robots)"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Medalhas e Troféus Regionais e Nacionais",
+          "Vaga no ITR (International Tournament of Robots)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fll-brasil2026",
+    "sigla": "FLL Brasil",
+    "nome": "FIRST LEGO League Challenge Brasil (SESI)",
+    "tipo": "maratona",
+    "nivel_escolar": [
+      "Ensino Fundamental I",
+      "Ensino Fundamental II",
+      "Ensino Médio"
+    ],
+    "materias": [
+      "Robótica",
+      "Engenharia",
+      "Inovação"
+    ],
+    "modalidade": "Presencial",
+    "gratuita": false,
+    "escola_publica_gratuita": false,
+    "inscricao_individual": false,
+    "equipe": true,
+    "bolsa_cnpq": false,
+    "vagas_olimpicas": false,
+    "last_verified_at": "2027-01-02",
+    "eventos": [
+      {
+        "tipo": "Prova",
+        "data-i": "2025-10-01",
+        "data-f": "2026-02-20",
+        "descricao": "Seletivas Regionais SESI em todo o Brasil (temporada 2025/2026)"
+      },
+      {
+        "tipo": "Premiação",
+        "data-i": "2026-03-04",
+        "data-f": "2026-03-08",
+        "descricao": "Festival SESI de Educação — Etapa Nacional em São Paulo (SP)"
+      }
+    ],
+    "materiais_estudo": [
+      {
+        "titulo": "Site Oficial FIRST LEGO League Brasil",
+        "url": "https://www.firstlegoleague.com.br/"
+      },
+      {
+        "titulo": "Guia de Robótica - NOIC",
+        "url": "https://noic.com.br/olimpiadas/robotica/"
+      }
+    ],
+    "site_oficial": "https://www.firstlegoleague.com.br/",
+    "descricao": "Operada no Brasil pelo SESI, a FIRST LEGO League Challenge reúne equipes de 9 a 16 anos em desafios de robótica com kits LEGO, projetos de inovação sobre um tema anual e valores de colaboração.",
+    "incentivo": "A etapa nacional (Festival SESI) é aberta à visitação gratuita e classifica equipes brasileiras para torneios mundiais FIRST.",
+    "como_funciona": {
+      "inscricao": "Por equipe registrada na temporada oficial FLL Brasil / SESI",
+      "formato": "Seletivas regionais presenciais + Festival Nacional",
+      "custo": "Inscrição institucional de equipe e kit de temporada",
+      "seletiva_internacional": "Classifica para o FIRST Championship (EUA) e Open Championships"
+    },
+    "premiacoes_resumo": [
+      "Troféus e Medalhas FLL Brasil",
+      "Vaga em torneios internacionais FIRST"
+    ],
+    "premiacoes_fases": [
+      {
+        "etapa": "Participação",
+        "titulo": "Certificado Oficial",
+        "icone": "certificado",
+        "premios": [
+          "Certificado digital de participação emitido pela organização oficial."
+        ]
+      },
+      {
+        "etapa": "Premiação Final",
+        "titulo": "Medalhas e Reconhecimento Nacional",
+        "icone": "medalha",
+        "premios": [
+          "Troféus e Medalhas FLL Brasil",
+          "Vaga em torneios internacionais FIRST"
         ]
       }
     ]

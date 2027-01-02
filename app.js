@@ -76,15 +76,15 @@
             case 'bolsa':
                 return Boolean(item.bolsa_cnpq || item.vagas_olimpicas);
             case 'matematica':
-                return /matematica|logica/.test(mats);
+                return /matematica|logica|estatistica|libras/.test(mats);
             case 'fisica':
                 return /fisica|astronomia|astronautica/.test(mats);
             case 'tech':
-                return /informatica|programacao|robotica|inteligencia artificial|computacao|tecnologia|engenharia/.test(mats);
+                return /informatica|programacao|robotica|inteligencia artificial|computacao|tecnologia|engenharia|pensamento computacional|seguranca cibernetica|ciencia de dados|jogos digitais/.test(mats);
             case 'quimica':
-                return /quimica|biologia|biotecnologia|ciencias da natureza|ciencias da terra|neurociencias|meio ambiente|agropecuaria|zootecnia|ciencias agrarias/.test(mats);
+                return /quimica|biologia|biotecnologia|medicina|saude|nanotecnologia|ciencias da natureza|ciencias da terra|neurociencias|meio ambiente|agropecuaria|zootecnia|ciencias agrarias/.test(mats);
             case 'humanas':
-                return /historia|geografia|filosofia|sociologia|economia|financas|negocios|administracao|empreendedorismo|geopolitica|linguistica|lingua portuguesa|lingua inglesa|idiomas|interpretacao|literatura|gramatica|redacao|educacao financeira/.test(mats) || /financas|economia/.test(extra);
+                return /historia|geografia|filosofia|sociologia|economia|financas|negocios|administracao|empreendedorismo|geopolitica|linguistica|lingua portuguesa|lingua inglesa|espanhol|idiomas|interpretacao|literatura|gramatica|redacao|educacao financeira|africanidades|povos originarios|cultura|audiovisual|cinema|artes|direito|cidadania|ciencias humanas/.test(mats) || /financas|economia/.test(extra);
             default:
                 return true;
         }

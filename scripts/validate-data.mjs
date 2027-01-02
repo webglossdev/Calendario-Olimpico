@@ -29,9 +29,9 @@ const dadosJsRaw = fs.readFileSync(path.join(rootDir, 'dados.js'), 'utf8');
 
 // 1. Contagens exatas
 assert(Array.isArray(dados), 'dados.json deve ser um array.');
-assert(dados.length === 60, `dados.json deve ter exatamente 60 entradas (encontrado: ${dados.length}).`);
+assert(dados.length === 98, `dados.json deve ter exatamente 98 entradas (encontrado: ${dados.length}).`);
 assert(Array.isArray(programas), 'programas.json deve ser um array.');
-assert(programas.length === 24, `programas.json deve ter exatamente 24 entradas (encontrado: ${programas.length}).`);
+assert(programas.length === 30, `programas.json deve ter exatamente 30 entradas (encontrado: ${programas.length}).`);
 
 // 2. Unicidade e campos obrigatórios de dados.json
 const seenIds = new Set();
@@ -146,6 +146,30 @@ assert(mfp && mfp.tipo === 'maratona' && mfp.gratuita === true && mfp.inscricao_
 const maratonaTech = bySigla.get('MARATONA TECH');
 assert(maratonaTech && maratonaTech.tipo === 'maratona' && maratonaTech.gratuita === true && maratonaTech.inscricao_individual === false, 'Maratona Tech deve existir como maratona gratuita com inscrição pela escola.');
 
+const obapo = bySigla.get('OBAPO');
+assert(obapo && obapo.inscricao_individual === true && obapo.gratuita === false, 'OBAPO deve existir com inscricao_individual: true e gratuita: false.');
+
+const obmf = bySigla.get('OBMF');
+assert(obmf && obmf.gratuita === false && obmf.escola_publica_gratuita === true, 'OBMF deve existir gratuita para escola pública.');
+
+const obmlibras = bySigla.get('OBMLIBRAS');
+assert(obmlibras && obmlibras.gratuita === true, 'OBMLibras deve existir com gratuita: true.');
+
+const obe = bySigla.get('OBE');
+assert(obe && obe.escola_publica_gratuita === true && obe.equipe === true, 'OBE deve existir gratuita para escola pública e em equipe.');
+
+const obsc = bySigla.get('OBSC');
+assert(obsc && obsc.gratuita === true && obsc.inscricao_individual === true, 'OBSC deve existir gratuita e individual.');
+
+const onano = bySigla.get('ONANO');
+assert(onano && onano.gratuita === true && onano.inscricao_individual === true, 'ONANO deve existir gratuita e individual.');
+
+const jacobPalis = bySigla.get('JACOB PALIS');
+assert(jacobPalis && jacobPalis.gratuita === true, 'Jacob Palis deve existir com gratuita: true.');
+
+const vitalis = bySigla.get('VITALIS');
+assert(vitalis && vitalis.gratuita === true && vitalis.inscricao_individual === true, 'Vitalis deve existir gratuita e individual.');
+
 // 4. Validação de programas.json
 const progIds = new Set();
 const validGrupos = new Set(['bolsas', 'vagas', 'cursos', 'feiras']);
@@ -177,7 +201,16 @@ const projetoGauss = programas.find(p => p.id === 'projeto-gauss');
 assert(projetoGauss && projetoGauss.escola_publica_apenas === true && typeof projetoGauss.nota_elegibilidade === 'string' && projetoGauss.nota_elegibilidade.length > 0, 'Projeto Gauss deve ter escola_publica_apenas: true e nota_elegibilidade.');
 
 const vagasFederais = programas.find(p => p.id === 'vagas-olimpicas-federais');
-assert(vagasFederais && vagasFederais.grupo === 'vagas' && Array.isArray(vagasFederais.links) && vagasFederais.links.length >= 4, 'vagas-olimpicas-federais deve existir no grupo vagas com links oficiais.');
+assert(vagasFederais && vagasFederais.grupo === 'vagas' && Array.isArray(vagasFederais.links) && vagasFederais.links.length >= 5, 'vagas-olimpicas-federais deve existir no grupo vagas com 5+ links oficiais (incl. UFC).');
+
+const bolsaIdor = programas.find(p => p.id === 'bolsa-idor-obmep');
+assert(bolsaIdor && bolsaIdor.grupo === 'bolsas', 'bolsa-idor-obmep deve existir no grupo bolsas.');
+
+const institutoSol = programas.find(p => p.id === 'instituto-sol');
+assert(institutoSol && institutoSol.escola_publica_apenas === true && typeof institutoSol.nota_elegibilidade === 'string' && institutoSol.nota_elegibilidade.length > 0, 'Instituto Sol deve ter escola_publica_apenas: true e nota_elegibilidade.');
+
+const programaBloomer = programas.find(p => p.id === 'programa-bloomer');
+assert(programaBloomer && programaBloomer.grupo === 'bolsas', 'programa-bloomer deve existir no grupo bolsas.');
 
 // 5. Consistência de dados.js com dados.json + programas.json
 const sandbox = { window: {} };

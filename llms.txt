@@ -1,6 +1,6 @@
 # Calendário Olímpico
 
-> Portal brasileiro gratuito, sem anúncios, sem rastreamento e de código aberto (GNU AGPLv3) que reúne 60 competições científicas (50 olimpíadas, 6 feiras e 4 maratonas) e 24 programas de bolsas, cursos e vagas olímpicas para estudantes, professores e escolas.
+> Portal brasileiro gratuito, sem anúncios, sem rastreamento e de código aberto (GNU AGPLv3) que reúne 98 competições científicas (82 olimpíadas, 8 feiras e 8 maratonas) e 30 programas de bolsas, cursos e vagas olímpicas para estudantes, professores e escolas.
 
 Domínio canônico: `https://calendarioolimpico.com.br/`
 Repositório oficial: `https://github.com/webglossdev/Calendario-Olimpico`
@@ -11,9 +11,9 @@ Privacidade: zero cookies de rastreamento, zero analytics; favoritos e progresso
 ## Páginas principais
 
 - [Explorar](https://calendarioolimpico.com.br/index.html): vitrine com busca e filtros por matéria, nível escolar (`Ensino Fundamental I`, `Ensino Fundamental II`, `Ensino Médio`, `Livre / Superior`), modalidade, tipo e gratuidade.
-- [Datas](https://calendarioolimpico.com.br/calendario.html): calendário mês a mês com períodos de inscrição, fases de prova e premiações das 60 competições, exportação `.ics` e fichas A4 para impressão.
+- [Datas](https://calendarioolimpico.com.br/calendario.html): calendário mês a mês com períodos de inscrição, fases de prova e premiações das 98 competições, exportação `.ics` e fichas A4 para impressão.
 - [Provas](https://calendarioolimpico.com.br/provas.html): acervo de provas anteriores, gabaritos oficiais, roteiros de estudo locais e guias gratuitos (como NOIC, Neps Academy, POTI, APICE e CSES).
-- [Bolsas](https://calendarioolimpico.com.br/programas.html): guia dos 24 programas de bolsas científicas, vagas olímpicas sem vestibular (IMPA Tech, USP, Unicamp, Unesp, UFMS, UFABC, Unifei, UnB e UFCG), FGV CDMC, Projeto Gauss, EducationUSA, cursos gratuitos e feiras.
+- [Bolsas](https://calendarioolimpico.com.br/programas.html): guia dos 30 programas de bolsas científicas, vagas olímpicas sem vestibular (IMPA Tech, USP, Unicamp, Unesp, UFC, UFMS, UFABC, Unifei, UnB e UFCG), Bolsa IDOR–OBMEP, FGV CDMC, Projeto Gauss, Instituto Sol, Programa Bloomer, EducationUSA, cursos gratuitos e feiras.
 - [Glossário e Dúvidas](https://calendarioolimpico.com.br/glossario.html): perguntas frequentes para iniciantes e explicação simples de siglas como PIC Jr., IMPA Tech, CNPq, NOIC, POTI, Fuvest, Comvest e Vunesp.
 - [Privacidade e Aparência](https://calendarioolimpico.com.br/privacidade.html): compromisso de zero rastreamento, alternância de tema (Sistema / Claro / Escuro) e gerenciamento dos dados locais do aparelho.
 
@@ -22,8 +22,8 @@ Privacidade: zero cookies de rastreamento, zero analytics; favoritos e progresso
 - [API REST Pública (`GET /api/olimpiadas`)](https://calendarioolimpico.com.br/api/olimpiadas): endpoint serverless somente leitura (CORS aberto `*`, cache `s-maxage=3600, stale-while-revalidate=86400`, sem autenticação).
 - [Especificação OpenAPI 3.1.0](https://calendarioolimpico.com.br/openapi.json): contrato completo de `GET /api/olimpiadas`, query parameters, respostas HTTP (`200`, `400`, `405`, `500`), schemas de `dados.json` e aviso da GNU AGPLv3.
 - [API Catalog (RFC 9727)](https://calendarioolimpico.com.br/.well-known/api-catalog): índice machine-readable em `linkset+json` apontando para a API, OpenAPI e JSONs públicos.
-- [Base de competições (`dados.json`)](https://calendarioolimpico.com.br/dados.json): JSON fonte com todas as 60 competições (`50` olimpíadas + `6` feiras + `4` maratonas).
-- [Base de programas (`programas.json`)](https://calendarioolimpico.com.br/programas.json): JSON fonte com os 24 programas e bolsas (`11` bolsas, `5` vagas, `5` cursos, `3` feiras/iniciativas).
+- [Base de competições (`dados.json`)](https://calendarioolimpico.com.br/dados.json): JSON fonte com todas as 98 competições (`82` olimpíadas + `8` feiras + `8` maratonas).
+- [Base de programas (`programas.json`)](https://calendarioolimpico.com.br/programas.json): JSON fonte com os 30 programas e bolsas (`16` bolsas, `5` vagas, `6` cursos, `3` feiras/iniciativas).
 - [Sitemap](https://calendarioolimpico.com.br/sitemap.xml): lista canônica das páginas HTML indexáveis.
 - [Robots](https://calendarioolimpico.com.br/robots.txt): diretrizes de rastreamento abertas (`Allow: /`).
 
@@ -36,16 +36,16 @@ Todos os filtros são opcionais, combinados com `AND`, ignoram maiúsculas/minú
 - `nivel` — exact match on any element of `item.nivel_escolar[]`. Exact catalog values: `Ensino Fundamental I`, `Ensino Fundamental II`, `Ensino Médio`, `Livre` (the UI displays `Livre` as `Livre / Superior`).
 - `modalidade` — exact match on `item.modalidade`. Exact catalog values: `Presencial`, `Online`, `Híbrida`.
 - `tipo` — exact match on `item.tipo`. Exact catalog values: `olimpiada`, `feira`, `maratona`.
-- `gratuita` — boolean-like filter accepting `true`/`1`/`sim` or `false`/`0`/`nao` (returns HTTP `400` on any other non-empty value). Important semantic nuance: `gratuita=true` returns only the 45 entries free for both public and private schools; entries free only for public schools (like `OBMEP`) have `gratuita: false` and `escola_publica_gratuita: true`.
+- `gratuita` — boolean-like filter accepting `true`/`1`/`sim` or `false`/`0`/`nao` (returns HTTP `400` on any other non-empty value). Important semantic nuance: `gratuita=true` returns only the 58 entries free for both public and private schools; entries free only for public schools (like `OBMEP`) have `gratuita: false` and `escola_publica_gratuita: true`.
 - `search` — substring match across `sigla`, `nome`, and `descricao` (ex.: `?search=astronomia`).
 
 Resposta `200 OK` retorna `{ api, version: "2.0.0", license, terms_and_notice, total_items, results }`, acompanhada dos cabeçalhos `Cache-Control: s-maxage=3600, stale-while-revalidate=86400` e `X-License: GNU AGPLv3 - Section 13 Network Copyleft`.
 
 ## Resumo do catálogo
 
-- **60 competições (`dados.json`):** `50` olimpíadas científicas + `6` feiras científicas (`FEBRACE`, `MOSTRATEC`, `MNR`, `FEBIC`, `FEMIC`, `FIciências`) + `4` maratonas (`Maratona SBC`, `MFP`, `Maratona Tech`, `Technovation Girls`).
-- **Gratuidade:** `45` gratuitas para todas as escolas (`gratuita: true`), `9` gratuitas apenas para escolas públicas com taxa para privadas (`gratuita: false, escola_publica_gratuita: true`: `OBMEP`, `ONHB`, `OBECON`, `OBG`, `SAPIENTIA`, `IYPT`, `OP`, `OMU`, `OBLI`) e `6` com taxa institucional/geral ou isenção condicionada em edital (`gratuita: false, escola_publica_gratuita: false`: `OBF`, `CANGURU`, `MOSTRATEC`, `Maratona SBC`, `OBC`, `OBRL`).
-- **24 programas (`programas.json`):** `11` bolsas (`PIC Jr.`, `PIBIC-EM / ICJr`, `PICME`, `Fundação Behring`, `Ismart`, `Instituto Ponte`, `Líderes Estudar`, `FGV CDMC`, `EducationUSA`, `Projeto Gauss`, `Instituto Semear`), `5` vagas olímpicas/graduação (`IMPA Tech`, `Vagas Olímpicas`, `Ilum · CNPEM`, `Federais Olímpicas`, `Inteli`), `5` cursos/treinamentos (`POTI`, `Imersões Nacionais`, `Portal & Clubes OBMEP`, `NOIC`, `APICE · FEBRACE`) e `3` feiras/iniciativas (`FEBRACE & MOSTRATEC`, `TM² & CF-OBI`, `Prêmio Jovem Cientista`).
+- **98 competições (`dados.json`):** `82` olimpíadas científicas + `8` feiras científicas (`FEBRACE`, `MOSTRATEC`, `MNR`, `FEBIC`, `FEMIC`, `FIciências`, `MILSET Brasil`, `FENECIT`) + `8` maratonas (`Maratona SBC`, `MFP`, `Maratona Tech`, `Technovation Girls`, `DNA`, `TBR`, `TJR`, `FLL Brasil`).
+- **Gratuidade:** `58` gratuitas para todas as escolas (`gratuita: true`), `18` gratuitas apenas para escolas públicas com taxa para privadas (`gratuita: false, escola_publica_gratuita: true`, totalizando **76** gratuitas para escola pública) e `22` com taxa institucional/geral ou isenção condicionada em edital (`gratuita: false, escola_publica_gratuita: false`).
+- **30 programas (`programas.json`):** `16` bolsas, `5` vagas olímpicas/graduação, `6` cursos/treinamentos e `3` feiras/iniciativas (`5` exclusivos para escola pública: `PIC Jr.`, `Ismart`, `FGV CDMC`, `Projeto Gauss`, `Instituto Sol`).
 
 ## Regras e ressalvas importantes (precisão factual)
 
@@ -59,7 +59,7 @@ Resposta `200 OK` retorna `{ api, version: "2.0.0", license, terms_and_notice, t
   - `MOSTRATEC` (`tipo: "feira"`): presencial em Novo Hamburgo (RS), EF I/EF II/EM, taxa institucional para finalistas com apoios/isenções conforme edital.
   - `MNR` (`tipo: "feira"`): Mostra Nacional de Robótica, gratuita, híbrida, EF I/EF II/EM/`Livre`, individual ou equipe.
   - `Maratona SBC` (`tipo: "maratona"`): presencial, equipes universitárias de 3 estudantes + coach via instituição de ensino superior, taxa por time, nível `Livre`.
-- **Nível `Livre / Superior`:** o filtro da interface exibe `Livre / Superior`, enquanto o JSON e a API usam o valor `"Livre"`. Inclui 18 competições (`OBI`, `ONIA`, `OBL`, `SAPIENTIA`, `O2`, `OBICT`, `OBADM`, `TBC`, `OBGP`, `OBESQ`, `OBSUST`, `OBM`, `OBSAT`, `MNR`, `Maratona SBC`, `OBLI`, `FEBIC`, `MFP`).
+- **Nível `Livre / Superior`:** o filtro da interface exibe `Livre / Superior`, enquanto o JSON e a API usam o valor `"Livre"`. Inclui 36 competições.
 - **Datas de referência:** as datas presentes em `dados.json` têm referência 2026 ou oficiais 2027.1 já abertas (`OBLI`, `Technovation Girls`), com verificação registrada em até `"2027-01-02"`. Trate as datas 2026 como calendário de referência e sempre oriente o estudante a confirmar o edital vigente no `site_oficial`.
 
 ## Licença e contribuição

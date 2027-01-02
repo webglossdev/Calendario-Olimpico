@@ -8,8 +8,8 @@ O **Calendário Olímpico** é um projeto educacional licenciado sob a **GNU Aff
 
 ## Catálogo Atual (`schema 2027.1`)
 
-- **60 competições em `dados.json`:** **50** olimpíadas científicas + **6** feiras científicas + **4** maratonas.
-- **24 programas e bolsas em `programas.json`:** incentivos científicos, bolsas, premiações e vagas olímpicas.
+- **98 competições em `dados.json`:** **82** olimpíadas científicas + **8** feiras científicas + **8** maratonas.
+- **30 programas e bolsas em `programas.json`:** incentivos científicos, bolsas, premiações e vagas olímpicas.
 - **`dados.js` gerado automaticamente:** espelho para carregamento síncrono no navegador (gerado por `npm run sync:data` — nunca edite manualmente).
 
 ---
@@ -131,9 +131,9 @@ Consulte o guia passo a passo em [CONTRIBUTING.md](CONTRIBUTING.md) — tanto pa
 ├── provas.js               # Lógica da página Provas
 ├── programas.js            # Lógica da página Bolsas
 ├── privacidade.js          # Lógica da página Privacidade
-├── dados.json              # Fonte oficial das 60 competições (schema 2027.1)
+├── dados.json              # Fonte oficial das 98 competições (schema 2027.1)
 ├── dados.js                # Gerado por npm run sync:data (não editar à mão)
-├── programas.json          # Fonte oficial dos 24 programas e bolsas
+├── programas.json          # Fonte oficial dos 30 programas e bolsas
 ├── manifest.json           # Manifesto PWA
 ├── sw.js                   # Service Worker para cache offline
 ├── vercel.json             # Cabeçalhos e rotas na Vercel

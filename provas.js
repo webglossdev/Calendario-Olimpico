@@ -35,7 +35,9 @@
             links: [
                 { titulo: 'Portal Oficial da OBI (IC-Unicamp)', url: 'https://olimpiada.ic.unicamp.br/' },
                 { titulo: 'OBI Pratique (Problemas Anteriores)', url: 'https://olimpiada.ic.unicamp.br/pratique/' },
-                { titulo: 'Guia de Informática e Algoritmos (NOIC)', url: 'https://noic.com.br/olimpiadas/informatica/' },
+                { titulo: 'Guia de Informática (NOIC)', url: 'https://noic.com.br/olimpiadas/informatica/' },
+                { titulo: 'Guia de IA (NOIC)', url: 'https://noic.com.br/olimpiadas/inteligencia-artificial/' },
+                { titulo: 'Guia de Robótica (NOIC)', url: 'https://noic.com.br/olimpiadas/robotica/' },
                 { titulo: 'CSES Problem Set (Algoritmos)', url: 'https://cses.fi/problemset/' }
             ]
         },
@@ -46,6 +48,7 @@
             desc: 'Dicas de como responder questões discursivas, organizar unidades de medida e treinar com provas anteriores oficiais.',
             links: [
                 { titulo: 'Edições e Provas Anteriores OBF (SBF)', url: 'https://www1.fisica.org.br/olimpiada/' },
+                { titulo: 'Guia de Ciências (NOIC)', url: 'https://noic.com.br/olimpiadas/ciencias/' },
                 { titulo: 'Guia de Física (NOIC)', url: 'https://noic.com.br/olimpiadas/fisica/' },
                 { titulo: 'Guia de Química (NOIC)', url: 'https://noic.com.br/olimpiadas/quimica/' }
             ]
@@ -69,6 +72,7 @@
             desc: 'Materiais oficiais e roteiros para quem gosta de genética, imunologia, biotecnologia, ecologia e neurociências.',
             links: [
                 { titulo: 'Guia de Biologia (NOIC)', url: 'https://noic.com.br/olimpiadas/biologia/' },
+                { titulo: 'Guia de Neurociências (NOIC)', url: 'https://noic.com.br/olimpiadas/neurociencia/' },
                 { titulo: 'Portal OBB (Instituto Butantan)', url: 'https://olimpiadasdebiologia.butantan.gov.br/' },
                 { titulo: 'Portal Oficial OBBiotec (UFVJM)', url: 'https://www.obbiotec.com.br/' }
             ]
@@ -182,6 +186,22 @@
             desc: 'Lista clássica internacional de problemas de algoritmos e estruturas de dados para quem treina para OBI, MFP e Maratona SBC.',
             url: 'https://cses.fi/problemset/',
             cta: 'Abrir CSES'
+        },
+        {
+            sigla: 'OBOs do NOIC',
+            tag: 'Simulados',
+            tone: 'cobalt',
+            desc: 'Cerca de 15 Olimpíadas Brasileiras Online gratuitas e individuais para treinar em ritmo de prova em várias áreas do conhecimento.',
+            url: 'https://noic.com.br/obo/',
+            cta: 'Abrir OBOs (NOIC)'
+        },
+        {
+            sigla: 'Problemas da Semana (NOIC)',
+            tag: 'Multidisciplinar',
+            tone: 'amber',
+            desc: 'Desafios semanais gratuitos e comentados por ex-medalhistas em Matemática, Física, Química, Biologia, Informática, Astronomia e mais.',
+            url: 'https://noic.com.br/problemas-da-semana/',
+            cta: 'Abrir Problemas da Semana'
         }
     ];
 

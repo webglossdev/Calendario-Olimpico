@@ -68,21 +68,21 @@
         const mats = (item.materias || []).map(norm).join(' ');
         switch (area) {
             case 'Matemática':
-                return /matematica|logica/.test(mats);
+                return /matematica|logica|estatistica|libras/.test(mats);
             case 'Física':
                 return /fisica/.test(mats);
             case 'Astronomia':
                 return /astronomia|astronautica/.test(mats);
             case 'Química':
-                return /quimica/.test(mats);
+                return /quimica|nanotecnologia/.test(mats);
             case 'Biologia':
-                return /biologia|biotecnologia|ciencias da terra|neurociencias|meio ambiente|zootecnia|agropecuaria/.test(mats);
+                return /biologia|biotecnologia|medicina|saude|ciencias da terra|neurociencias|meio ambiente|zootecnia|agropecuaria/.test(mats);
             case 'Informática & IA':
-                return /informatica|programacao|inteligencia artificial|computacao|tecnologia/.test(mats);
+                return /informatica|programacao|inteligencia artificial|computacao|tecnologia|pensamento computacional|seguranca cibernetica|ciencia de dados/.test(mats);
             case 'Robótica':
                 return /robotica|engenharia/.test(mats);
             case 'Humanas & Finanças':
-                return /historia|geografia|filosofia|sociologia|economia|financas|negocios|administracao|empreendedorismo|geopolitica|linguistica|lingua portuguesa|lingua inglesa|idiomas|interpretacao|literatura|gramatica|redacao|educacao financeira/.test(mats);
+                return /historia|geografia|filosofia|sociologia|economia|financas|negocios|administracao|empreendedorismo|geopolitica|linguistica|lingua portuguesa|lingua inglesa|espanhol|idiomas|interpretacao|literatura|gramatica|redacao|educacao financeira|africanidades|povos originarios|cultura|audiovisual|cinema|artes|direito|cidadania|ciencias humanas/.test(mats);
             default:
                 return mats.includes(norm(area));
         }

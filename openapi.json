@@ -5,7 +5,7 @@
     "title": "Calendário Olímpico REST API",
     "version": "2.0.0",
     "summary": "API pública somente leitura do catálogo brasileiro de olimpíadas científicas, feiras e maratonas.",
-    "description": "Consulta a base consolidada `dados.json` do Calendário Olímpico (60 entradas: 50 olimpíadas científicas, 6 feiras e 4 maratonas). Sem autenticação e com CORS aberto (`*`).\n\nTodos os filtros ignoram maiúsculas/minúsculas e acentos (normalização Unicode NFD). Atenção semântica: `gratuita=true` retorna apenas as 45 competições gratuitas tanto para escolas públicas quanto privadas; competições gratuitas apenas para escolas públicas (como a OBMEP) têm `gratuita: false` e `escola_publica_gratuita: true`.\n\n**Aviso de Licença (GNU AGPLv3 — Seção 13):** qualquer serviço de rede que utilize ou estenda esta API deve obrigatoriamente disponibilizar seu código-fonte correspondente sob a GNU Affero General Public License v3.0.",
+    "description": "Consulta a base consolidada `dados.json` do Calendário Olímpico (98 entradas: 82 olimpíadas científicas, 8 feiras e 8 maratonas). Sem autenticação e com CORS aberto (`*`).\n\nTodos os filtros ignoram maiúsculas/minúsculas e acentos (normalização Unicode NFD). Atenção semântica: `gratuita=true` retorna apenas as 58 competições gratuitas tanto para escolas públicas quanto privadas; competições gratuitas apenas para escolas públicas (como a OBMEP) têm `gratuita: false` e `escola_publica_gratuita: true`.\n\n**Aviso de Licença (GNU AGPLv3 — Seção 13):** qualquer serviço de rede que utilize ou estenda esta API deve obrigatoriamente disponibilizar seu código-fonte correspondente sob a GNU Affero General Public License v3.0.",
     "contact": {
       "name": "Calendário Olímpico (GitHub)",
       "url": "https://github.com/webglossdev/Calendario-Olimpico"
@@ -41,7 +41,7 @@
         ],
         "operationId": "listOlimpiadas",
         "summary": "Listar e filtrar olimpíadas, feiras e maratonas",
-        "description": "Retorna o catálogo completo (60 itens) ou os itens filtrados pelos parâmetros de consulta combinados com lógica AND. Caso um parâmetro seja repetido, a API usa apenas o primeiro valor.",
+        "description": "Retorna o catálogo completo (98 itens) ou os itens filtrados pelos parâmetros de consulta combinados com lógica AND. Caso um parâmetro seja repetido, a API usa apenas o primeiro valor.",
         "parameters": [
           {
             "name": "sigla",

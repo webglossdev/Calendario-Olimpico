@@ -55,6 +55,12 @@
         'educationusa-oportunidades': 'OBMEP',
         'projeto-gauss': 'OBF',
         'instituto-semear': 'OBMEP',
+        'bolsa-idor-obmep': 'OBMEP',
+        'programa-bloomer': 'OBMEP',
+        'instituto-sol': 'OBMEP',
+        'instituto-ling': 'OBMEP',
+        'lala-leadership': 'OBMEP',
+        'obos-noic': 'OBO (NOIC)',
         'febrace-mostratec': 'OBR',
         'tm2-cf-obi-meninas': 'OBI',
         'premio-jovem-cientista': 'FEBRACE'
@@ -71,18 +77,19 @@
         if (grade === 'fund2') {
             return [
                 'pic-jr-obmep', 'poti-impa', 'portal-matematica-clubes', 'noic-olimpiadas',
-                'apice-febrace', 'instituto-ismart', 'instituto-ponte', 'febrace-mostratec',
-                'tm2-cf-obi-meninas', 'hotel-de-hilbert-semanas', 'fundacao-behring'
+                'obos-noic', 'apice-febrace', 'instituto-ismart', 'instituto-ponte',
+                'instituto-sol', 'programa-bloomer', 'lala-leadership',
+                'febrace-mostratec', 'tm2-cf-obi-meninas', 'hotel-de-hilbert-semanas', 'fundacao-behring'
             ].includes(id);
         }
         if (grade === 'medio') {
-            return !['picme-impa', 'instituto-semear'].includes(id);
+            return !['picme-impa', 'instituto-semear', 'bolsa-idor-obmep'].includes(id);
         }
         if (grade === 'superior') {
             return [
                 'picme-impa', 'lideres-estudar', 'fundacao-behring', 'noic-olimpiadas',
-                'educationusa-oportunidades', 'instituto-semear', 'premio-jovem-cientista',
-                'apice-febrace'
+                'obos-noic', 'educationusa-oportunidades', 'instituto-semear', 'bolsa-idor-obmep',
+                'instituto-ling', 'lala-leadership', 'premio-jovem-cientista', 'apice-febrace'
             ].includes(id);
         }
         return true;
